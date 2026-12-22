@@ -109,6 +109,11 @@ public final class RareAttacks {
             int exhausted = 0;
             List<AbstractCard> hand = new ArrayList<>(p.hand.group);
             for (AbstractCard c : hand) {
+                // 出牌结算时打出的牌仍在手牌快照里；跳过自己，避免在 use 期间把自己移入消耗堆，
+                // 触发原版 GameActionManager.removeFromQueue 删除正在处理的队列项，导致 cardQueue 越界。
+                if (c == this) {
+                    continue;
+                }
                 boolean isOne = c instanceof AbstractVincentCard && ((AbstractVincentCard) c).getNumber() == 1;
                 if (!isOne) {
                     p.hand.moveToExhaustPile(c);
