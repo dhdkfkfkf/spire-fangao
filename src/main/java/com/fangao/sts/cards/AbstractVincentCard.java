@@ -38,6 +38,8 @@ public abstract class AbstractVincentCard extends CustomCard {
     /** 暖米白底图上的正文/牌名墨色。 */
     public static final Color INK_COLOR = new Color(0.19F, 0.12F, 0.08F, 1.0F);
     public static final Color UPGRADED_INK_COLOR = new Color(0.11F, 0.33F, 0.15F, 1.0F);
+    /** 卡面词条颜色：暖米白底上的高对比深靛蓝，避免原版浅金色与背景融合。 */
+    public static final Color KEYWORD_COLOR = new Color(0.08F, 0.22F, 0.44F, 1.0F);
     private static final Color TYPE_LABEL_COLOR = new Color(0.24F, 0.16F, 0.11F, 1.0F);
     private static final String TRANSPARENT_IMG = FangaoMod.makeImagePath("cardui/transparent.png");
 
@@ -84,6 +86,7 @@ public abstract class AbstractVincentCard extends CustomCard {
         // 暖色浅底：牌名/描述用深墨色，底边类型文字用浅米色。
         ReflectionHacks.setPrivate(this, AbstractCard.class, "textColor", INK_COLOR.cpy());
         ReflectionHacks.setPrivate(this, AbstractCard.class, "typeColor", TYPE_LABEL_COLOR.cpy());
+        ReflectionHacks.setPrivate(this, AbstractCard.class, "goldColor", KEYWORD_COLOR.cpy());
         suppressStockOverlays();
         applyCardBackground();
         refreshMetaSuffix();

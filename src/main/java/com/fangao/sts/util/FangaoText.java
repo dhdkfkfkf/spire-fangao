@@ -24,6 +24,55 @@ public final class FangaoText {
         return fallback;
     }
 
+    /**
+     * 把卡面描述里的扩展词条 token 转成纯文本（用于 Buff 说明等不走卡牌解析器的位置）。
+     * 中文词条例如 fangao:理性 直接去掉前缀；英文映射回本地化词条名。
+     */
+    public static String plainKeywordText(String text) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
+        if (Settings.language == Settings.GameLanguage.ZHS) {
+            return text.replace(FangaoMod.MOD_ID + ":", "");
+        }
+        String result = text;
+        String prefix = FangaoMod.MOD_ID + ":";
+        String[][] mappings = {
+                {"loss-of-control", "Loss of Control"},
+                {"exhaust-pile", "Exhaust Pile"},
+                {"fractal-afterimage", "Fractal Afterimage"},
+                {"divisor", "Divisor"},
+                {"multiple", "Multiple"},
+                {"palette", "Palette"},
+                {"artwork", "Artwork"},
+                {"reason", "Reason"},
+                {"frenzy", "Frenzy"},
+                {"number", "Number"},
+                {"prime", "Prime Number"},
+                {"odd", "Odd Number"},
+                {"even", "Even Number"},
+                {"hue", "Hue"},
+                {"red", "Red"},
+                {"yellow", "Yellow"},
+                {"blue", "Blue"},
+        };
+        // 先替换长 token，避免 prime/odd/even 等被更短规则误伤。
+        java.util.List<String[]> ordered = new java.util.ArrayList<String[]>();
+        for (String[] m : mappings) {
+            ordered.add(m);
+        }
+        java.util.Collections.sort(ordered, new java.util.Comparator<String[]>() {
+            @Override
+            public int compare(String[] a, String[] b) {
+                return b[0].length() - a[0].length();
+            }
+        });
+        for (String[] m : ordered) {
+            result = result.replace(prefix + m[0], m[1]);
+        }
+        return result.replace(prefix, "");
+    }
+
     public static String hueName(int hue) {
         switch (hue) {
             case AbstractVincentCard.HUE_RED:

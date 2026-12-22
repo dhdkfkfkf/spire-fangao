@@ -1,5 +1,6 @@
 package com.fangao.sts.powers;
 
+import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.AbstractCreature;
@@ -64,7 +65,7 @@ public class VincentBuffPower extends AbstractPower {
                 description = cs.DESCRIPTION;
             }
         }
-        description = description.replace(" NL ", "\n");
+        description = FangaoText.plainKeywordText(description).replace(" NL ", System.lineSeparator());
         AbstractPower existing = p.getPower(cardId);
         if (existing instanceof VincentBuffPower) {
             ((VincentBuffPower) existing).refresh(name, description, level);

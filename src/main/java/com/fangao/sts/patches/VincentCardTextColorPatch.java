@@ -21,6 +21,7 @@ public class VincentCardTextColorPatch {
     private static Color savedCream;
     private static Color savedGreen;
     private static Color savedRed;
+    private static Color savedGold;
     private static boolean active = false;
 
     private static void begin(AbstractCard card) {
@@ -30,9 +31,11 @@ public class VincentCardTextColorPatch {
         savedCream = Settings.CREAM_COLOR.cpy();
         savedGreen = Settings.GREEN_TEXT_COLOR.cpy();
         savedRed = Settings.RED_TEXT_COLOR.cpy();
+        savedGold = Settings.GOLD_COLOR.cpy();
         Settings.CREAM_COLOR.set(AbstractVincentCard.INK_COLOR);
         Settings.GREEN_TEXT_COLOR.set(DARK_GREEN);
         Settings.RED_TEXT_COLOR.set(DARK_RED);
+        Settings.GOLD_COLOR.set(AbstractVincentCard.KEYWORD_COLOR);
         active = true;
     }
 
@@ -43,6 +46,7 @@ public class VincentCardTextColorPatch {
         Settings.CREAM_COLOR.set(savedCream);
         Settings.GREEN_TEXT_COLOR.set(savedGreen);
         Settings.RED_TEXT_COLOR.set(savedRed);
+        Settings.GOLD_COLOR.set(savedGold);
         active = false;
     }
 

@@ -22,6 +22,7 @@ import com.megacrit.cardcrawl.screens.SingleCardViewPopup;
 public class VincentSingleCardViewPatch {
 
     private static Color savedCream;
+    private static Color savedGold;
     private static boolean changed;
 
     private static void begin(SingleCardViewPopup popup) {
@@ -30,7 +31,9 @@ public class VincentSingleCardViewPatch {
             AbstractCard card = ReflectionHacks.getPrivate(popup, SingleCardViewPopup.class, "card");
             if (card instanceof AbstractVincentCard) {
                 savedCream = Settings.CREAM_COLOR.cpy();
+                savedGold = Settings.GOLD_COLOR.cpy();
                 Settings.CREAM_COLOR.set(AbstractVincentCard.INK_COLOR);
+                Settings.GOLD_COLOR.set(AbstractVincentCard.KEYWORD_COLOR);
                 changed = true;
             }
         } catch (Exception ignored) {
@@ -40,6 +43,9 @@ public class VincentSingleCardViewPatch {
     private static void end() {
         if (changed && savedCream != null) {
             Settings.CREAM_COLOR.set(savedCream);
+        }
+        if (changed && savedGold != null) {
+            Settings.GOLD_COLOR.set(savedGold);
         }
         changed = false;
     }
