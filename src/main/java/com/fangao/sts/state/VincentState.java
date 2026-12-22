@@ -382,13 +382,12 @@ public final class VincentState {
             boolean isDiv = number > 0 && (x % number == 0);
             boolean isMul = number > 0 && (number % x == 0);
 
-            // 公理之眼：理性每回合第一张牌（升级后不限次数）判定时视为同时满足约数与倍数。
-            if (VincentBuffs.axiomEye > 0 && (VincentBuffs.axiomEye >= 2 || !VincentBuffs.axiomRationalUsed)) {
+            // 公理之眼：理性每回合前 1 张（升级后前 2 张）牌判定时视为同时满足约数与倍数。
+            int axiomLimit = VincentBuffs.axiomEye >= 2 ? 2 : 1;
+            if (VincentBuffs.axiomEye > 0 && VincentBuffs.axiomRationalUsed < axiomLimit) {
                 isDiv = true;
                 isMul = true;
-                if (VincentBuffs.axiomEye < 2) {
-                    VincentBuffs.axiomRationalUsed = true;
-                }
+                VincentBuffs.axiomRationalUsed++;
             }
             if (card instanceof AbstractVincentCard && ((AbstractVincentCard) card).treatsAsBothTriggers()) {
                 isDiv = true;

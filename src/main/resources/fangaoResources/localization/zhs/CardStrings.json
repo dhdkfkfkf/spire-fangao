@@ -426,7 +426,7 @@
   "fangao:AxiomEye": {
     "NAME": "公理之眼",
     "DESCRIPTION": "固有。 NL fangao:理性：每回合第一张打出的牌，在fangao:约数 / fangao:倍数判定时视为同时满足两者。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。",
-    "UPGRADE_DESCRIPTION": "固有。 NL fangao:理性：打出的牌在fangao:约数 / fangao:倍数判定时均视为同时满足两者。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 9 点伤害。"
+    "UPGRADE_DESCRIPTION": "固有。 NL fangao:理性：每回合前两张打出的牌，在fangao:约数 / fangao:倍数判定时视为同时满足两者。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 9 点伤害。"
   },
   "fangao:EverBurningStudio": {
     "NAME": "永燃画室",

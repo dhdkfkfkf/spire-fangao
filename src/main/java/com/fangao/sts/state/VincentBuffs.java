@@ -40,7 +40,8 @@ public final class VincentBuffs {
     public static boolean firstMultipleUsed = false;
     public static boolean firstAttackUsed = false;
     public static boolean firstSkillUsed = false;
-    public static boolean axiomRationalUsed = false;
+    /** 公理之眼本回合已触发次数（基础 1 次，升级后 2 次）。 */
+    public static int axiomRationalUsed = 0;
     public static int fractalFrenzyUsed = 0;
     public static int everBurningUsed = 0;
     public static boolean debuffImmuneThisTurn = false;
@@ -102,7 +103,7 @@ public final class VincentBuffs {
         firstMultipleUsed = false;
         firstAttackUsed = false;
         firstSkillUsed = false;
-        axiomRationalUsed = false;
+        axiomRationalUsed = 0;
         fractalFrenzyUsed = 0;
         everBurningUsed = 0;
         debuffImmuneThisTurn = false;

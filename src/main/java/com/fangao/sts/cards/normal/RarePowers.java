@@ -140,7 +140,7 @@ public final class RarePowers {
         }
     }
 
-    /** 公理之眼：固有。理性每回合第一张牌（升级后不限次数）判定视为同时满足约数与倍数；狂热每回合首次攻击额外 6（升级 9）伤害。 */
+    /** 公理之眼：固有。理性每回合第 1 张牌（升级后前 2 张）判定视为同时满足约数与倍数；狂热每回合首次攻击额外 6（升级 9）伤害。 */
     public static class AxiomEye extends AbstractVincentCard {
         public static final String ID = FangaoMod.makeID("AxiomEye");
 

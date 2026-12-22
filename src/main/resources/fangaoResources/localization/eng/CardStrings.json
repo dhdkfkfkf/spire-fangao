@@ -426,7 +426,7 @@
   "fangao:AxiomEye": {
     "NAME": "Axiom Eye",
     "DESCRIPTION": "Innate. NL fangao:reason: The first card you play each turn counts as satisfying both fangao:divisor and fangao:multiple for judgment. NL fangao:frenzy: The first Attack you play each turn deals 6 additional damage.",
-    "UPGRADE_DESCRIPTION": "Innate. NL fangao:reason: Every card you play counts as satisfying both fangao:divisor and fangao:multiple for judgment. NL fangao:frenzy: The first Attack you play each turn deals 9 additional damage."
+    "UPGRADE_DESCRIPTION": "Innate. NL fangao:reason: The first 2 cards you play each turn count as satisfying both fangao:divisor and fangao:multiple for judgment. NL fangao:frenzy: The first Attack you play each turn deals 9 additional damage."
   },
   "fangao:EverBurningStudio": {
     "NAME": "Ever-Burning Studio",
