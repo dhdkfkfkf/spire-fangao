@@ -29,7 +29,7 @@ public final class UncommonSkills {
         public static final String ID = FangaoMod.makeID("ModulusRedirect");
 
         public ModulusRedirect() {
-            super(ID, "ModulusRedirect", 12, HUE_YELLOW, 0, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
+            super(ID, "ModulusRedirect", 11, HUE_YELLOW, 0, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
             this.baseMagicNumber = 2;
             this.magicNumber = 2;
             this.initializeDescription();

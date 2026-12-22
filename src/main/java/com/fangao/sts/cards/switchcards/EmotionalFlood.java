@@ -14,7 +14,7 @@ public class EmotionalFlood extends AbstractVincentCard {
     public static final String ID = FangaoMod.makeID("EmotionalFlood");
 
     public EmotionalFlood() {
-        super(ID, "EmotionalFlood", 1, HUE_RED,
+        super(ID, "EmotionalFlood", 2, HUE_RED,
                 0, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
         this.initializeDescription();
     }

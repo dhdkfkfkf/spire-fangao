@@ -178,7 +178,7 @@ public final class CommonAttacks {
         public static final String ID = FangaoMod.makeID("TickCombo");
 
         public TickCombo() {
-            super(ID, "TickCombo", 6, HUE_YELLOW, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
+            super(ID, "TickCombo", 11, HUE_YELLOW, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
             this.rationalDamage = 4;
             this.frenzyDamage = 8;
             this.syncStateStats();
@@ -503,7 +503,7 @@ public final class CommonAttacks {
         public static final String ID = FangaoMod.makeID("DraftSwing");
 
         public DraftSwing() {
-            super(ID, "DraftSwing", 12, HUE_YELLOW, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
+            super(ID, "DraftSwing", 10, HUE_YELLOW, 1, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY);
             this.rationalDamage = 9;
             this.frenzyDamage = 18;
             this.syncStateStats();

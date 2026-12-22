@@ -28,6 +28,7 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
     private boolean opened = false;
     private boolean picked = false;
     private CardGroup choices = null;
+    private ArtworkRevealEffect reveal = null;
 
     public CampfireArtworkEffect() {
         this.duration = 1.0F;
@@ -35,7 +36,7 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
 
     @Override
     public void update() {
-        if (!AbstractDungeon.isScreenUp) {
+        if (!AbstractDungeon.isScreenUp && reveal == null) {
             duration -= Gdx.graphics.getDeltaTime();
         }
         if (!opened && duration < 0.7F) {
@@ -68,6 +69,7 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
             AbstractDungeon.gridSelectScreen.selectedCards.clear();
             choices.group.remove(card);
             picked = true;
+            boolean revealStarted = false;
             if (card != null) {
                 ArtworkPool pool = ArtworkRegistry.poolOf(card.cardID);
                 boolean duplicate = pool != null && ArtworkCollection.contains(pool, card.cardID);
@@ -77,17 +79,36 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
                 } else {
                     ArtworkCampfireOption.markUsed();
                     ArtworkRewards.acquireFromReward(card.cardID, card.upgraded);
+                    // 收录成功：播放卡牌放大登场的获得演出，演出结束后再回到营火。
+                    reveal = new ArtworkRevealEffect(card);
+                    AbstractDungeon.topLevelEffects.add(reveal);
+                    revealStarted = true;
                 }
             }
-            if (AbstractDungeon.getCurrRoom() instanceof RestRoom) {
-                ((RestRoom) AbstractDungeon.getCurrRoom()).fadeIn();
+            if (!revealStarted) {
+                if (AbstractDungeon.getCurrRoom() instanceof RestRoom) {
+                    ((RestRoom) AbstractDungeon.getCurrRoom()).fadeIn();
+                }
+                duration = 0.6F;
             }
-            duration = 0.6F;
             return;
         }
-        if (picked && duration < 0.0F) {
-            this.isDone = true;
-            returnToCampfire();
+        if (picked) {
+            if (reveal != null) {
+                if (!reveal.isDone) {
+                    return;
+                }
+                reveal = null;
+                if (AbstractDungeon.getCurrRoom() instanceof RestRoom) {
+                    ((RestRoom) AbstractDungeon.getCurrRoom()).fadeIn();
+                }
+                duration = 0.55F;
+                return;
+            }
+            if (duration < 0.0F) {
+                this.isDone = true;
+                returnToCampfire();
+            }
         }
     }
 

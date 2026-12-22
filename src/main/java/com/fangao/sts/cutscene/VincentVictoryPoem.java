@@ -31,6 +31,11 @@ import java.util.Set;
  * <p>画在 {@link VictoryScreen} 的结算前黑屏阶段（showingStats == false）。
  * 深蓝底 + 暖米白宋体：从视频尾帧黑场淡入背景与文字，停留等待点击任意处，
  * 再淡出到黑场后进入原版胜利结算。实现方式参考字修 VictoryPoem。
+ *
+ * <p>计时与点击推进不挂在 VictoryScreen.update 上，而是由 AbstractDungeon.update 的
+ * Postfix 每帧驱动（见 VincentVictoryUpdatePatch）：这条结局路径下 screen 可能被房间
+ * 逻辑抢回去，导致 VictoryScreen.update/render 不执行；独立驱动 + 更新前按住 VICTORY
+ * 才能保证文案一定会显示且点击一定能进结算。
  */
 public final class VincentVictoryPoem {
 
@@ -75,10 +80,11 @@ public final class VincentVictoryPoem {
             owner = screen;
             state = STATE_FADE_IN;
             elapsed = 0.0F;
+            logger.info("[fangao] victory poem begin");
         }
     }
 
-    /** 是否处于梵高的文案页阶段（结算前黑屏）。 */
+    /** 是否处于梵高的文案页阶段（结算前黑屏，且当前屏幕就是 VICTORY）。 */
     public static boolean isActive(VictoryScreen screen) {
         if (screen == null || AbstractDungeon.victoryScreen != screen) {
             return false;
@@ -103,18 +109,36 @@ public final class VincentVictoryPoem {
     }
 
     /**
-     * 由 VictoryScreen.update 的 Prefix 调用。
-     *
-     * @return true 表示淡出已完成，本帧应让原版 update 执行点击推进，进入结算
+     * 文案页是否还欠着玩家一次「进入结算」：只要 VictoryScreen 已存在且还没点进统计，
+     * 不管当前 screen 字段是什么，都要在 AbstractDungeon.update 之前把它按回 VICTORY。
+     * 这与字修的处理一致：结局房间路径下 screen 可能在同一帧被房间/场景抢回去，
+     * 导致 VictoryScreen.update()/render() 根本不跑，看起来就是黑屏卡死。
      */
-    public static boolean update(VictoryScreen screen) {
-        if (!isActive(screen)) {
+    public static boolean isWaitingForStats() {
+        VictoryScreen screen = AbstractDungeon.victoryScreen;
+        if (screen == null || !(AbstractDungeon.player instanceof Vincent)) {
             return false;
         }
+        return !showingStats(screen);
+    }
+
+    /**
+     * 由 AbstractDungeon.update 的 Postfix 每帧调用，独立于 VictoryScreen.update 推进文案：
+     * 淡入 -> 等点击 -> 淡出 -> 手动点原版按钮进入结算。
+     */
+    public static void tick() {
+        VictoryScreen screen = AbstractDungeon.victoryScreen;
+        if (screen == null || !(AbstractDungeon.player instanceof Vincent)) {
+            return;
+        }
+        if (showingStats(screen)) {
+            return;
+        }
+        ensureOwner(screen);
+        if (state == STATE_DONE) {
+            return;
+        }
         float dt = Math.min(Gdx.graphics.getDeltaTime(), 0.1F);
-        boolean advanceInput = InputHelper.justClickedLeft
-                || CInputActionSet.select.isJustPressed()
-                || CInputActionSet.proceed.isJustPressed();
         if (state == STATE_FADE_IN) {
             elapsed += dt;
             if (elapsed >= FADE_IN_SECONDS) {
@@ -123,18 +147,44 @@ public final class VincentVictoryPoem {
             }
         } else if (state == STATE_HOLD) {
             elapsed += dt;
+            boolean advanceInput = InputHelper.justClickedLeft
+                    || CInputActionSet.select.isJustPressed()
+                    || CInputActionSet.proceed.isJustPressed()
+                    || (Gdx.input != null && Gdx.input.justTouched());
             if (elapsed >= HOLD_INPUT_GUARD && advanceInput) {
                 state = STATE_FADE_OUT;
                 elapsed = 0.0F;
+                logger.info("[fangao] victory poem advance input received");
             }
         } else if (state == STATE_FADE_OUT) {
             elapsed += dt;
             if (elapsed >= FADE_OUT_SECONDS) {
                 state = STATE_DONE;
-                return true;
+                advance(screen);
             }
         }
-        return false;
+    }
+
+    /**
+     * 任意位置点击继续：把原版 returnButton 的 hitbox 标成 clicked 再手动调一次 update，
+     * 复用原版进入统计/解锁/结算的完整分支，不依赖 AbstractDungeon 当前帧是否把
+     * VictoryScreen.update 调度到了。
+     */
+    private static void advance(VictoryScreen screen) {
+        try {
+            ReturnToMenuButton button = returnButton(screen);
+            if (button == null || button.hb == null) {
+                logger.warn("[fangao] victory poem advance skipped: returnButton missing");
+                return;
+            }
+            CInputActionSet.select.unpress();
+            CInputActionSet.proceed.unpress();
+            button.hb.clicked = true;
+            screen.update();
+            logger.info("[fangao] victory poem advanced to stats");
+        } catch (Throwable t) {
+            logger.warn("[fangao] victory poem advance failed: " + t);
+        }
     }
 
     /** 由 VictoryScreen.render 的 Postfix 调用。 */
@@ -165,7 +215,7 @@ public final class VincentVictoryPoem {
         sb.setColor(BG_COLOR.r, BG_COLOR.g, BG_COLOR.b, bgAlpha);
         sb.draw(ImageMaster.WHITE_SQUARE_IMG, 0.0F, 0.0F, Settings.WIDTH, Settings.HEIGHT);
 
-        if (font != null && textAlpha > 0.001F) {
+        if (textAlpha > 0.001F && font != null) {
             float scale = Settings.scale > 0.0F
                     ? Settings.scale * FONT_SCALE : FONT_SCALE;
             if (Math.abs(scale - appliedScale) > 1.0E-4F) {
@@ -175,9 +225,34 @@ public final class VincentVictoryPoem {
             Color color = new Color(TEXT_COLOR.r, TEXT_COLOR.g, TEXT_COLOR.b, textAlpha);
             FontHelper.renderFontCentered(sb, font, LINE,
                     Settings.WIDTH / 2.0F, Settings.HEIGHT / 2.0F, color);
+        } else if (textAlpha > 0.001F) {
+            // 安卓端等环境若 FreeType 字体加载失败，退回游戏内置中文字体，保证文案仍可见。
+            renderFallback(sb, textAlpha);
         }
         sb.setColor(Color.WHITE);
         sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+    }
+
+    private static void renderFallback(SpriteBatch sb, float alpha) {
+        BitmapFont fallback = FontHelper.cardTitleFont != null
+                ? FontHelper.cardTitleFont : FontHelper.charTitleFont;
+        if (fallback == null) {
+            fallback = FontHelper.charDescFont;
+        }
+        if (fallback == null) {
+            return;
+        }
+        float scale = Settings.scale > 0.0F
+                ? Settings.scale * FONT_SCALE : FONT_SCALE;
+        float oldScale = fallback.getData().scaleX;
+        try {
+            fallback.getData().setScale(scale);
+            Color color = new Color(TEXT_COLOR.r, TEXT_COLOR.g, TEXT_COLOR.b, alpha);
+            FontHelper.renderFontCentered(sb, fallback, LINE,
+                    Settings.WIDTH / 2.0F, Settings.HEIGHT / 2.0F, color);
+        } finally {
+            fallback.getData().setScale(oldScale);
+        }
     }
 
     /** 读取 VictoryScreen 的 returnButton，用于淡出后触达原版结算分支。 */

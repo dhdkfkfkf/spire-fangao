@@ -14,7 +14,7 @@ public class BlankBreath extends AbstractVincentCard {
     public static final String ID = FangaoMod.makeID("BlankBreath");
 
     public BlankBreath() {
-        super(ID, "BlankBreath", 6, HUE_BLUE,
+        super(ID, "BlankBreath", 7, HUE_BLUE,
                 1, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
         this.rationalBlock = 6;
         this.frenzyBlock = 3;

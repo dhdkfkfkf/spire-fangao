@@ -61,7 +61,7 @@ public final class CommonPowers {
         public static final String ID = FangaoMod.makeID("StudioLamp");
 
         public StudioLamp() {
-            super(ID, "StudioLamp", 6, HUE_YELLOW, 1, CardType.POWER, CardRarity.COMMON, CardTarget.SELF);
+            super(ID, "StudioLamp", 9, HUE_YELLOW, 1, CardType.POWER, CardRarity.COMMON, CardTarget.SELF);
             this.initializeDescription();
         }
 

@@ -14,7 +14,7 @@ public class DualTrackSwitch extends AbstractVincentCard {
     public static final String ID = FangaoMod.makeID("DualTrackSwitch");
 
     public DualTrackSwitch() {
-        super(ID, "DualTrackSwitch", 1, HUE_RED,
+        super(ID, "DualTrackSwitch", 5, HUE_RED,
                 0, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF);
         this.initializeDescription();
     }

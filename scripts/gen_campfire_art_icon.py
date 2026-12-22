@@ -141,7 +141,16 @@ def main():
     bd.putalpha(Image.composite(bd.getchannel("A"), Image.new("L", (S, S), 0), mask))
     img = Image.alpha_composite(img, bd)
 
-    out = img.resize((256, 256), Image.LANCZOS)
+    out_raw = img.resize((256, 256), Image.LANCZOS)
+    # 裁剪实际内容并严格收进原版营火图标内容区域 (17,59)-(238,203)，避免外扩几像素显大
+    bbox = out_raw.getbbox()
+    obj = out_raw.crop(bbox)
+    max_w, max_h = 221, 144
+    sfit = min(max_w / float(obj.width), max_h / float(obj.height))
+    nw, nh = max(1, int(round(obj.width * sfit))), max(1, int(round(obj.height * sfit)))
+    obj = obj.resize((nw, nh), Image.LANCZOS)
+    out = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    out.alpha_composite(obj, ((256 - nw) // 2, (256 - nh) // 2))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
     out.save(OUT)

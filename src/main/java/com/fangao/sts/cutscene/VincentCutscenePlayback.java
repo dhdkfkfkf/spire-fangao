@@ -21,7 +21,6 @@ import com.megacrit.cardcrawl.screens.VictoryScreen;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.lang.reflect.Method;
 import java.util.Locale;
 
 /**
@@ -300,18 +299,23 @@ public final class VincentCutscenePlayback {
             logger.warn("[fangao] cutscene dispose failed: " + t);
         }
         owner = null;
+        openVictoryScreen();
+    }
+
+    /**
+     * 不通过反射调用 Cutscene.openVictoryScreen：直接创建 VictoryScreen 并显式锁定屏幕状态。
+     * 与字修的经验一致，在这种结局房间路径下，VictoryScreen 建好后 screen 仍可能被房间/场景逻辑
+     * 改回 NO_INTERACT；这里先设一次，后续 {@code VincentVictoryUpdatePatch} 也会兜底按住 VICTORY。
+     */
+    private static void openVictoryScreen() {
         try {
-            Method open = Cutscene.class.getDeclaredMethod("openVictoryScreen");
-            open.setAccessible(true);
-            open.invoke(cutscene);
+            GameCursor.hidden = false;
+            AbstractDungeon.victoryScreen = new VictoryScreen(null);
+            AbstractDungeon.screen = AbstractDungeon.CurrentScreen.VICTORY;
+            AbstractDungeon.isScreenUp = true;
+            logger.info("[fangao] victory screen opened after video");
         } catch (Throwable t) {
-            logger.warn("[fangao] openVictoryScreen reflection failed: " + t);
-            try {
-                GameCursor.hidden = false;
-                AbstractDungeon.victoryScreen = new VictoryScreen(null);
-            } catch (Throwable t2) {
-                logger.error("[fangao] failed to open victory screen", t2);
-            }
+            logger.error("[fangao] failed to open victory screen", t);
         }
     }
 

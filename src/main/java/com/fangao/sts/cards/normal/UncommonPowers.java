@@ -20,7 +20,7 @@ public final class UncommonPowers {
         public static final String ID = FangaoMod.makeID("ConcentricRings");
 
         public ConcentricRings() {
-            super(ID, "ConcentricRings", 6, HUE_BLUE, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
+            super(ID, "ConcentricRings", 9, HUE_BLUE, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
             this.initializeDescription();
         }
 
@@ -62,7 +62,7 @@ public final class UncommonPowers {
         public static final String ID = FangaoMod.makeID("PigmentPrecipitation");
 
         public PigmentPrecipitation() {
-            super(ID, "PigmentPrecipitation", 3, HUE_YELLOW, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
+            super(ID, "PigmentPrecipitation", 10, HUE_YELLOW, 1, CardType.POWER, CardRarity.UNCOMMON, CardTarget.SELF);
             this.initializeDescription();
         }
 

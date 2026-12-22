@@ -48,7 +48,9 @@
       "Kept the existing collection",
       "Base Number",
       "Current base number X = %d. NL Out-of-control count: %d/%d. NL In Rational, a card that is a divisor of X draws 1 card; a card that is a multiple of X refunds 1 Energy.",
-      "Frenzy is active; numbers are currently inactive. NL Switching back to Rational sets X from the switching card."
+      "Frenzy is active; numbers are currently inactive. NL Switching back to Rational sets X from the switching card.",
+      "\"%s\" has been added to your artwork collection.",
+      "Click anywhere to continue"
     ]
   }
 }

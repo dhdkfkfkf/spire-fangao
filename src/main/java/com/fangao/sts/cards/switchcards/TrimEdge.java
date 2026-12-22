@@ -14,7 +14,7 @@ public class TrimEdge extends AbstractVincentCard {
     public static final String ID = FangaoMod.makeID("TrimEdge");
 
     public TrimEdge() {
-        super(ID, "TrimEdge", 1, HUE_YELLOW,
+        super(ID, "TrimEdge", 10, HUE_YELLOW,
                 0, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
         this.initializeDescription();
     }

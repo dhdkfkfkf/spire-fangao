@@ -25,7 +25,7 @@ public final class RareSkills {
         public static final String ID = FangaoMod.makeID("FullSpectrumRepaint");
 
         public FullSpectrumRepaint() {
-            super(ID, "FullSpectrumRepaint", 12, HUE_YELLOW, 0, CardType.SKILL, CardRarity.RARE, CardTarget.SELF);
+            super(ID, "FullSpectrumRepaint", 11, HUE_YELLOW, 0, CardType.SKILL, CardRarity.RARE, CardTarget.SELF);
             this.baseMagicNumber = 1;
             this.magicNumber = 1;
             this.initializeDescription();
