@@ -3,6 +3,7 @@ package com.fangao.sts.state;
 import com.fangao.sts.cards.AbstractVincentCard;
 import com.fangao.sts.cards.derived.FractalAfterimage;
 import com.fangao.sts.characters.Vincent;
+import com.fangao.sts.powers.VincentNumberPower;
 import com.fangao.sts.relics.BrokenCompassRelic;
 import com.fangao.sts.relics.GoldenRulerRelic;
 import com.fangao.sts.relics.RangingMonocleRelic;
@@ -87,6 +88,15 @@ public final class VincentState {
             broken = pendingBroken;
         }
         FangaoSave.loadedFromSave = false;
+        syncNumberDisplay();
+    }
+
+    /** 把当前基准号数 / 失控计数同步到状态栏的「基准号数」Buff。 */
+    public static void syncNumberDisplay() {
+        AbstractPlayer p = AbstractDungeon.player;
+        if (p instanceof Vincent) {
+            VincentNumberPower.sync(p);
+        }
     }
 
     /** 玩家回合结束（AbstractRoom.endTurn 前缀）时清理本回合临时状态。 */
@@ -119,6 +129,7 @@ public final class VincentState {
 
     public static void setX(int value) {
         x = wrapNumber(value);
+        syncNumberDisplay();
     }
 
     public static int getBroken() {
@@ -127,10 +138,12 @@ public final class VincentState {
 
     public static void setBroken(int value) {
         broken = Math.max(0, value);
+        syncNumberDisplay();
     }
 
     public static void addBroken(int delta) {
         broken = Math.max(0, broken + delta);
+        syncNumberDisplay();
     }
 
     /** 失控阈值 = 基础 3 + 能力修正（燃点阈值 +1/+2）。 */
@@ -160,6 +173,7 @@ public final class VincentState {
         frenzy = true;
         broken = 0;
         refreshHandDisplay();
+        syncNumberDisplay();
     }
 
     /**
@@ -174,6 +188,7 @@ public final class VincentState {
         broken = 0;
         x = wrapNumber(newX);
         refreshHandDisplay();
+        syncNumberDisplay();
         if (!wasFrenzy || AbstractDungeon.player == null || AbstractDungeon.actionManager == null) {
             return;
         }
@@ -542,12 +557,14 @@ public final class VincentState {
         if (frenzy != ctx.wasFrenzy) {
             VincentBuffs.pendingBrokenAdd = 0;
             VincentBuffs.forceBrokenZeroAfterPlay = false;
+            syncNumberDisplay();
             return;
         }
         // 狂热态：号数体系不生效，不累计失控，也不更新 X。
         if (ctx.wasFrenzy) {
             VincentBuffs.pendingBrokenAdd = 0;
             VincentBuffs.forceBrokenZeroAfterPlay = false;
+            syncNumberDisplay();
             return;
         }
 
@@ -574,5 +591,6 @@ public final class VincentState {
         if (number > 0) {
             x = wrapNumber(number);
         }
+        syncNumberDisplay();
     }
 }

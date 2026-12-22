@@ -9,6 +9,7 @@ import json
 import math
 import os
 import zlib
+import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,6 +74,13 @@ def pack_atlas(images, width=1024, pad=2):
     atlas_img = Image.new("RGBA", (width, H), (0, 0, 0, 0))
     for name, im, px, py, w, h in placed:
         atlas_img.paste(im, (px, py))
+    # 游戏用 SkeletonMeshRenderer(premultipliedAlpha=true) 渲染 Spine：
+    # 必须输出预乘 alpha 图集（RGB * A）；否则透明区 RGB 会按 GL_ONE 直接叠加，
+    # 在游戏里表现为每个部件的矩形色块 / 亮边。alpha=0 的像素同时清零 RGB。
+    arr = np.asarray(atlas_img).astype(np.float32)
+    a = arr[..., 3:4] / 255.0
+    arr[..., :3] = np.rint(arr[..., :3] * a)
+    atlas_img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
     return atlas_img, placed, width, H
 
 

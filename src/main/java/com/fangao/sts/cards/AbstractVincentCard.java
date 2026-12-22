@@ -62,15 +62,18 @@ public abstract class AbstractVincentCard extends CustomCard {
 
     protected AbstractVincentCard(String id, String imgName, int number, int hue,
                                   int cost, CardType type, CardRarity rarity, CardTarget target) {
-        super(id,
+        this(id, imgName,
                 CardCrawlGame.languagePack.getCardStrings(id).NAME,
-                cardImage(imgName),
-                cost,
                 CardCrawlGame.languagePack.getCardStrings(id).DESCRIPTION,
-                type,
-                VincentEnums.VINCENT_COLOR,
-                rarity,
-                target);
+                number, hue, cost, type, rarity, target);
+    }
+
+    /** 供未注册进 CardStrings 的临时选择卡（如号数 / 色相选择项）复用梵高卡面样式。 */
+    protected AbstractVincentCard(String id, String imgName, String name, String description,
+                                  int number, int hue, int cost, CardType type,
+                                  CardRarity rarity, CardTarget target) {
+        super(id, name, cardImage(imgName), cost, description,
+                type, VincentEnums.VINCENT_COLOR, rarity, target);
         this.baseNumber = number;
         this.currentNumber = number;
         this.hue = hue;

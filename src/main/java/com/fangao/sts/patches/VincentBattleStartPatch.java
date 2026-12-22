@@ -3,6 +3,7 @@ package com.fangao.sts.patches;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
 import com.fangao.sts.characters.Vincent;
+import com.fangao.sts.powers.VincentNumberPower;
 import com.fangao.sts.state.VincentState;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 
@@ -18,6 +19,7 @@ public class VincentBattleStartPatch {
     public static void Prefix(AbstractPlayer __instance) {
         if (__instance instanceof Vincent) {
             VincentState.resetForBattle();
+            VincentNumberPower.applyTo(__instance);
         }
     }
 }

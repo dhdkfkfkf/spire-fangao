@@ -188,10 +188,9 @@ def render_frame(data, atlas_img, regions, skin_name, anim_name, t, scale=0.55, 
         tx = ox + scale * cxw - a00 * (dw / 2.0) - a01 * (dh / 2.0)
         ty = oy - scale * cyw - a10 * (dw / 2.0) - a11 * (dh / 2.0)
         Aff = np.array([[a00, a01, tx], [a10, a11, ty]], dtype=np.float64)
-        # premultiply alpha composite via warpAffine on RGBA (premultiply to avoid dark fringes)
+        # 图集已按游戏要求预乘 alpha（RGB * A），这里直接作为预乘源参与合成。
         src = part.astype(np.float32)
-        a = src[..., 3:4] / 255.0
-        pm = np.concatenate([src[..., :3] * a, src[..., 3:4]], axis=2)
+        pm = src
         warped = cv2.warpAffine(pm, Aff, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0,0,0,0))
         wa = warped[..., 3:4] / 255.0
         # composite over canvas (canvas opaque)
