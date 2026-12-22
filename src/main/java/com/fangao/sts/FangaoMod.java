@@ -2,6 +2,7 @@ package com.fangao.sts;
 
 import basemod.BaseMod;
 import basemod.helpers.KeywordColorInfo;
+import basemod.interfaces.AddAudioSubscriber;
 import basemod.interfaces.EditCardsSubscriber;
 import basemod.interfaces.EditKeywordsSubscriber;
 import basemod.interfaces.EditCharactersSubscriber;
@@ -49,6 +50,7 @@ import com.fangao.sts.state.ArtworkReplacementHandler;
 import com.fangao.sts.state.FangaoSave;
 import com.fangao.sts.state.VincentTurnStartSubscriber;
 import com.fangao.sts.ui.FangaoToast;
+import com.fangao.sts.ui.FrenzyScreenFx;
 import com.fangao.sts.ui.PaletteButton;
 import com.google.gson.Gson;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -70,7 +72,8 @@ public class FangaoMod implements
         EditStringsSubscriber,
         EditKeywordsSubscriber,
         PostInitializeSubscriber,
-        StartGameSubscriber {
+        StartGameSubscriber,
+        AddAudioSubscriber {
 
     public static final String MOD_ID = "fangao";
     public static final Color CHARACTER_COLOR = new Color(0.92F, 0.74F, 0.24F, 1.0F);
@@ -91,6 +94,7 @@ public class FangaoMod implements
     public FangaoMod() {
         BaseMod.subscribe(this);
         BaseMod.subscribe(new PaletteButton());
+        BaseMod.subscribe(new FrenzyScreenFx());
         BaseMod.subscribe(new FangaoToast());
         BaseMod.subscribe(new VincentTurnStartSubscriber());
         BaseMod.subscribe(new ArtworkReplacementHandler());
@@ -342,7 +346,15 @@ public class FangaoMod implements
     }
 
     @Override
+    public void receiveAddAudio() {
+        com.fangao.sts.util.FangaoAudio.registerAll();
+    }
+
+    @Override
     public void receivePostInitialize() {
+        // 预热图鉴/战斗都会用到的专属字体与号数贴图，避免渲染中途加载纹理或生成字形。
+        com.fangao.sts.ui.VincentNumbers.preload();
+        com.fangao.sts.ui.VincentFonts.preload();
         // 梵高专属事件「黄房子里的算稿」：第 1~2 层问号房，具体楼层由 spawnCondition 判定。
         BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
                 YellowHouseManuscriptEvent.ID, YellowHouseManuscriptEvent.class)

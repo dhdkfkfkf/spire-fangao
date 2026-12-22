@@ -8,6 +8,7 @@ import com.fangao.sts.state.ArtworkRegistry;
 import com.fangao.sts.state.VincentBuffs;
 import com.fangao.sts.state.VincentState;
 import com.fangao.sts.ui.FangaoToast;
+import com.fangao.sts.util.FangaoAudio;
 import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
@@ -154,6 +155,7 @@ public class PaletteAction extends AbstractGameAction {
             AbstractDungeon.handCardSelectScreen.wereCardsRetrieved = true;
             AbstractDungeon.handCardSelectScreen.selectedCards.group.clear();
             restoreExcluded(p);
+            FangaoAudio.play(FangaoAudio.PALETTE_CONFIRM);
             // 确认选牌后触发调色盘骨架动作（理性/狂热不同动作；取消不触发）。
             if (p instanceof com.fangao.sts.characters.Vincent) {
                 ((com.fangao.sts.characters.Vincent) p).playPaletteAnimation();

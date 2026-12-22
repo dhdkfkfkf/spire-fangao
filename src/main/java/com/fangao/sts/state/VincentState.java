@@ -4,6 +4,7 @@ import com.fangao.sts.cards.AbstractVincentCard;
 import com.fangao.sts.cards.derived.FractalAfterimage;
 import com.fangao.sts.characters.Vincent;
 import com.fangao.sts.powers.VincentNumberPower;
+import com.fangao.sts.util.FangaoAudio;
 import com.fangao.sts.relics.BrokenCompassRelic;
 import com.fangao.sts.relics.GoldenRulerRelic;
 import com.fangao.sts.relics.RangingMonocleRelic;
@@ -170,10 +171,14 @@ public final class VincentState {
     }
 
     public static void enterFrenzy() {
+        boolean wasFrenzy = frenzy;
         frenzy = true;
         broken = 0;
         refreshHandDisplay();
         syncNumberDisplay();
+        if (!wasFrenzy) {
+            FangaoAudio.play(FangaoAudio.ENTER_FRENZY);
+        }
     }
 
     /**
@@ -189,6 +194,9 @@ public final class VincentState {
         x = wrapNumber(newX);
         refreshHandDisplay();
         syncNumberDisplay();
+        if (wasFrenzy) {
+            FangaoAudio.play(FangaoAudio.SWITCH_RATIONAL);
+        }
         if (!wasFrenzy || AbstractDungeon.player == null || AbstractDungeon.actionManager == null) {
             return;
         }

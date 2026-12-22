@@ -10,6 +10,7 @@ import com.fangao.sts.FangaoMod;
 import com.fangao.sts.actions.PaletteAction;
 import com.fangao.sts.characters.Vincent;
 import com.fangao.sts.state.VincentState;
+import com.fangao.sts.util.FangaoAudio;
 import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.core.Settings;
@@ -169,6 +170,7 @@ public class PaletteButton implements PostUpdateSubscriber {
         }
         if (hb.clicked) {
             hb.clicked = false;
+            FangaoAudio.play(FangaoAudio.PALETTE_CLICK);
             if (!canUseRightNow()) {
                 FangaoToast.show(FangaoText.get(10, "现在不是你的回合"));
             } else if (!enoughMaterial()) {

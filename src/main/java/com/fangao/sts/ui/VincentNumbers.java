@@ -12,6 +12,13 @@ public final class VincentNumbers {
     private VincentNumbers() {
     }
 
+    /** 主菜单初始化完成后预热 1~12 号数贴图，避免在图鉴/战斗渲染中途创建纹理。 */
+    public static void preload() {
+        for (int i = 1; i <= 12; i++) {
+            get(i);
+        }
+    }
+
     public static Texture get(int number) {
         if (number < 1 || number > 12) {
             return null;
@@ -24,7 +31,7 @@ public final class VincentNumbers {
                     tex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
                     TEXTURES[number] = tex;
                 }
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
         return TEXTURES[number];
