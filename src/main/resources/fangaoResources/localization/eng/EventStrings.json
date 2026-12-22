@@ -1,0 +1,15 @@
+{
+  "fangao:YellowHouseManuscript": {
+    "NAME": "The Yellow House Manuscript",
+    "DESCRIPTIONS": [
+      "The wall is pinned full of charcoal concentric circles and division tables, yet an unfinished puddle of ultramarine lies on the corner of the desk. You reach for the brass straight ruler; it suddenly burns hot, scorching the line you miscalculated into a blackened spiral.",
+      "[Wipe away the scorch] Set the base number X to 12 for your next combat; gain 1 Base Calibration.",
+      "[Dip into the ultramarine] Lose 6 HP; gain 1 Emotional Flood; start your next combat with 1 extra loss-of-control.",
+      "[Close the folder] Leave.",
+      "You wipe away the blackened spiral and the numbers settle back into place. The ruler cools as if nothing had happened.",
+      "Ultramarine stains your fingertips, and heat spreads through your veins. You hear brushstrokes whispering at your ear.",
+      "You close the folder and leave the equations on the wall behind you.",
+      "[Leave]"
+    ]
+  }
+}

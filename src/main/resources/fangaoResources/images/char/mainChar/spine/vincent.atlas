@@ -1,0 +1,131 @@
+vincent.png
+size: 1024,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+frenzy_leg_back
+  rotate: false
+  xy: 2, 2
+  size: 168, 578
+  orig: 168, 578
+  offset: 0, 0
+  index: -1
+rational_leg_back
+  rotate: false
+  xy: 172, 2
+  size: 146, 557
+  orig: 146, 557
+  offset: 0, 0
+  index: -1
+frenzy_leg_front
+  rotate: false
+  xy: 320, 2
+  size: 239, 555
+  orig: 239, 555
+  offset: 0, 0
+  index: -1
+frenzy_torso
+  rotate: false
+  xy: 561, 2
+  size: 247, 542
+  orig: 247, 542
+  offset: 0, 0
+  index: -1
+rational_leg_front
+  rotate: false
+  xy: 2, 582
+  size: 218, 534
+  orig: 218, 534
+  offset: 0, 0
+  index: -1
+rational_torso
+  rotate: false
+  xy: 222, 582
+  size: 226, 520
+  orig: 226, 520
+  offset: 0, 0
+  index: -1
+frenzy_coat_back
+  rotate: false
+  xy: 450, 582
+  size: 312, 423
+  orig: 312, 423
+  offset: 0, 0
+  index: -1
+frenzy_coat_front
+  rotate: false
+  xy: 764, 582
+  size: 151, 408
+  orig: 151, 408
+  offset: 0, 0
+  index: -1
+rational_coat_back
+  rotate: false
+  xy: 2, 1118
+  size: 291, 401
+  orig: 291, 401
+  offset: 0, 0
+  index: -1
+rational_coat_front
+  rotate: false
+  xy: 295, 1118
+  size: 130, 388
+  orig: 130, 388
+  offset: 0, 0
+  index: -1
+frenzy_arm_front_fore
+  rotate: false
+  xy: 427, 1118
+  size: 160, 379
+  orig: 160, 379
+  offset: 0, 0
+  index: -1
+frenzy_arm_front_upper
+  rotate: false
+  xy: 589, 1118
+  size: 152, 362
+  orig: 152, 362
+  offset: 0, 0
+  index: -1
+rational_arm_front_fore
+  rotate: false
+  xy: 743, 1118
+  size: 140, 358
+  orig: 140, 358
+  offset: 0, 0
+  index: -1
+rational_arm_front_upper
+  rotate: false
+  xy: 885, 1118
+  size: 130, 340
+  orig: 130, 340
+  offset: 0, 0
+  index: -1
+frenzy_arm_back
+  rotate: false
+  xy: 2, 1521
+  size: 220, 224
+  orig: 220, 224
+  offset: 0, 0
+  index: -1
+frenzy_head
+  rotate: false
+  xy: 224, 1521
+  size: 184, 209
+  orig: 184, 209
+  offset: 0, 0
+  index: -1
+rational_arm_back
+  rotate: false
+  xy: 410, 1521
+  size: 199, 203
+  orig: 199, 203
+  offset: 0, 0
+  index: -1
+rational_head
+  rotate: false
+  xy: 611, 1521
+  size: 165, 190
+  orig: 165, 190
+  offset: 0, 0
+  index: -1

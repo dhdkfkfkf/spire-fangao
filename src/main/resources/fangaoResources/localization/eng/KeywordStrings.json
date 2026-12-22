@@ -1,0 +1,17 @@
+[
+  {
+    "PROPER_NAME": "Red",
+    "NAMES": ["Red"],
+    "DESCRIPTION": "Hue: Red. Determines the artwork pool when mixing colors in Frenzy (Red-Red / Red-Yellow / Red-Blue), and some card conditions."
+  },
+  {
+    "PROPER_NAME": "Yellow",
+    "NAMES": ["Yellow"],
+    "DESCRIPTION": "Hue: Yellow. Determines the artwork pool when mixing colors in Frenzy (Yellow-Yellow / Red-Yellow / Yellow-Blue), and some card conditions."
+  },
+  {
+    "PROPER_NAME": "Blue",
+    "NAMES": ["Blue"],
+    "DESCRIPTION": "Hue: Blue. Determines the artwork pool when mixing colors in Frenzy (Blue-Blue / Yellow-Blue / Red-Blue), and some card conditions."
+  }
+]

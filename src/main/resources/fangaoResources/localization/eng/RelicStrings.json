@@ -1,0 +1,44 @@
+{
+  "fangao:GoldenRuler": {
+    "NAME": "Golden Ruler of the Yellow House",
+    "FLAVOR": "The notches on the doorframe are older than the plaster, made to measure accounts that never quite add up.",
+    "DESCRIPTIONS": [
+      "At the start of combat, set the base number X to 6. NL Reason: the first time each turn you trigger a divisor or multiple, gain 4 Block."
+    ]
+  },
+  "fangao:BrokenCompass": {
+    "NAME": "Broken Compass",
+    "FLAVOR": "Off by half a millimeter, and the whole blueprint becomes waste paper.",
+    "DESCRIPTIONS": [
+      "Reason: if you triggered neither a divisor nor a multiple this turn, at end of turn your next Attack deals 3 additional damage."
+    ]
+  },
+  "fangao:WashJar": {
+    "NAME": "Wash Water Jar",
+    "FLAVOR": "The murky indigo holds the settled debris of the last storm.",
+    "DESCRIPTIONS": [
+      "Frenzy: the first time each turn you Exhaust a card, gain 1 Energy."
+    ]
+  },
+  "fangao:RangingMonocle": {
+    "NAME": "Measuring Monocle",
+    "FLAVOR": "Hair-thin mod 12 vernier marks are etched around the rim.",
+    "DESCRIPTIONS": [
+      "Reason: the first card each turn that triggers neither a divisor nor a multiple is treated as triggering both."
+    ]
+  },
+  "fangao:SaintRemyEasel": {
+    "NAME": "Easel of Saint-Rémy",
+    "FLAVOR": "Its wooden joints are polished bright, recognizing only the most stubborn strokes.",
+    "DESCRIPTIONS": [
+      "Whenever you switch from Frenzy back to Reason, heal 4 HP and draw 1 card."
+    ]
+  },
+  "fangao:StarryPaletteBox": {
+    "NAME": "Starry Palette Box",
+    "FLAVOR": "The paint has long dried, yet it glows on its own in the dark.",
+    "DESCRIPTIONS": [
+      "Gain 1 additional Energy each turn. NL Frenzy: your Palette requires only 1 card (enters the same-color pool of that card)."
+    ]
+  }
+}

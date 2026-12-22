@@ -1,0 +1,44 @@
+{
+  "fangao:GoldenRuler": {
+    "NAME": "黄房子里的黄金尺",
+    "FLAVOR": "门框上的刻痕比墙皮还老，专量算不准的账。",
+    "DESCRIPTIONS": [
+      "战斗开始时，基准号数 X 设为 6。 NL 理性：每回合首次触发约数或倍数时，获得 4 点格挡。"
+    ]
+  },
+  "fangao:BrokenCompass": {
+    "NAME": "断弦圆规",
+    "FLAVOR": "针尖偏了半毫米，整张图纸就成了废纸。",
+    "DESCRIPTIONS": [
+      "理性：回合结束时若本回合未触发约数或倍数，下一张攻击牌额外造成 3 点伤害。"
+    ]
+  },
+  "fangao:WashJar": {
+    "NAME": "洗笔水罐",
+    "FLAVOR": "浑浊的靛蓝里沉着上一场风暴的碎屑。",
+    "DESCRIPTIONS": [
+      "狂热：每回合首次消耗牌时，返还 1 点能量。"
+    ]
+  },
+  "fangao:RangingMonocle": {
+    "NAME": "测距单片镜",
+    "FLAVOR": "镜片边缘刻着细如发丝的 mod 12 游标。",
+    "DESCRIPTIONS": [
+      "理性：每回合第一张未触发约数或倍数的牌，视为同时触发约数与倍数。"
+    ]
+  },
+  "fangao:SaintRemyEasel": {
+    "NAME": "圣雷米画架",
+    "FLAVOR": "木榫磨得发亮，只认得最执拗的落笔。",
+    "DESCRIPTIONS": [
+      "每次从【狂热】切回【理性】时，回复 4 点生命并抽 1 张牌。"
+    ]
+  },
+  "fangao:StarryPaletteBox": {
+    "NAME": "星空调色盒",
+    "FLAVOR": "颜料已经干透，却在黑暗里自己发亮。",
+    "DESCRIPTIONS": [
+      "每回合额外获得 1 点能量。 NL 狂热：【调色盘】只需投入 1 张牌（按该牌色相进入同色池）。"
+    ]
+  }
+}

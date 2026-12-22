@@ -1,0 +1,15 @@
+{
+  "modid": "fangao",
+  "name": "数学家梵高",
+  "author_list": [
+    "dhdkfkfkf"
+  ],
+  "description": "数学家文森特·梵高：理性时以号数推演构图，弃牌演算、检索同号牌；狂热时以色彩混调画作，消耗色相牌并唤出著作收藏。在理性与狂热之间切换，把整座尖塔绘成杰作。",
+  "version": "0.1.0",
+  "sts_version": "12-18-2022",
+  "mts_version": "3.30.0",
+  "dependencies": [
+    "basemod",
+    "stslib"
+  ]
+}

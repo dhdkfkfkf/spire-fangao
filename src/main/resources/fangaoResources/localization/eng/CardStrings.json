@@ -1,0 +1,440 @@
+{
+  "fangao:RoughStroke2": {
+    "NAME": "Rough Stroke",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "fangao:RoughStroke3": {
+    "NAME": "Rough Stroke",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "fangao:RoughStroke4": {
+    "NAME": "Rough Stroke",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "fangao:RoughStroke6": {
+    "NAME": "Rough Stroke",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "fangao:SketchDefense2": {
+    "NAME": "Sketch Defense",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "fangao:SketchDefense3": {
+    "NAME": "Sketch Defense",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "fangao:SketchDefense4": {
+    "NAME": "Sketch Defense",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "fangao:SketchDefense6": {
+    "NAME": "Sketch Defense",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "fangao:GoldenRatio": {
+    "NAME": "Golden Ratio",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "fangao:SpatulaTuning": {
+    "NAME": "Spatula Tuning",
+    "DESCRIPTION": "Draw !M! card(s); choose 1 card in hand and change its number by +1 or -1."
+  },
+  "fangao:SketchDraft": {
+    "NAME": "Sketch Draft",
+    "DESCRIPTION": "No effect."
+  },
+  "fangao:Sunflowers": {
+    "NAME": "Sunflowers",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Apply !M! Vulnerable."
+  },
+  "fangao:WheatfieldWithCrows": {
+    "NAME": "Wheatfield with Crows",
+    "DESCRIPTION": "Deal !D! damage to the enemy with the lowest HP. If it dies, gain 2 Energy."
+  },
+  "fangao:TheSower": {
+    "NAME": "The Sower",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Apply !M! Weak."
+  },
+  "fangao:SkullWithCigarette": {
+    "NAME": "Skull with Cigarette",
+    "DESCRIPTION": "Deal !D! damage. If the target is below half HP, deal !D! damage again."
+  },
+  "fangao:ReaperInWheatfield": {
+    "NAME": "The Harvest in the Wheatfield",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Gain 1 Energy for each enemy killed."
+  },
+  "fangao:TheYellowHouse": {
+    "NAME": "The Yellow House",
+    "DESCRIPTION": "Gain !B! Block. The next card you play resolves one extra time."
+  },
+  "fangao:SunflowersInVase": {
+    "NAME": "Twelve Sunflowers in a Vase",
+    "DESCRIPTION": "Gain 2 Energy. Draw !M! cards."
+  },
+  "fangao:TheMulberryTree": {
+    "NAME": "The Mulberry Tree",
+    "DESCRIPTION": "Gain !B! Block. Put 1 card from your exhaust pile into your hand; it costs 0 this turn."
+  },
+  "fangao:TheStarryNight": {
+    "NAME": "The Starry Night",
+    "DESCRIPTION": "Draw !M! cards. All cards in your hand cost 1 less this turn."
+  },
+  "fangao:Irises": {
+    "NAME": "Irises",
+    "DESCRIPTION": "Draw !M! cards. Put 2 random cards from your exhaust pile into your hand; they cost 0 this turn."
+  },
+  "fangao:AlmondBlossom": {
+    "NAME": "Almond Blossom",
+    "DESCRIPTION": "Remove all debuffs. Gain !B! Block. Draw !M! cards."
+  },
+  "fangao:EternalGate": {
+    "NAME": "At Eternity's Gate",
+    "DESCRIPTION": "Gain !B! Block. Whenever a card is exhausted this turn, gain !M! Block."
+  },
+  "fangao:NightCafe": {
+    "NAME": "The Night Cafe",
+    "DESCRIPTION": "Gain !B! Block. Retain up to !M! cards in your hand."
+  },
+  "fangao:RedVineyard": {
+    "NAME": "The Red Vineyard",
+    "DESCRIPTION": "Deal !D! damage. Heal for 30% of the unblocked damage dealt, up to 8.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. Heal for 30% of the unblocked damage dealt, up to 10."
+  },
+  "fangao:ThePotatoEaters": {
+    "NAME": "The Potato Eaters",
+    "DESCRIPTION": "Choose !M! cards in your exhaust pile and shuffle them into your draw pile. Gain !B! Block."
+  },
+  "fangao:PortraitOfDrGachet": {
+    "NAME": "Portrait of Dr. Gachet",
+    "DESCRIPTION": "Draw !M! cards. Choose 1 card in your hand; it costs 1 less this combat."
+  },
+  "fangao:StarryNightOverRhone": {
+    "NAME": "Starry Night Over the Rhone",
+    "DESCRIPTION": "Deal !D! damage. Gain !B! Block."
+  },
+  "fangao:BedroomInArles": {
+    "NAME": "Bedroom in Arles",
+    "DESCRIPTION": "Gain !B! Block. Retain all cards in your hand. End your turn."
+  },
+  "fangao:OliveTrees": {
+    "NAME": "Olive Trees",
+    "DESCRIPTION": "Gain !B! Block. Draw 2 cards. Put 1 card from your hand on top of your draw pile."
+  },
+  "fangao:Cypresses": {
+    "NAME": "Cypresses",
+    "DESCRIPTION": "Gain !B! Block. The next attack you take this turn deals 50% less damage.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. The next attack you take this turn deals 60% less damage."
+  },
+  "fangao:SelfPortrait": {
+    "NAME": "Self-Portrait",
+    "DESCRIPTION": "Return to Reason, set X to 12, draw !M! cards."
+  },
+  "fangao:SelfPortraitBandagedEar": {
+    "NAME": "Self-Portrait with Bandaged Ear",
+    "DESCRIPTION": "Heal !M! HP. Return to Reason; set X to 6."
+  },
+  "fangao:CafeTerraceAtNight": {
+    "NAME": "Cafe Terrace at Night",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Draw !M! cards. The next card you play this turn costs 0."
+  },
+  "fangao:WheatfieldUnderThunderclouds": {
+    "NAME": "Wheatfield under Thunderclouds",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Apply !M! Weak. Return to Reason (set X to 6)."
+  },
+  "fangao:TrimEdge": {
+    "NAME": "Trim Edge",
+    "DESCRIPTION": "Reason: Choose 1 card in hand; change its number by +1 or -1. NL Frenzy: Draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Reason: Choose up to 2 cards in hand; change their numbers by +1 or -1. NL Frenzy: Draw 1 card."
+  },
+  "fangao:EmotionalFlood": {
+    "NAME": "Emotional Flood",
+    "DESCRIPTION": "Reason: Enter Frenzy. NL Frenzy: Draw 2 cards.",
+    "UPGRADE_DESCRIPTION": "Reason: Enter Frenzy and draw 1 card. NL Frenzy: Draw 3 cards."
+  },
+  "fangao:FinishingBlow": {
+    "NAME": "Finishing Blow",
+    "DESCRIPTION": "Deal !D! damage. NL Frenzy: Return to Reason after playing (set X to 1)."
+  },
+  "fangao:DualTrackSwitch": {
+    "NAME": "Dual-Track Switch",
+    "DESCRIPTION": "Switch between Reason and Frenzy; reset the loss-of-control counter. NL When returning to Reason, set X to 1.",
+    "UPGRADE_DESCRIPTION": "Switch between Reason and Frenzy; reset the loss-of-control counter; gain 3 Block after switching. NL When returning to Reason, set X to 1."
+  },
+  "fangao:BlankBreath": {
+    "NAME": "Blank Breath",
+    "DESCRIPTION": "Gain !B! Block. NL Frenzy: Gain Block, then return to Reason (set X to 6)."
+  },
+  "fangao:BlankStopBleed": {
+    "NAME": "Blank Stop-Bleed",
+    "DESCRIPTION": "Gain !B! Block. NL Frenzy: Gain Block, heal !M! HP, then return to Reason (set X to 6)."
+  },
+  "fangao:RulerStrike": {
+    "NAME": "Ruler Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If this triggers Multiple, draw 1 card."
+  },
+  "fangao:ToleranceCleave": {
+    "NAME": "Tolerance Cleave",
+    "DESCRIPTION": "Deal !D! damage. Apply !M! Vulnerable."
+  },
+  "fangao:DivisionPierce": {
+    "NAME": "Division Pierce",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If this triggers Divisor, deal !M! additional damage."
+  },
+  "fangao:TickCombo": {
+    "NAME": "Tick Combo",
+    "DESCRIPTION": "Deal !D! damage 2 times."
+  },
+  "fangao:CharcoalJab": {
+    "NAME": "Charcoal Jab",
+    "DESCRIPTION": "Deal !D! damage. NL If you have played an Attack this turn, deal 3 additional damage."
+  },
+  "fangao:BlurredStrike": {
+    "NAME": "Blurred Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If X and 5 share a Divisor/Multiple relation, deal !M! additional damage."
+  },
+  "fangao:ScorchSweep": {
+    "NAME": "Scorch Sweep",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies."
+  },
+  "fangao:SymmetricSlash": {
+    "NAME": "Symmetric Slash",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If you have played a Skill this turn, deal !M! additional damage."
+  },
+  "fangao:RemainderStrike": {
+    "NAME": "Remainder Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If the target is below half HP, deal !M! additional damage."
+  },
+  "fangao:OverloadThrust": {
+    "NAME": "Overload Thrust",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: Loss-of-control counter +1."
+  },
+  "fangao:DraftSwing": {
+    "NAME": "Draft Swing",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If the next card triggers Divisor, draw 1 card."
+  },
+  "fangao:GridShield": {
+    "NAME": "Grid Shield",
+    "DESCRIPTION": "Gain !B! Block. NL Reason: If this triggers Divisor, draw 1 card."
+  },
+  "fangao:BaseCalibration": {
+    "NAME": "Base Calibration",
+    "DESCRIPTION": "Gain !B! Block. NL Reason: Set X to 12."
+  },
+  "fangao:InkSample": {
+    "NAME": "Ink Sampling",
+    "DESCRIPTION": "Draw !M! card(s). NL Reason: The next Reason Palette this turn returns 1 discarded card to your hand."
+  },
+  "fangao:BrushWash": {
+    "NAME": "Brush Wash",
+    "DESCRIPTION": "Gain !B! Block. Discard 1 card, then draw 1 card."
+  },
+  "fangao:ProjectionBarrier": {
+    "NAME": "Projection Barrier",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "fangao:EchoGuard": {
+    "NAME": "Echo Guard",
+    "DESCRIPTION": "Gain !B! Block. If a card was exhausted this turn, gain !M! more Block."
+  },
+  "fangao:SealStopLoss": {
+    "NAME": "Seal Stop-Loss",
+    "DESCRIPTION": "Gain !B! Block. NL Reason: Clear the loss-of-control counter."
+  },
+  "fangao:FinalBreath": {
+    "NAME": "Final Breath",
+    "DESCRIPTION": "Retain up to !M! cards in your hand."
+  },
+  "fangao:PerspectiveSwap": {
+    "NAME": "Perspective Swap",
+    "DESCRIPTION": "Draw !M! cards, then discard 1 card."
+  },
+  "fangao:ZeroReset": {
+    "NAME": "Zero Reset",
+    "DESCRIPTION": "Gain !B! Block. NL Reason: Choose 1 card in hand; set its number to 1."
+  },
+  "fangao:GoldenComposition": {
+    "NAME": "Golden Composition",
+    "DESCRIPTION": "Reason: The first time you trigger Multiple each turn, gain 3 Block. NL Frenzy: The first Attack you play each turn grants 2 Block.",
+    "UPGRADE_DESCRIPTION": "Reason: The first time you trigger Multiple each turn, gain 5 Block. NL Frenzy: The first Attack you play each turn grants 3 Block."
+  },
+  "fangao:StudioLamp": {
+    "NAME": "Studio Lamp",
+    "DESCRIPTION": "Reason: At the start of your turn, if X is even, draw 1 card. NL Frenzy: The first Attack you play each turn draws 1 card.",
+    "UPGRADE_DESCRIPTION": "Reason: At the start of your turn, if X is even, draw 2 cards. NL Frenzy: The first Attack you play each turn draws 2 cards."
+  },
+  "fangao:FactorStrangle": {
+    "NAME": "Factor Strangle",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If this triggers Divisor, deal !M! damage again."
+  },
+  "fangao:FrequencyCannon": {
+    "NAME": "Frequency Cannon",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If this triggers Multiple, gain 1 Energy."
+  },
+  "fangao:CrossSection": {
+    "NAME": "Cross-Section",
+    "DESCRIPTION": "Deal !D! damage, !M! of which ignores Block."
+  },
+  "fangao:PrimeRift": {
+    "NAME": "Prime Rift",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If X is prime, deal !M! additional damage."
+  },
+  "fangao:HueSlash": {
+    "NAME": "Hue Slash",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: Deal !M! additional damage for each different hue in your hand (max 3)."
+  },
+  "fangao:VortexRaid": {
+    "NAME": "Vortex Raid",
+    "DESCRIPTION": "Deal !D! damage. Apply !M! Vulnerable."
+  },
+  "fangao:DiagonalCleave": {
+    "NAME": "Diagonal Cleave",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If X is odd, deal damage to ALL enemies instead."
+  },
+  "fangao:ScrapFlurry": {
+    "NAME": "Scrap Flurry",
+    "DESCRIPTION": "Deal !D! damage 3 times. NL Reason: Gains 1 extra hit for every 3 cards in your exhaust pile."
+  },
+  "fangao:ChainBreakExecution": {
+    "NAME": "Chain-Break Execution",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If the loss-of-control counter is at least 2, deal !M! additional damage."
+  },
+  "fangao:ModulusRedirect": {
+    "NAME": "Modulus Redirect",
+    "DESCRIPTION": "Reason: Choose 1 card in hand; set its number to the current X. NL Frenzy: Draw !M! cards.",
+    "UPGRADE_DESCRIPTION": "Reason: Choose up to 2 cards in hand; set their numbers to the current X. NL Frenzy: Draw !M! cards."
+  },
+  "fangao:CommonSupply": {
+    "NAME": "Common Supply",
+    "DESCRIPTION": "Gain !B! Block. NL Reason: If this triggers Multiple, gain 1 Energy."
+  },
+  "fangao:FrameRecycle": {
+    "NAME": "Frame Recycle",
+    "DESCRIPTION": "Shuffle up to !M! cards from your exhaust pile into your draw pile. NL Reason: One of them may have its number set to 6."
+  },
+  "fangao:TuningAmplifier": {
+    "NAME": "Tuning Amplifier",
+    "DESCRIPTION": "Draw !M! cards. The next Palette this turn requires only 1 card."
+  },
+  "fangao:SymmetricGuard": {
+    "NAME": "Symmetric Guard",
+    "DESCRIPTION": "Gain !B! Block. NL Reason: If X is even, gain !M! more Block."
+  },
+  "fangao:PhaseShuffle": {
+    "NAME": "Phase Shuffle",
+    "DESCRIPTION": "Discard your hand and draw that many cards. NL Reason: Set X to 6.",
+    "UPGRADE_DESCRIPTION": "Discard your hand and draw that many cards plus 1. NL Reason: Set X to 6."
+  },
+  "fangao:EmberRenewal": {
+    "NAME": "Ember Renewal",
+    "DESCRIPTION": "Exhaust 1 card in your hand. Gain !B! Block and draw !M! card(s)."
+  },
+  "fangao:GridLockdown": {
+    "NAME": "Grid Lockdown",
+    "DESCRIPTION": "Apply !M! Weak. NL Reason: If this card triggers Divisor or Multiple, apply 1 more Weak."
+  },
+  "fangao:CanvasFold": {
+    "NAME": "Canvas Fold",
+    "DESCRIPTION": "Retain !M! card(s) in your hand; they cost 1 less next turn."
+  },
+  "fangao:ConcentricRings": {
+    "NAME": "Concentric Rings",
+    "DESCRIPTION": "Reason: The first time you trigger Divisor each turn, gain 4 Block. NL Frenzy: The first Skill you play each turn grants 2 Block.",
+    "UPGRADE_DESCRIPTION": "Reason: The first time you trigger Divisor each turn, gain 6 Block. NL Frenzy: The first Skill you play each turn grants 3 Block."
+  },
+  "fangao:PigmentPrecipitation": {
+    "NAME": "Pigment Precipitation",
+    "DESCRIPTION": "Whenever you use the Palette, draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Whenever you use the Palette, draw 1 card. In Frenzy, draw 2 cards instead."
+  },
+  "fangao:IgnitionThreshold": {
+    "NAME": "Ignition Threshold",
+    "DESCRIPTION": "Reason: You enter Frenzy only after 4 loss-of-control stacks. NL Frenzy: The first Attack you play each turn deals 4 additional damage.",
+    "UPGRADE_DESCRIPTION": "Reason: You enter Frenzy only after 5 loss-of-control stacks. NL Frenzy: The first Attack you play each turn deals 6 additional damage."
+  },
+  "fangao:MaterialReuse": {
+    "NAME": "Material Reuse",
+    "DESCRIPTION": "Once per battle, when your exhaust pile reaches 5 cards, gain 1 Energy and 6 Block (Frenzy: 3 Block).",
+    "UPGRADE_DESCRIPTION": "Once per battle, when your exhaust pile reaches 5 cards, gain 2 Energy and 9 Block (Frenzy: 4 Block)."
+  },
+  "fangao:InverseLight": {
+    "NAME": "Backlight Strokes",
+    "DESCRIPTION": "Reason: The first time you trigger Divisor each turn, deal 4 damage to ALL enemies. NL Frenzy: The first Attack you play each turn deals 6 damage to ALL enemies.",
+    "UPGRADE_DESCRIPTION": "Reason: The first time you trigger Divisor each turn, deal 6 damage to ALL enemies. NL Frenzy: The first Attack you play each turn deals 8 damage to ALL enemies."
+  },
+  "fangao:StarMoonFinale": {
+    "NAME": "Star-Moon Finale",
+    "DESCRIPTION": "Deal !D! damage. NL Reason: If you have triggered both Divisor and Multiple this turn, deal damage to ALL enemies instead."
+  },
+  "fangao:OverlimitDeconstruct": {
+    "NAME": "Overlimit Deconstruct",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Exhaust all non-1 cards in your hand; deal 3 additional damage per card exhausted (Frenzy: 6).",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage to ALL enemies. Exhaust all non-1 cards in your hand; deal 4 additional damage per card exhausted (Frenzy: 8)."
+  },
+  "fangao:AbsoluteDivision": {
+    "NAME": "Absolute Division",
+    "DESCRIPTION": "Deal !D! damage. NL This play counts as triggering both Divisor and Multiple."
+  },
+  "fangao:SacrificialScroll": {
+    "NAME": "Sacrificial Scroll",
+    "DESCRIPTION": "Deal damage to a random enemy equal to the number of cards in your exhaust pile × !M!."
+  },
+  "fangao:AbyssVortex": {
+    "NAME": "Abyss Vortex",
+    "DESCRIPTION": "Deal !D! damage. Apply !M! Vulnerable."
+  },
+  "fangao:FinalExecution": {
+    "NAME": "Final Execution",
+    "DESCRIPTION": "Deal !D! damage. NL After playing, return to Reason and clear the loss-of-control counter."
+  },
+  "fangao:FullSpectrumRepaint": {
+    "NAME": "Full-Spectrum Repaint",
+    "DESCRIPTION": "Draw !M! card(s). NL Reason: Change the hue of the top 3 cards of your draw pile to the chosen color. NL Frenzy: Change the hue of up to 3 cards in your hand to the chosen color.",
+    "UPGRADE_DESCRIPTION": "Draw !M! card(s). NL Reason: Change the hue of the top 5 cards of your draw pile to the chosen color. NL Frenzy: Change the hue of up to 5 cards in your hand to the chosen color."
+  },
+  "fangao:TimeWhitespace": {
+    "NAME": "Time Whitespace",
+    "DESCRIPTION": "Gain !B! Block. NL Frenzy: Gain Block, return to Reason, and end your turn."
+  },
+  "fangao:MyriadReset": {
+    "NAME": "Myriad Reset",
+    "DESCRIPTION": "Shuffle all cards in your exhaust pile into your draw pile; remove this card from combat.",
+    "UPGRADE_DESCRIPTION": "Shuffle all cards in your exhaust pile into your draw pile; gain 5 Block (Frenzy: 2). Remove this card from combat."
+  },
+  "fangao:CrazyResonance": {
+    "NAME": "Crazy Resonance",
+    "DESCRIPTION": "Enter Frenzy (no effect if already in Frenzy). Draw !M! cards. Your next Frenzy card this turn does not cost HP."
+  },
+  "fangao:GeometrySanctuary": {
+    "NAME": "Geometry Sanctuary",
+    "DESCRIPTION": "Gain !B! Block. Become immune to debuffs this turn."
+  },
+  "fangao:InfiniteFractal": {
+    "NAME": "Infinite Fractal",
+    "DESCRIPTION": "Reason: Whenever you gain Energy from Multiple, generate a Fractal Afterimage (deals 5 damage). NL Frenzy: The first Attack you play each turn generates a Fractal Afterimage.",
+    "UPGRADE_DESCRIPTION": "Reason: Whenever you gain Energy from Multiple, generate a Fractal Afterimage (deals 8 damage). NL Frenzy: The first 2 Attacks you play each turn each generate a Fractal Afterimage."
+  },
+  "fangao:SelfPortraitEngraving": {
+    "NAME": "Self-Portrait Engraving",
+    "DESCRIPTION": "Whenever you return from Frenzy to Reason, heal 5 HP. Up to twice per battle.",
+    "UPGRADE_DESCRIPTION": "Whenever you return from Frenzy to Reason, heal 7 HP. Up to twice per battle."
+  },
+  "fangao:LossOfControlResonance": {
+    "NAME": "Loss-of-Control Resonance",
+    "DESCRIPTION": "Whenever you lose HP from playing a card in Frenzy, deal 4 damage to a random enemy (8 in Frenzy).",
+    "UPGRADE_DESCRIPTION": "Whenever you lose HP from playing a card in Frenzy, deal 6 damage to a random enemy (12 in Frenzy)."
+  },
+  "fangao:AxiomEye": {
+    "NAME": "Axiom Eye",
+    "DESCRIPTION": "Innate. NL Reason: The first card you play each turn counts as satisfying both Divisor and Multiple for judgment. NL Frenzy: The first Attack you play each turn deals 6 additional damage.",
+    "UPGRADE_DESCRIPTION": "Innate. NL Reason: Every card you play counts as satisfying both Divisor and Multiple for judgment. NL Frenzy: The first Attack you play each turn deals 9 additional damage."
+  },
+  "fangao:EverBurningStudio": {
+    "NAME": "Ever-Burning Studio",
+    "DESCRIPTION": "Reason: The first time a card is exhausted each turn, gain 1 Energy. NL Frenzy: The first Attack you play each turn grants 1 Energy.",
+    "UPGRADE_DESCRIPTION": "Reason: The first 2 times cards are exhausted each turn, gain 1 Energy each. NL Frenzy: The first 2 Attacks you play each turn each grant 1 Energy."
+  },
+  "fangao:FractalAfterimage": {
+    "NAME": "Fractal Afterimage",
+    "DESCRIPTION": "Deal !D! damage."
+  }
+}
