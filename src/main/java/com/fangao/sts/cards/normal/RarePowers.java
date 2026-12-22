@@ -1,6 +1,7 @@
 package com.fangao.sts.cards.normal;
 
 import com.fangao.sts.FangaoMod;
+import com.fangao.sts.cards.derived.FractalAfterimage;
 import com.fangao.sts.cards.AbstractVincentCard;
 import com.fangao.sts.powers.VincentBuffPower;
 import com.fangao.sts.state.VincentBuffs;
@@ -20,6 +21,8 @@ public final class RarePowers {
 
         public InfiniteFractal() {
             super(ID, "InfiniteFractal", 12, HUE_BLUE, 2, CardType.POWER, CardRarity.RARE, CardTarget.SELF);
+            // 与风云《创刀》一致：用原版 cardsToPreview 在长按/预览时展示会生成的构件。
+            this.cardsToPreview = new FractalAfterimage(5);
             this.initializeDescription();
         }
 
@@ -43,6 +46,7 @@ public final class RarePowers {
             if (!this.upgraded) {
                 upgradeName();
                 applyUpgradeDescription();
+                this.cardsToPreview = new FractalAfterimage(8);
                 this.initializeDescription();
             }
         }

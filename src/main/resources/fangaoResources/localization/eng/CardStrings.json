@@ -292,7 +292,7 @@
   },
   "fangao:ScrapFlurry": {
     "NAME": "Scrap Flurry",
-    "DESCRIPTION": "Deal !D! damage 3 times. NL fangao:reason: Gains 1 extra hit for every 3 cards in your fangao:exhaust-pile."
+    "DESCRIPTION": "Deal !D! damage !M! times. NL fangao:reason: Gains 1 extra hit for every 3 cards in your fangao:exhaust-pile."
   },
   "fangao:ChainBreakExecution": {
     "NAME": "Chain-Break Execution",

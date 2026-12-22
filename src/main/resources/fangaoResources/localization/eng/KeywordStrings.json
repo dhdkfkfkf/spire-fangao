@@ -25,7 +25,7 @@
     "NAMES": [
       "frenzy"
     ],
-    "DESCRIPTION": "Frenzy: Numbers are inactive. Whenever you play a card, lose 1 HP, Exhaust it, then resolve its Frenzy effect (Attacks deal about double damage and Block is about halved). Frenzy does not end automatically; cards that return to Reason end it."
+    "DESCRIPTION": "Frenzy: Numbers are inactive. Whenever you play a card, lose 1 HP, Exhaust it, then resolve its Frenzy effect (Attacks deal about double damage and Block is about halved). Non-Artwork cards that return to Reason do not Exhaust (Artwork cards still Exhaust). Frenzy does not end automatically; cards that return to Reason end it."
   },
   {
     "PROPER_NAME": "Reason",

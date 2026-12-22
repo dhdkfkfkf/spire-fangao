@@ -402,18 +402,56 @@ public final class UncommonAttacks {
     /** 残稿连刺：理性 3（升级 4）伤害 3 次，消耗堆每有 3 张牌额外 +1 段；狂热 6（升级 8）伤害 3 次。 */
     public static class ScrapFlurry extends AbstractVincentCard {
         public static final String ID = FangaoMod.makeID("ScrapFlurry");
+        private static final int BASE_HITS = 3;
 
         public ScrapFlurry() {
             super(ID, "ScrapFlurry", 2, HUE_RED, 0, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY);
             this.rationalDamage = 3;
             this.frenzyDamage = 6;
+            this.baseMagicNumber = BASE_HITS;
+            this.magicNumber = BASE_HITS;
             this.syncStateStats();
             this.initializeDescription();
         }
 
+        private int currentHits() {
+            AbstractPlayer p = AbstractDungeon.player;
+            if (p == null || !VincentState.isInCombat() || VincentState.isFrenzy()) {
+                return BASE_HITS;
+            }
+            return BASE_HITS + (p.exhaustPile.size() / 3);
+        }
+
+        private void refreshHitsDisplay() {
+            int hits = currentHits();
+            if (this.magicNumber != hits) {
+                this.baseMagicNumber = hits;
+                this.magicNumber = hits;
+                this.initializeDescription();
+            }
+        }
+
+        @Override
+        public void update() {
+            super.update();
+            refreshHitsDisplay();
+        }
+
+        @Override
+        public void applyPowers() {
+            refreshHitsDisplay();
+            super.applyPowers();
+        }
+
+        @Override
+        public void calculateCardDamage(AbstractMonster mo) {
+            refreshHitsDisplay();
+            super.calculateCardDamage(mo);
+        }
+
         @Override
         public void useRational(AbstractPlayer p, AbstractMonster m) {
-            int hits = 3 + (p.exhaustPile.size() / 3);
+            int hits = BASE_HITS + (p.exhaustPile.size() / 3);
             for (int i = 0; i < hits; i++) {
                 hit(p, m, this.damage, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
             }
@@ -421,7 +459,7 @@ public final class UncommonAttacks {
 
         @Override
         public void useFrenzy(AbstractPlayer p, AbstractMonster m) {
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < BASE_HITS; i++) {
                 hit(p, m, this.damage, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
             }
         }

@@ -1,6 +1,7 @@
 package com.fangao.sts.state;
 
 import com.fangao.sts.cards.AbstractVincentCard;
+import com.fangao.sts.cards.artwork.AbstractArtworkCard;
 import com.fangao.sts.cards.derived.FractalAfterimage;
 import com.fangao.sts.characters.Vincent;
 import com.fangao.sts.powers.VincentNumberPower;
@@ -62,6 +63,8 @@ public final class VincentState {
         boolean chainTriggered;
         boolean doubleNext;
         boolean brokenCompassHit;
+        AbstractCard card;
+        boolean restoreExhaust;
     }
 
     private VincentState() {
@@ -215,6 +218,10 @@ public final class VincentState {
      */
     public static void switchToRational(int newX) {
         boolean wasFrenzy = frenzy;
+        if (wasFrenzy) {
+            // 切回理性的牌不支付狂热消耗：取消本次出牌的消耗标记，并暂存/恢复牌本身的消耗属性。
+            protectSwitchCardFromFrenzyExhaust();
+        }
         frenzy = false;
         broken = 0;
         x = wrapNumber(newX);
@@ -236,6 +243,24 @@ public final class VincentState {
             p.getRelic(SaintRemyEaselRelic.ID).flash();
             AbstractDungeon.actionManager.addToBottom(new HealAction(p, p, 4));
             AbstractDungeon.actionManager.addToBottom(new DrawCardAction(p, 1));
+        }
+    }
+
+    private static void protectSwitchCardFromFrenzyExhaust() {
+        PlayContext ctx = PLAY_STACK.peek();
+        if (ctx == null || ctx.card == null) {
+            return;
+        }
+        AbstractCard card = ctx.card;
+        // 著作牌仍遵循“使用后消耗”的统一定位，即使效果切回理性也照常消耗。
+        if (card instanceof AbstractArtworkCard) {
+            return;
+        }
+        card.exhaustOnUseOnce = false;
+        FRENZY_PLAYED.remove(card);
+        if (card.exhaust) {
+            card.exhaust = false;
+            ctx.restoreExhaust = true;
         }
     }
 
@@ -336,6 +361,7 @@ public final class VincentState {
             return;
         }
         PlayContext ctx = new PlayContext();
+        ctx.card = card;
         ctx.wasFrenzy = frenzy;
 
         // 断弦圆规：本回合结束武装的下一张攻击牌 +3 伤害，在此消费并记录到本张牌上下文。
@@ -557,6 +583,10 @@ public final class VincentState {
             return;
         }
         PlayContext ctx = PLAY_STACK.pop();
+        if (ctx.restoreExhaust && ctx.card != null) {
+            // UseCardAction 已在 useCard 返回前按“不消耗”创建；恢复牌本身的消耗属性供下次出牌使用。
+            ctx.card.exhaust = true;
+        }
 
         // 黄房子：只重复下一张牌的效果，不重复付费、扣血、消耗或额外出牌流程。
         if (ctx.doubleNext) {

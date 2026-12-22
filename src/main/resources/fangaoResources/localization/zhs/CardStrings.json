@@ -292,7 +292,7 @@
   },
   "fangao:ScrapFlurry": {
     "NAME": "残稿连刺",
-    "DESCRIPTION": "造成 !D! 点伤害 3 次。 NL fangao:理性：fangao:消耗堆每有 3 张牌，额外增加 1 段。"
+    "DESCRIPTION": "造成 !D! 点伤害 !M! 次。 NL fangao:理性：fangao:消耗堆每有 3 张牌，额外增加 1 段。"
   },
   "fangao:ChainBreakExecution": {
     "NAME": "断链处决",
