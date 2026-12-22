@@ -107,20 +107,20 @@ def main():
     corpse.save(os.path.join(OUT_CHAR, "corpse.png"))
 
     # 篝火立绘（透明底 1920x1136，角色坐在左下）
+    # 缩放到与游戏原版 shoulder（约 848x694 内容）接近的占比，避免遮挡营火界面中间按钮。
+    REST_SCALE = 0.72
+    REST_BOTTOM_MARGIN = 40
     rgb, alpha = grabcut_rgba(os.path.join(RAW, "rest.png"), margin_ratio=0.015, min_area_frac=0.0015)
     src = make_rgba(rgb, alpha)
-    # 直接铺到 1920x1136 透明画布（原图比例接近 1.69，轻微缩放）
+    # 铺到 1920x1136 透明画布：保持左下锚点，只缩小人物本身。
     bbox = src.getbbox()
     obj = src.crop(bbox)
     canvas = Image.new("RGBA", (1920, 1136), (0, 0, 0, 0))
-    s = max(1920 / 1344.0, 1136 / 800.0)
+    s = max(1920 / 1344.0, 1136 / 800.0) * REST_SCALE
     nw, nh = int(round(obj.width * s)), int(round(obj.height * s))
     obj = obj.resize((nw, nh), Image.LANCZOS)
-    ox = max(0, min(1920 - nw, bbox[0] - 0))
-    oy = max(0, min(1136 - nh, bbox[1] - 0))
-    # 以原图坐标比例放置（左下角色，不居中）
     ox = int(round(bbox[0] * 1920 / 1344.0))
-    oy = int(round(bbox[1] * 1136 / 800.0))
+    oy = max(0, 1136 - REST_BOTTOM_MARGIN - nh)
     canvas.alpha_composite(obj, (ox, oy))
     for name in ("shoulder.png", "shoulder2.png", "rest.png"):
         canvas.save(os.path.join(OUT_CHAR, name))

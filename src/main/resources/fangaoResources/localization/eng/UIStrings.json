@@ -42,7 +42,7 @@
       "Choose an artwork to collect",
       "",
       "Collect Artwork",
-      "Choose 1 of 3 uncollected artworks and add it to your collection. Does not consume a campfire action.",
+      "Choose 1 of all 24 artworks and add it to your collection. Does not consume a campfire action.",
       "\"%s\" is already collected",
       "Collected \"%s\"; removed \"%s\"",
       "Kept the existing collection",

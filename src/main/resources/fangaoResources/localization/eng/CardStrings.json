@@ -348,8 +348,8 @@
   },
   "fangao:IgnitionThreshold": {
     "NAME": "Ignition Threshold",
-    "DESCRIPTION": "Reason: You enter Frenzy only after 4 loss-of-control stacks. NL Frenzy: The first Attack you play each turn deals 4 additional damage.",
-    "UPGRADE_DESCRIPTION": "Reason: You enter Frenzy only after 5 loss-of-control stacks. NL Frenzy: The first Attack you play each turn deals 6 additional damage."
+    "DESCRIPTION": "Reason: You enter Frenzy only after 2 loss-of-control stacks. NL Frenzy: The first Attack you play each turn deals 4 additional damage.",
+    "UPGRADE_DESCRIPTION": "Reason: You enter Frenzy only after 3 loss-of-control stacks. NL Frenzy: The first Attack you play each turn deals 6 additional damage."
   },
   "fangao:MaterialReuse": {
     "NAME": "Material Reuse",

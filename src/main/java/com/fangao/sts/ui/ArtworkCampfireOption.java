@@ -15,7 +15,7 @@ public class ArtworkCampfireOption extends AbstractCampfireOption {
         // 每次重新打开营火都会构造新选项，重置本次营火的使用标记。
         usedThisCampfire = false;
         this.label = FangaoText.get(40, "收录名画");
-        this.description = FangaoText.get(41, "从三幅未收录的著作牌中选择一张，加入著作收藏。不占用营火行动次数。");
+        this.description = FangaoText.get(41, "从全部 24 幅著作牌中选择一张，加入著作收藏。不占用营火行动次数。");
         this.img = ImageMaster.loadImage(FangaoMod.makeImagePath("ui/campfire_art.png"));
         this.usable = true;
     }

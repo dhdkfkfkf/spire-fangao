@@ -36,7 +36,7 @@ public final class VincentState {
     public static final int DEFAULT_X = 6;
     public static final int MIN_NUMBER = 1;
     public static final int MAX_NUMBER = 12;
-    public static final int DEFAULT_FRENZY_THRESHOLD = 3;
+    public static final int DEFAULT_FRENZY_THRESHOLD = 1;
 
     private static boolean frenzy = false;
     private static int x = DEFAULT_X;
@@ -146,7 +146,7 @@ public final class VincentState {
         syncNumberDisplay();
     }
 
-    /** 失控阈值 = 基础 3 + 能力修正（燃点阈值 +1/+2）。 */
+    /** 失控阈值 = 基础 1 + 能力修正（燃点阈值 +1/+2）。 */
     public static int getFrenzyThreshold() {
         int threshold = DEFAULT_FRENZY_THRESHOLD;
         if (VincentBuffs.ignitionThreshold >= 2) {

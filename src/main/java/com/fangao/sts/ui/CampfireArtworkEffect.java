@@ -2,6 +2,8 @@ package com.fangao.sts.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.fangao.sts.state.ArtworkCollection;
+import com.fangao.sts.state.ArtworkPool;
 import com.fangao.sts.state.ArtworkRegistry;
 import com.fangao.sts.state.ArtworkRewards;
 import com.fangao.sts.util.FangaoText;
@@ -13,6 +15,7 @@ import com.megacrit.cardcrawl.rooms.CampfireUI;
 import com.megacrit.cardcrawl.rooms.RestRoom;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -37,7 +40,11 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
         }
         if (!opened && duration < 0.7F) {
             opened = true;
-            List<String> ids = ArtworkRewards.rollChoices(3);
+            // 收录名画：展示全部 24 幅著作牌供玩家自由挑选（按六池顺序排列，可滚动浏览）。
+            List<String> ids = new ArrayList<>();
+            for (ArtworkPool pool : ArtworkPool.values()) {
+                ids.addAll(ArtworkRegistry.ids(pool));
+            }
             if (ids.isEmpty()) {
                 this.isDone = true;
                 returnToCampfire();
@@ -51,7 +58,6 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
                 }
             }
             choices = group;
-            ArtworkCampfireOption.markUsed();
             AbstractDungeon.gridSelectScreen.open(group, 1,
                     FangaoText.get(36, "选择 1 张著作牌收录"), false, false, false, false);
             return;
@@ -63,7 +69,15 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
             choices.group.remove(card);
             picked = true;
             if (card != null) {
-                ArtworkRewards.acquireFromReward(card.cardID, card.upgraded);
+                ArtworkPool pool = ArtworkRegistry.poolOf(card.cardID);
+                boolean duplicate = pool != null && ArtworkCollection.contains(pool, card.cardID);
+                if (duplicate) {
+                    // 选到已收录作品：仅提示，不消耗本次营火的收录机会。
+                    ArtworkRewards.acquireFromReward(card.cardID, card.upgraded);
+                } else {
+                    ArtworkCampfireOption.markUsed();
+                    ArtworkRewards.acquireFromReward(card.cardID, card.upgraded);
+                }
             }
             if (AbstractDungeon.getCurrRoom() instanceof RestRoom) {
                 ((RestRoom) AbstractDungeon.getCurrRoom()).fadeIn();

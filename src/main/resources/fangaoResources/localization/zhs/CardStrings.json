@@ -348,8 +348,8 @@
   },
   "fangao:IgnitionThreshold": {
     "NAME": "燃点阈值",
-    "DESCRIPTION": "理性：失控计数达到 4 次才进入狂热。 NL 狂热：每回合第一次打出攻击牌时，额外造成 4 点伤害。",
-    "UPGRADE_DESCRIPTION": "理性：失控计数达到 5 次才进入狂热。 NL 狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。"
+    "DESCRIPTION": "理性：失控计数达到 2 次才进入狂热。 NL 狂热：每回合第一次打出攻击牌时，额外造成 4 点伤害。",
+    "UPGRADE_DESCRIPTION": "理性：失控计数达到 3 次才进入狂热。 NL 狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。"
   },
   "fangao:MaterialReuse": {
     "NAME": "耗材再利用",
