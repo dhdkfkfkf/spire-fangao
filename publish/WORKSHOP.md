@@ -1,5 +1,8 @@
 # 创意工坊文案（最终版）
 
+- 工坊链接：https://steamcommunity.com/sharedfiles/filedetails/?id=3860757608
+- 条目 ID：3860757608
+
 ## 封面
 
 - `publish/workshop_cover.png`（512×512，533 KB，推荐上传）

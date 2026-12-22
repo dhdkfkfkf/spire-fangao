@@ -114,4 +114,4 @@ dist/                               构建产物（发布时上传 Release）
 ## 反馈
 
 - 问题反馈：https://github.com/dhdkfkfkf/spire-fangao/issues
-- 创意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=<WORKSHOP_ID>
+- 创意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=3860757608
