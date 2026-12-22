@@ -60,7 +60,7 @@ public final class RarePowers {
         }
     }
 
-    /** 自画像铭刻：每次从狂热切回理性回复 5（升级 7）生命；每场战斗最多触发 2 次。 */
+    /** 自画像铭刻：每次从狂热切回理性回复 5（升级 7）生命；无次数限制。 */
     public static class SelfPortraitEngraving extends AbstractVincentCard {
         public static final String ID = FangaoMod.makeID("SelfPortraitEngraving");
 

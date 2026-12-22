@@ -280,7 +280,7 @@
   },
   "fangao:HueSlash": {
     "NAME": "色阶斩击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：手牌每种不同fangao:色相额外造成 !M! 点伤害（最多 3 种）。"
+    "DESCRIPTION": "造成 !D! 点伤害（fangao:理性时已计入手牌色相加成）。 NL fangao:理性：手牌每种不同fangao:色相使伤害额外 + !M!（最多 3 种）。"
   },
   "fangao:VortexRaid": {
     "NAME": "涡流突袭",
@@ -353,8 +353,8 @@
   },
   "fangao:MaterialReuse": {
     "NAME": "耗材再利用",
-    "DESCRIPTION": "每场战斗fangao:消耗堆首次达到 5 张时，获得 1 点能量与 6 点格挡（fangao:狂热：3 点格挡）。",
-    "UPGRADE_DESCRIPTION": "每场战斗fangao:消耗堆首次达到 5 张时，获得 2 点能量与 9 点格挡（fangao:狂热：4 点格挡）。"
+    "DESCRIPTION": "每回合限一次：fangao:消耗堆达到 5 张时，获得 1 点能量与 6 点格挡（fangao:狂热：3 点格挡）。之后每回合开始时若仍达到 5 张则自动触发。",
+    "UPGRADE_DESCRIPTION": "每回合限一次：fangao:消耗堆达到 5 张时，获得 2 点能量与 9 点格挡（fangao:狂热：4 点格挡）。之后每回合开始时若仍达到 5 张则自动触发。"
   },
   "fangao:InverseLight": {
     "NAME": "逆光笔触",
@@ -376,7 +376,7 @@
   },
   "fangao:SacrificialScroll": {
     "NAME": "献祭画卷",
-    "DESCRIPTION": "对随机敌人造成等同于fangao:消耗堆牌数 × !M! 的伤害。"
+    "DESCRIPTION": "对随机敌人造成等同于fangao:消耗堆牌数 × !M! 的伤害（当前 !D! 点伤害）。"
   },
   "fangao:AbyssVortex": {
     "NAME": "深渊漩涡",
@@ -415,8 +415,8 @@
   },
   "fangao:SelfPortraitEngraving": {
     "NAME": "自画像铭刻",
-    "DESCRIPTION": "每次从fangao:狂热切回fangao:理性时，回复 5 点生命；每场战斗最多触发 2 次。",
-    "UPGRADE_DESCRIPTION": "每次从fangao:狂热切回fangao:理性时，回复 7 点生命；每场战斗最多触发 2 次。"
+    "DESCRIPTION": "每次从fangao:狂热切回fangao:理性时，回复 5 点生命。",
+    "UPGRADE_DESCRIPTION": "每次从fangao:狂热切回fangao:理性时，回复 7 点生命。"
   },
   "fangao:LossOfControlResonance": {
     "NAME": "失控共鸣",

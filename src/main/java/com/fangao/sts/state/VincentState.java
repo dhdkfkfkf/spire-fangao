@@ -213,7 +213,7 @@ public final class VincentState {
     /**
      * 切回理性。X 变为切回理性那张牌的号数（无号数牌由卡牌传入牌面指定值）。
      * 先完成状态切换，再结算退出狂热的回血/抽牌：
-     * - 《自画像铭刻》回复 5/7 生命（每场战斗最多 2 次）；
+     * - 《自画像铭刻》回复 5/7 生命（无次数限制）；
      * - 《圣雷米画架》回复 4 点生命并抽 1 张牌。
      */
     public static void switchToRational(int newX) {
@@ -234,9 +234,8 @@ public final class VincentState {
             return;
         }
         AbstractPlayer p = AbstractDungeon.player;
-        if (VincentBuffs.selfPortraitEngraving > 0 && VincentBuffs.selfPortraitHealsUsed < 2) {
+        if (VincentBuffs.selfPortraitEngraving > 0) {
             int heal = VincentBuffs.selfPortraitEngraving >= 2 ? 7 : 5;
-            VincentBuffs.selfPortraitHealsUsed++;
             AbstractDungeon.actionManager.addToBottom(new HealAction(p, p, heal));
         }
         if (p.hasRelic(SaintRemyEaselRelic.ID)) {
@@ -262,6 +261,26 @@ public final class VincentState {
             card.exhaust = false;
             ctx.restoreExhaust = true;
         }
+    }
+
+    /**
+     * 耗材再利用：当前消耗堆达到 5 张且本回合尚未触发时，获得能量与格挡。
+     * 首次达成回合由消耗事件触发，之后每个回合开始时由回合开始订阅自动检查触发；
+     * 每回合最多触发一次，消耗堆被清回 5 张以下时不触发。
+     */
+    public static void tryTriggerMaterialReuse(AbstractPlayer p) {
+        if (p == null || VincentBuffs.materialReuse <= 0
+                || VincentBuffs.materialReuseTriggeredThisTurn
+                || p.exhaustPile == null || p.exhaustPile.size() < 5
+                || AbstractDungeon.actionManager == null) {
+            return;
+        }
+        VincentBuffs.materialReuseTriggeredThisTurn = true;
+        boolean upg = VincentBuffs.materialReuse >= 2;
+        int energy = upg ? 2 : 1;
+        int block = isFrenzy() ? (upg ? 4 : 3) : (upg ? 9 : 6);
+        AbstractDungeon.actionManager.addToBottom(new GainEnergyAction(energy));
+        AbstractDungeon.actionManager.addToBottom(new GainBlockAction(p, p, block));
     }
 
     public static void setNextCardDouble(boolean value) {

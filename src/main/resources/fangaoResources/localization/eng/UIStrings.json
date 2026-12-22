@@ -67,7 +67,10 @@
       "After mixing, choose 1 of the artworks above to add to your hand",
       "\"%s\": %s",
       "No matching artwork pool",
-      "Materials: %s -> %s"
+      "Materials: %s -> %s",
+      "Attack",
+      "Skill",
+      "Power"
     ]
   }
 }

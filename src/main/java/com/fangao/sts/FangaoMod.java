@@ -357,6 +357,7 @@ public class FangaoMod implements
         // 预热图鉴/战斗都会用到的专属字体与号数贴图，避免渲染中途加载纹理或生成字形。
         com.fangao.sts.ui.VincentNumbers.preload();
         com.fangao.sts.ui.VincentFonts.preload();
+        com.fangao.sts.patches.VincentCardTypePatch.preload();
         // 梵高专属事件「黄房子里的算稿」：第 1~2 层问号房，具体楼层由 spawnCondition 判定。
         BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
                 YellowHouseManuscriptEvent.ID, YellowHouseManuscriptEvent.class)

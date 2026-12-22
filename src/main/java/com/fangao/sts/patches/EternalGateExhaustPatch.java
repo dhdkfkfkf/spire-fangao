@@ -43,14 +43,7 @@ public class EternalGateExhaustPatch {
             AbstractDungeon.actionManager.addToTop(new GainBlockAction(p, p, block));
         }
 
-        if (VincentBuffs.materialReuse > 0 && !VincentBuffs.materialReuseUsed && p.exhaustPile.size() >= 5) {
-            VincentBuffs.materialReuseUsed = true;
-            boolean upg = VincentBuffs.materialReuse >= 2;
-            int energy = upg ? 2 : 1;
-            int blk = VincentState.isFrenzy() ? (upg ? 4 : 3) : (upg ? 9 : 6);
-            AbstractDungeon.actionManager.addToTop(new GainBlockAction(p, p, blk));
-            AbstractDungeon.actionManager.addToTop(new GainEnergyAction(energy));
-        }
+        VincentState.tryTriggerMaterialReuse(p);
 
         if (!VincentState.isFrenzy() && VincentBuffs.everBurningStudio > 0) {
             int max = VincentBuffs.everBurningStudio >= 2 ? 2 : 1;

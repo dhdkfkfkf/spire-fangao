@@ -54,7 +54,7 @@ public final class VincentFonts {
         ensureInit();
     }
 
-    private static void ensureInit() {
+    private static synchronized void ensureInit() {
         if (initialized || failed) {
             return;
         }
@@ -70,18 +70,15 @@ public final class VincentFonts {
             smallUpgraded = make(26.0F, true, glyphs);
             largeNormal = make(46.0F, false, glyphs);
             largeUpgraded = make(46.0F, true, glyphs);
-            generator.dispose();
-            generator = null;
+            // 保留 generator 引用，避免某些 Android 启动器的字体/Pixmap 生命周期差异下
+            // 生成器释放后再次访问其资源；字体本身为一次性烘焙，不再按需扩图。
             initialized = true;
         } catch (Throwable t) {
             failed = true;
-            if (generator != null) {
-                try {
-                    generator.dispose();
-                } catch (Throwable ignored) {
-                }
-                generator = null;
-            }
+            smallNormal = null;
+            smallUpgraded = null;
+            largeNormal = null;
+            largeUpgraded = null;
             if (Gdx.app != null) {
                 Gdx.app.log("fangao", "Vincent title font init failed, fallback to default", t);
             }

@@ -227,7 +227,25 @@ public abstract class AbstractVincentCard extends CustomCard {
     @Override
     protected void renderTitle(SpriteBatch sb) {
         if (this.isLocked || !this.isSeen) {
-            super.renderTitle(sb);
+            // 不调用 super.renderTitle：BaseMod CustomCard 会为子类生成 incremental 标题字体，
+            // 在图鉴/启动器环境下可能触发 Pixmap/纹理生命周期异常。这里直接用已烘焙字体画“?”。
+            com.badlogic.gdx.graphics.g2d.BitmapFont hiddenFont = VincentFonts.small(false);
+            float hiddenScale = this.drawScale;
+            String hiddenText = "? ? ?";
+            if (hiddenFont != null) {
+                hiddenFont.getData().setScale(hiddenScale);
+                FontHelper.renderRotatedText(sb, hiddenFont, hiddenText,
+                        this.current_x, this.current_y, 0.0F,
+                        175.0F * this.drawScale * Settings.scale,
+                        this.angle, false, Color.WHITE);
+                return;
+            }
+            FontHelper.menuBannerFont.getData().setScale(this.drawScale * 1.25F);
+            FontHelper.renderRotatedText(sb, FontHelper.menuBannerFont, hiddenText,
+                    this.current_x, this.current_y, 0.0F,
+                    175.0F * this.drawScale * Settings.scale,
+                    this.angle, false, INK_COLOR);
+            FontHelper.menuBannerFont.getData().setScale(1.0F);
             return;
         }
         com.badlogic.gdx.graphics.g2d.BitmapFont titleFont = VincentFonts.small(this.upgraded);

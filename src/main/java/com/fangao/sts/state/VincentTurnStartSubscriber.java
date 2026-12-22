@@ -40,5 +40,8 @@ public class VincentTurnStartSubscriber implements OnPlayerTurnStartSubscriber {
                 AbstractDungeon.actionManager.addToBottom(new DrawCardAction(p, draw));
             }
         }
+
+        // 耗材再利用：消耗堆仍达到 5 张时，每回合开始时自动触发一次。
+        VincentState.tryTriggerMaterialReuse(p);
     }
 }

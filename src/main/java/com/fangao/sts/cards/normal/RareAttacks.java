@@ -207,8 +207,45 @@ public final class RareAttacks {
             this.frenzyMagic = 6;
             this.baseMagicNumber = 3;
             this.magicNumber = 3;
+            this.baseDamage = 0;
+            this.damage = 0;
             this.syncStateStats();
             this.initializeDescription();
+        }
+
+        private int formulaDamage() {
+            if (!VincentState.isInCombat() || AbstractDungeon.player == null) {
+                return 0;
+            }
+            return AbstractDungeon.player.exhaustPile.size() * Math.max(0, this.magicNumber);
+        }
+
+        private void refreshFormulaDisplay() {
+            int d = formulaDamage();
+            if (this.baseDamage != d || this.damage != d || this.isDamageModified) {
+                this.baseDamage = d;
+                this.damage = d;
+                this.isDamageModified = false;
+            }
+        }
+
+        @Override
+        public void applyPowers() {
+            super.applyPowers();
+            refreshFormulaDisplay();
+        }
+
+        @Override
+        public void calculateCardDamage(AbstractMonster mo) {
+            super.calculateCardDamage(mo);
+            refreshFormulaDisplay();
+        }
+
+        @Override
+        public void update() {
+            super.update();
+            syncStateStats();
+            refreshFormulaDisplay();
         }
 
         @Override

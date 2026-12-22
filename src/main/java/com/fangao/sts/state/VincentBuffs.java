@@ -27,8 +27,8 @@ public final class VincentBuffs {
     public static int everBurningStudio = 0;      // 永燃画室
 
     // ---- 整场战斗计数器 ----
-    public static int selfPortraitHealsUsed = 0;
-    public static boolean materialReuseUsed = false;
+    /** 耗材再利用本回合是否已经触发（每回合最多一次）。 */
+    public static boolean materialReuseTriggeredThisTurn = false;
 
     // ---- 每回合计数/标记 ----
     public static int attacksPlayedThisTurn = 0;
@@ -85,8 +85,6 @@ public final class VincentBuffs {
         lossResonance = 0;
         axiomEye = 0;
         everBurningStudio = 0;
-        selfPortraitHealsUsed = 0;
-        materialReuseUsed = false;
         brokenCompassArmed = false;
         nextTurnDiscountCards.clear();
         RetainHint.clearTracking();
@@ -104,6 +102,7 @@ public final class VincentBuffs {
         firstAttackUsed = false;
         firstSkillUsed = false;
         axiomRationalUsed = 0;
+        materialReuseTriggeredThisTurn = false;
         fractalFrenzyUsed = 0;
         everBurningUsed = 0;
         debuffImmuneThisTurn = false;

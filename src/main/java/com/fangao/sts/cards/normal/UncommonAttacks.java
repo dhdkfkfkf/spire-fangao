@@ -250,9 +250,10 @@ public final class UncommonAttacks {
             this.initializeDescription();
         }
 
-        @Override
-        public void useRational(AbstractPlayer p, AbstractMonster m) {
-            hit(p, m, this.damage, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
+        private int handHueKinds(AbstractPlayer p) {
+            if (p == null || p.hand == null) {
+                return 0;
+            }
             boolean red = false;
             boolean yellow = false;
             boolean blue = false;
@@ -264,12 +265,39 @@ public final class UncommonAttacks {
                     else if (h == HUE_BLUE) blue = true;
                 }
             }
-            int kinds = (red ? 1 : 0) + (yellow ? 1 : 0) + (blue ? 1 : 0);
-            kinds = Math.min(3, kinds);
-            int bonus = kinds * this.magicNumber;
-            if (bonus > 0) {
-                hit(p, m, bonus, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
+            return Math.min(3, (red ? 1 : 0) + (yellow ? 1 : 0) + (blue ? 1 : 0));
+        }
+
+        private int dynamicRationalDamage(int base) {
+            if (!VincentState.isInCombat() || isFrenzy() || AbstractDungeon.player == null) {
+                return base;
             }
+            return base + handHueKinds(AbstractDungeon.player) * Math.max(0, this.magicNumber);
+        }
+
+        @Override
+        protected void syncStateStats() {
+            super.syncStateStats();
+            if (this.rationalDamage >= 0) {
+                boolean useFrenzy = isFrenzy() && VincentState.isInCombat();
+                this.baseDamage = useFrenzy ? this.frenzyDamage : dynamicRationalDamage(this.rationalDamage);
+            }
+        }
+
+        @Override
+        public void update() {
+            super.update();
+            if (VincentState.isInCombat() && this.rationalDamage >= 0) {
+                int desired = isFrenzy() ? this.frenzyDamage : dynamicRationalDamage(this.rationalDamage);
+                if (this.baseDamage != desired) {
+                    this.applyPowers();
+                }
+            }
+        }
+
+        @Override
+        public void useRational(AbstractPlayer p, AbstractMonster m) {
+            hit(p, m, this.damage, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
         }
 
         @Override

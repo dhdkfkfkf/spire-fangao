@@ -280,7 +280,7 @@
   },
   "fangao:HueSlash": {
     "NAME": "Hue Slash",
-    "DESCRIPTION": "Deal !D! damage. NL fangao:reason: Deal !M! additional damage for each different fangao:hue in your hand (max 3)."
+    "DESCRIPTION": "Deal !D! damage (includes hue bonus in fangao:reason). NL fangao:reason: Each different fangao:hue in your hand adds !M! damage (max 3)."
   },
   "fangao:VortexRaid": {
     "NAME": "Vortex Raid",
@@ -353,8 +353,8 @@
   },
   "fangao:MaterialReuse": {
     "NAME": "Material Reuse",
-    "DESCRIPTION": "Once per battle, when your fangao:exhaust-pile reaches 5 cards, gain 1 Energy and 6 Block (in fangao:frenzy: 3 Block).",
-    "UPGRADE_DESCRIPTION": "Once per battle, when your fangao:exhaust-pile reaches 5 cards, gain 2 Energy and 9 Block (in fangao:frenzy: 4 Block)."
+    "DESCRIPTION": "Once per turn: when your fangao:exhaust-pile reaches 5 cards, gain 1 Energy and 6 Block (in fangao:frenzy: 3 Block). If it still has 5+ cards at the start of later turns, trigger automatically.",
+    "UPGRADE_DESCRIPTION": "Once per turn: when your fangao:exhaust-pile reaches 5 cards, gain 2 Energy and 9 Block (in fangao:frenzy: 4 Block). If it still has 5+ cards at the start of later turns, trigger automatically."
   },
   "fangao:InverseLight": {
     "NAME": "Backlight Strokes",
@@ -376,7 +376,7 @@
   },
   "fangao:SacrificialScroll": {
     "NAME": "Sacrificial Scroll",
-    "DESCRIPTION": "Deal damage to a random enemy equal to the number of cards in your fangao:exhaust-pile × !M!."
+    "DESCRIPTION": "Deal damage to a random enemy equal to the number of cards in your fangao:exhaust-pile × !M! (currently !D! damage)."
   },
   "fangao:AbyssVortex": {
     "NAME": "Abyss Vortex",
@@ -415,8 +415,8 @@
   },
   "fangao:SelfPortraitEngraving": {
     "NAME": "Self-Portrait Engraving",
-    "DESCRIPTION": "Whenever you return from fangao:frenzy to fangao:reason, heal 5 HP. Up to twice per battle.",
-    "UPGRADE_DESCRIPTION": "Whenever you return from fangao:frenzy to fangao:reason, heal 7 HP. Up to twice per battle."
+    "DESCRIPTION": "Whenever you return from fangao:frenzy to fangao:reason, heal 5 HP.",
+    "UPGRADE_DESCRIPTION": "Whenever you return from fangao:frenzy to fangao:reason, heal 7 HP."
   },
   "fangao:LossOfControlResonance": {
     "NAME": "Loss-of-Control Resonance",
