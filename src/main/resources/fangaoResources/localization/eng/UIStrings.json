@@ -25,7 +25,7 @@
       "Collected artwork: \"%s\"",
       "Choose 1 card in hand; it costs 1 less this combat",
       "Choose 1 card in hand to put on top of your draw pile",
-      "Choose 1 artwork to use",
+      "Choose 1 artwork to add to your hand",
       "",
       "",
       "",
@@ -50,7 +50,24 @@
       "Current base number X = %d. NL Out-of-control count: %d/%d. NL In Rational, a card that is a divisor of X draws 1 card; a card that is a multiple of X refunds 1 Energy.",
       "Frenzy is active; numbers are currently inactive. NL Switching back to Rational sets X from the switching card.",
       "\"%s\" has been added to your artwork collection.",
-      "Click anywhere to continue"
+      "Click anywhere to continue",
+      "",
+      "",
+      "",
+      "Frenzy Mixing",
+      "Choose %d hue card(s) to mix",
+      "Selected: %s; choose %d more to determine the pool",
+      "Artwork Pools",
+      "%s (%d/%d): %s",
+      "%s: empty",
+      "Mix Preview: %s (%d/%d)",
+      "This artwork pool is empty; no artwork can be mixed",
+      "Confirming will still exhaust the chosen cards",
+      "Mixing will grant \"%s\" directly",
+      "After mixing, choose 1 of the artworks above to add to your hand",
+      "\"%s\": %s",
+      "No matching artwork pool",
+      "Materials: %s -> %s"
     ]
   }
 }

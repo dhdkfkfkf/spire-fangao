@@ -52,6 +52,7 @@ import com.fangao.sts.state.VincentTurnStartSubscriber;
 import com.fangao.sts.ui.FangaoToast;
 import com.fangao.sts.ui.FrenzyScreenFx;
 import com.fangao.sts.ui.PaletteButton;
+import com.fangao.sts.ui.PalettePreview;
 import com.google.gson.Gson;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.Settings;
@@ -94,6 +95,7 @@ public class FangaoMod implements
     public FangaoMod() {
         BaseMod.subscribe(this);
         BaseMod.subscribe(new PaletteButton());
+        BaseMod.subscribe(new PalettePreview());
         BaseMod.subscribe(new FrenzyScreenFx());
         BaseMod.subscribe(new FangaoToast());
         BaseMod.subscribe(new VincentTurnStartSubscriber());

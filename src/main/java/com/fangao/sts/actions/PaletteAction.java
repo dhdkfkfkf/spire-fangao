@@ -8,6 +8,7 @@ import com.fangao.sts.state.ArtworkRegistry;
 import com.fangao.sts.state.VincentBuffs;
 import com.fangao.sts.state.VincentState;
 import com.fangao.sts.ui.FangaoToast;
+import com.fangao.sts.ui.PalettePreview;
 import com.fangao.sts.util.FangaoAudio;
 import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
@@ -36,7 +37,6 @@ public class PaletteAction extends AbstractGameAction {
     private boolean frenzyMode = false;
     private int phase = 0;
     private float selectDelay = 0.0F;
-    private CardGroup artworkChoices = null;
 
     public PaletteAction() {
         this(2);
@@ -92,6 +92,7 @@ public class PaletteAction extends AbstractGameAction {
     public void update() {
         AbstractPlayer p = AbstractDungeon.player;
         if (p == null) {
+            PalettePreview.end();
             this.isDone = true;
             return;
         }
@@ -118,6 +119,9 @@ public class PaletteAction extends AbstractGameAction {
                     : String.format(FangaoText.get(7, "选择 %d 张手牌弃掉，计算调色点数"), required);
             // 借鉴字修：anyNumber = true 时确定键始终可用（最多选 required 张），
             // 一张不选直接点确定即取消；canPickZero = true 强制保留取消入口。
+            if (frenzyMode) {
+                PalettePreview.begin(required);
+            }
             AbstractDungeon.handCardSelectScreen.open(prompt, required, true, true);
             phase = 1;
             return;
@@ -125,6 +129,7 @@ public class PaletteAction extends AbstractGameAction {
 
         if (phase == 1) {
             if (AbstractDungeon.handCardSelectScreen.wereCardsRetrieved) {
+                PalettePreview.end();
                 restoreExcluded(p);
                 this.isDone = true;
                 return;
@@ -144,6 +149,7 @@ public class PaletteAction extends AbstractGameAction {
                 }
                 AbstractDungeon.handCardSelectScreen.wereCardsRetrieved = true;
                 AbstractDungeon.handCardSelectScreen.selectedCards.group.clear();
+                PalettePreview.end();
                 restoreExcluded(p);
                 p.hand.refreshHandLayout();
                 this.isDone = true;
@@ -154,6 +160,7 @@ public class PaletteAction extends AbstractGameAction {
             chosen.addAll(AbstractDungeon.handCardSelectScreen.selectedCards.group);
             AbstractDungeon.handCardSelectScreen.wereCardsRetrieved = true;
             AbstractDungeon.handCardSelectScreen.selectedCards.group.clear();
+            PalettePreview.end();
             restoreExcluded(p);
             FangaoAudio.play(FangaoAudio.PALETTE_CONFIRM);
             // 确认选牌后触发调色盘骨架动作（理性/狂热不同动作；取消不触发）。
@@ -184,22 +191,17 @@ public class PaletteAction extends AbstractGameAction {
                 selectDelay -= com.badlogic.gdx.Gdx.graphics.getDeltaTime();
                 return;
             }
-            if (AbstractDungeon.gridSelectScreen.selectedCards.isEmpty()) {
-                // 网格界面已关闭却没选牌：视为取消，避免卡死。
-                if (artworkChoices != null) {
-                    artworkChoices.clear();
-                    artworkChoices = null;
+            if (AbstractDungeon.cardRewardScreen.discoveryCard == null) {
+                // 原版选牌界面被意外关闭且没有选牌：结束动作，避免卡死。
+                if (AbstractDungeon.screen != AbstractDungeon.CurrentScreen.CARD_REWARD) {
+                    chosen.clear();
+                    this.isDone = true;
                 }
-                chosen.clear();
-                this.isDone = true;
                 return;
             }
-            AbstractCard picked = AbstractDungeon.gridSelectScreen.selectedCards.get(0);
-            AbstractDungeon.gridSelectScreen.selectedCards.clear();
+            AbstractCard picked = AbstractDungeon.cardRewardScreen.discoveryCard;
+            AbstractDungeon.cardRewardScreen.discoveryCard = null;
             if (picked != null) {
-                if (artworkChoices != null) {
-                    artworkChoices.group.remove(picked);
-                }
                 p.hand.addToHand(picked);
                 picked.setCostForTurn(0);
                 picked.superFlash();
@@ -315,12 +317,13 @@ public class PaletteAction extends AbstractGameAction {
             return;
         }
 
-        // 2 张二选一 / 3 张三选一：复用原版 GridCardSelectScreen。
-        CardGroup choices = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
+        // 2 张二选一 / 3 张三选一：复用原版“发现”类选牌界面（customCombatOpen），
+        // 卡牌会按数量居中排成 2 张或 3 张，与从无色牌中选一张的界面一致。
+        ArrayList<AbstractCard> choices = new ArrayList<>();
         for (ArtworkCollection.Entry e : collected) {
             AbstractCard copy = ArtworkRegistry.createCopy(e.cardId, e.upgraded);
             if (copy != null) {
-                choices.addToTop(copy);
+                choices.add(copy);
             }
         }
         if (choices.isEmpty()) {
@@ -328,16 +331,9 @@ public class PaletteAction extends AbstractGameAction {
             this.isDone = true;
             return;
         }
-        artworkChoices = choices;
-        // 清掉上一次网格界面可能残留的选择，避免取消时被误当成这次选的牌。
-        AbstractDungeon.gridSelectScreen.selectedCards.clear();
-        AbstractDungeon.gridSelectScreen.open(choices, 1,
-                FangaoText.get(24, "选择 1 张著作牌使用"), false, false, true, false);
-        // 原版 open() 只有在升级/变化/移除或商店上下文才会自动显示取消按钮；
-        // 这里手动显示，保证网格界面也能取消退出（对应上方 phase 2 的空选处理）。
-        AbstractDungeon.overlayMenu.cancelButton.show(
-                com.megacrit.cardcrawl.screens.select.GridCardSelectScreen.TEXT[1]);
+        AbstractDungeon.cardRewardScreen.customCombatOpen(
+                choices, FangaoText.get(24, "选择 1 张著作牌加入手牌"), false);
         phase = 2;
-        selectDelay = 0.20F;
+        selectDelay = 0.0F;
     }
 }

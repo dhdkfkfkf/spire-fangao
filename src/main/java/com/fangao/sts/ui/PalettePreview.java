@@ -1,0 +1,245 @@
+package com.fangao.sts.ui;
+
+import basemod.interfaces.PostRenderSubscriber;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.fangao.sts.actions.PaletteAction;
+import com.fangao.sts.state.ArtworkCollection;
+import com.fangao.sts.state.ArtworkPool;
+import com.fangao.sts.state.ArtworkRegistry;
+import com.fangao.sts.state.ArtworkRewards;
+import com.fangao.sts.state.VincentState;
+import com.fangao.sts.util.FangaoText;
+import com.megacrit.cardcrawl.cards.AbstractCard;
+import com.megacrit.cardcrawl.core.CardCrawlGame;
+import com.megacrit.cardcrawl.core.Settings;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.helpers.FontHelper;
+import com.megacrit.cardcrawl.helpers.ImageMaster;
+import com.megacrit.cardcrawl.localization.CardStrings;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 狂热调色盘混色预览（参考字修「合字预知」）：
+ * 选牌界面右侧实时显示当前选中色相牌会进入的著作池、池内已收录著作及效果；
+ * 尚未选满时显示六个著作池的收录概览，空池提示为空。
+ */
+public final class PalettePreview implements PostRenderSubscriber {
+
+    private static final Color TITLE_COLOR = new Color(0.86F, 0.73F, 0.42F, 1.0F);
+    private static final Color BODY_COLOR = new Color(0.95F, 0.92F, 0.85F, 1.0F);
+    private static final float PAD = 18.0F;
+    private static final float TITLE_GAP = 8.0F;
+    private static final float DROP = 36.0F;
+    private static final float LINE_HEIGHT = 34.0F;
+
+    private static boolean active = false;
+    private static int required = 2;
+
+    public PalettePreview() {
+    }
+
+    public static void begin(int requiredCount) {
+        active = true;
+        required = Math.max(1, requiredCount);
+    }
+
+    public static void end() {
+        active = false;
+    }
+
+    @Override
+    public void receivePostRender(SpriteBatch sb) {
+        if (!active) {
+            return;
+        }
+        if (AbstractDungeon.screen != AbstractDungeon.CurrentScreen.HAND_SELECT
+                || AbstractDungeon.handCardSelectScreen == null
+                || !VincentState.isFrenzy()) {
+            return;
+        }
+        List<AbstractCard> selected = AbstractDungeon.handCardSelectScreen.selectedCards.group;
+        if (selected.size() >= required) {
+            ArtworkPool pool = poolFor(selected);
+            if (pool == null) {
+                List<String> lines = new ArrayList<String>();
+                lines.add(FangaoText.get(65, "无法确定著作池"));
+                drawPanel(sb, FangaoText.get(53, "狂热混色"), lines);
+            } else {
+                drawPoolDetail(sb, pool, selected);
+            }
+            return;
+        }
+        drawPoolOverview(sb, selected);
+    }
+
+    private static ArtworkPool poolFor(List<AbstractCard> selected) {
+        if (selected.isEmpty()) {
+            return null;
+        }
+        int hueA = PaletteAction.hueOf(selected.get(0));
+        if (selected.size() == 1) {
+            if (required > 1) {
+                return null;
+            }
+            return ArtworkPool.fromHues(hueA, hueA);
+        }
+        int hueB = PaletteAction.hueOf(selected.get(1));
+        return ArtworkPool.fromHues(hueA, hueB);
+    }
+
+    private static void drawPoolOverview(SpriteBatch sb, List<AbstractCard> selected) {
+        String title = FangaoText.get(53, "狂热混色");
+        List<String> lines = new ArrayList<String>();
+        if (selected.isEmpty()) {
+            lines.add(String.format(FangaoText.get(54,
+                    "选择 %d 张色相牌进行混色"), required));
+        } else {
+            StringBuilder hues = new StringBuilder();
+            for (int i = 0; i < selected.size(); i++) {
+                if (i > 0) {
+                    hues.append(" + ");
+                }
+                hues.append(FangaoText.hueName(PaletteAction.hueOf(selected.get(i))));
+            }
+            lines.add(String.format(FangaoText.get(55,
+                    "已选：%s；再选 %d 张确定著作池"),
+                    hues.toString(), required - selected.size()));
+        }
+        lines.add(FangaoText.get(56, "著作池一览"));
+        for (ArtworkPool pool : ArtworkPool.values()) {
+            List<ArtworkCollection.Entry> entries = ArtworkCollection.get(pool);
+            if (entries.isEmpty()) {
+                lines.add(String.format(FangaoText.get(58, "%s：空"), pool.displayName()));
+                continue;
+            }
+            StringBuilder names = new StringBuilder();
+            for (int i = 0; i < entries.size(); i++) {
+                if (i > 0) {
+                    names.append("、");
+                }
+                names.append("《").append(ArtworkRewards.nameOf(entries.get(i).cardId)).append("》");
+            }
+            lines.add(String.format(FangaoText.get(57, "%s（%d/%d）：%s"),
+                    pool.displayName(), entries.size(), ArtworkCollection.MAX_PER_POOL,
+                    names.toString()));
+        }
+        drawPanel(sb, title, lines);
+    }
+
+    private static void drawPoolDetail(SpriteBatch sb, ArtworkPool pool, List<AbstractCard> selected) {
+        List<ArtworkCollection.Entry> entries = ArtworkCollection.get(pool);
+        String title = String.format(FangaoText.get(59, "混色预览：%s（%d/%d）"),
+                pool.displayName(), entries.size(), ArtworkCollection.MAX_PER_POOL);
+        List<String> lines = new ArrayList<String>();
+
+        StringBuilder hues = new StringBuilder();
+        for (int i = 0; i < Math.min(selected.size(), required); i++) {
+            if (i > 0) {
+                hues.append(" + ");
+            }
+            hues.append(FangaoText.hueName(PaletteAction.hueOf(selected.get(i))));
+        }
+        lines.add(String.format(FangaoText.get(66, "材料：%s → %s"),
+                hues.toString(), pool.displayName()));
+
+        if (entries.isEmpty()) {
+            lines.add(FangaoText.get(60, "这个著作池为空，无法混出著作牌"));
+            lines.add(FangaoText.get(61, "确认混色仍会消耗所选手牌"));
+            drawPanel(sb, title, lines);
+            return;
+        }
+
+        for (ArtworkCollection.Entry entry : entries) {
+            String name = ArtworkRewards.nameOf(entry.cardId);
+            AbstractCard preview = ArtworkRegistry.createCopy(entry.cardId, entry.upgraded);
+            String desc = preview == null ? "" : describe(preview);
+            lines.add(String.format(FangaoText.get(64, "《%s》：%s"), name, desc));
+        }
+        if (entries.size() == 1) {
+            lines.add(String.format(FangaoText.get(62, "混色后将直接获得《%s》"),
+                    ArtworkRewards.nameOf(entries.get(0).cardId)));
+        } else {
+            lines.add(FangaoText.get(63, "混色后从以上著作牌中选择 1 张加入手牌"));
+        }
+        drawPanel(sb, title, lines);
+    }
+
+    /** 将卡面描述中的数值占位符与扩展关键词前缀替换为可读文本。 */
+    private static String describe(AbstractCard card) {
+        CardStrings strings = CardCrawlGame.languagePack.getCardStrings(card.cardID);
+        String desc = strings == null ? "" : strings.DESCRIPTION;
+        if (card.upgraded && strings != null
+                && strings.UPGRADE_DESCRIPTION != null && !strings.UPGRADE_DESCRIPTION.isEmpty()) {
+            desc = strings.UPGRADE_DESCRIPTION;
+        }
+        if (desc == null) {
+            return "";
+        }
+        desc = desc.replace("!D!", String.valueOf(card.baseDamage))
+                .replace("!B!", String.valueOf(card.baseBlock))
+                .replace("!M!", String.valueOf(card.baseMagicNumber));
+        if (Settings.language == Settings.GameLanguage.ZHS) {
+            desc = desc.replace("fangao:", "").replace(" NL ", "，");
+        } else {
+            desc = desc.replace("fangao:exhaust-pile", "Exhaust Pile")
+                    .replace("fangao:reason", "Rational")
+                    .replace("fangao:frenzy", "Frenzy")
+                    .replace("fangao:number", "Number")
+                    .replace("fangao:divisor", "Divisor")
+                    .replace("fangao:multiple", "Multiple")
+                    .replace("fangao:", "")
+                    .replace(" NL ", " ");
+        }
+        return desc.replace(" 。", "。")
+                .replace(" ，", "，")
+                .replaceAll("[ ]{2,}", " ")
+                .trim();
+    }
+
+    private static void drawPanel(SpriteBatch sb, String title, List<String> items) {
+        if (items == null || items.isEmpty()) {
+            return;
+        }
+        float x = Settings.WIDTH * 0.700F;
+        float w = Settings.WIDTH * 0.275F;
+        float top = Settings.HEIGHT * 0.760F - DROP * Settings.scale;
+        float pad = PAD * Settings.scale;
+        float wrap = w - pad * 2.0F;
+        float lineH = LINE_HEIGHT * Settings.scale;
+
+        StringBuilder body = new StringBuilder();
+        for (int i = 0; i < items.size(); i++) {
+            if (i > 0) {
+                body.append(" NL ");
+            }
+            body.append(items.get(i));
+        }
+        String bodyText = body.toString();
+
+        BitmapFont bodyFont = FontHelper.tipBodyFont;
+        BitmapFont titleFont = FontHelper.tipHeaderFont;
+        float titleH = title == null || title.isEmpty()
+                ? 0.0F
+                : FontHelper.getSmartHeight(titleFont, title, wrap, lineH);
+        float bodyH = FontHelper.getSmartHeight(bodyFont, bodyText, wrap, lineH);
+        float height = pad * 2.0F + titleH
+                + (titleH > 0.0F ? TITLE_GAP * Settings.scale : 0.0F) + bodyH;
+
+        sb.setColor(new Color(0.0F, 0.0F, 0.0F, 0.68F));
+        sb.draw(ImageMaster.WHITE_SQUARE_IMG, x, top - height, w, height);
+        sb.setColor(Color.WHITE);
+
+        float y = top - pad;
+        if (titleH > 0.0F) {
+            FontHelper.renderSmartText(sb, titleFont, title,
+                    x + pad, y, wrap, lineH, TITLE_COLOR);
+            y -= titleH + TITLE_GAP * Settings.scale;
+        }
+        FontHelper.renderSmartText(sb, bodyFont, bodyText,
+                x + pad, y, wrap, lineH, BODY_COLOR);
+    }
+}
