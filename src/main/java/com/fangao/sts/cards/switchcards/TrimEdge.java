@@ -22,9 +22,10 @@ public class TrimEdge extends AbstractVincentCard {
     @Override
     public void useRational(AbstractPlayer p, AbstractMonster m) {
         if (this.upgraded) {
-            addToBot(new TuneCardNumberAction(2, true));
+            addToBot(new TuneCardNumberAction(2, true, true));
         } else {
-            addToBot(new TuneCardNumberAction());
+            // 刮刀修边：先选要改号的手牌，再选择 +1 / -1。
+            addToBot(new TuneCardNumberAction(1, false, true));
         }
     }
 
