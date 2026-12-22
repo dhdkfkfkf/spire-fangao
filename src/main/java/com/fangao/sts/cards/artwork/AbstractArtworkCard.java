@@ -2,6 +2,9 @@ package com.fangao.sts.cards.artwork;
 
 import com.fangao.sts.FangaoMod;
 import com.fangao.sts.cards.AbstractVincentCard;
+import com.fangao.sts.state.ArtworkPool;
+import com.fangao.sts.state.ArtworkRegistry;
+import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.actions.common.LoseHPAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
@@ -19,6 +22,12 @@ public abstract class AbstractArtworkCard extends AbstractVincentCard {
         super(FangaoMod.makeID(key), key, 0, HUE_NONE, 0, type, CardRarity.SPECIAL, target);
         this.exhaust = true;
         this.selfRetain = true;
+    }
+
+    @Override
+    protected String extraMetaSuffix() {
+        ArtworkPool pool = ArtworkRegistry.poolOf(this.cardID);
+        return FangaoText.artworkPoolKeyword(pool);
     }
 
     @Override

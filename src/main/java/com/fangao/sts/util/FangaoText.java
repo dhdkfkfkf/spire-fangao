@@ -2,6 +2,7 @@ package com.fangao.sts.util;
 
 import com.fangao.sts.FangaoMod;
 import com.fangao.sts.cards.AbstractVincentCard;
+import com.fangao.sts.state.ArtworkPool;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.localization.UIStrings;
@@ -84,6 +85,20 @@ public final class FangaoText {
             default:
                 return get(6, "无");
         }
+    }
+
+    /** 著作池词条 token（例如 fangao:红黄池 / fangao:red-yellow）。 */
+    public static String artworkPoolKeyword(ArtworkPool pool) {
+        if (pool == null) {
+            return "";
+        }
+        String name;
+        if (Settings.language == Settings.GameLanguage.ZHS) {
+            name = pool.zhName;
+        } else {
+            name = pool.name().toLowerCase(Locale.ROOT).replace('_', '-');
+        }
+        return FangaoMod.MOD_ID + ":" + name;
     }
 
     /** 色相词条 token（例如 fangao:红）；显示时只出现单字「红」。 */

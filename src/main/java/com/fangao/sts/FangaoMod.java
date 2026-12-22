@@ -344,6 +344,24 @@ public class FangaoMod implements
         if ("分形残影".equals(properName) || "Fractal Afterimage".equalsIgnoreCase(properName)) {
             return new Color(0.36F, 0.20F, 0.40F, 1.0F);
         }
+        if ("红红池".equals(properName) || "Red-Red Pool".equalsIgnoreCase(properName)) {
+            return new Color(0.62F, 0.15F, 0.12F, 1.0F);
+        }
+        if ("黄黄池".equals(properName) || "Yellow-Yellow Pool".equalsIgnoreCase(properName)) {
+            return new Color(0.55F, 0.36F, 0.06F, 1.0F);
+        }
+        if ("蓝蓝池".equals(properName) || "Blue-Blue Pool".equalsIgnoreCase(properName)) {
+            return new Color(0.12F, 0.28F, 0.56F, 1.0F);
+        }
+        if ("红黄池".equals(properName) || "Red-Yellow Pool".equalsIgnoreCase(properName)) {
+            return new Color(0.62F, 0.30F, 0.07F, 1.0F);
+        }
+        if ("黄蓝池".equals(properName) || "Yellow-Blue Pool".equalsIgnoreCase(properName)) {
+            return new Color(0.08F, 0.38F, 0.36F, 1.0F);
+        }
+        if ("红蓝池".equals(properName) || "Red-Blue Pool".equalsIgnoreCase(properName)) {
+            return new Color(0.40F, 0.20F, 0.46F, 1.0F);
+        }
         return new Color(0.19F, 0.12F, 0.08F, 1.0F);
     }
 

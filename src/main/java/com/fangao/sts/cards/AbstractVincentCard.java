@@ -369,12 +369,21 @@ public abstract class AbstractVincentCard extends CustomCard {
         if (!meta.isEmpty()) {
             sb.append(" NL ").append(meta);
         }
+        String extraMeta = extraMetaSuffix();
+        if (extraMeta != null && !extraMeta.isEmpty()) {
+            sb.append(" NL ").append(extraMeta);
+        }
         boolean showRetain = this.selfRetain || this.retain;
         this.retainHintShown = showRetain;
         if (showRetain) {
             sb.append(FangaoText.retainKeywordSuffix());
         }
         this.rawDescription = sb.toString();
+    }
+
+    /** 子类可追加到卡面元信息行的内容（例如著作牌显示所属著作池）。 */
+    protected String extraMetaSuffix() {
+        return "";
     }
 
     /** 动态赋予/失去保留时刷新卡面「保留」词条（类似风云的 RetainHint）。 */
