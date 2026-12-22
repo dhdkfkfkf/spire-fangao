@@ -280,7 +280,7 @@
   },
   "fangao:HueSlash": {
     "NAME": "色阶斩击",
-    "DESCRIPTION": "造成 !D! 点伤害（fangao:理性时已计入手牌色相加成）。 NL fangao:理性：手牌每种不同fangao:色相使伤害额外 + !M!（最多 3 种）。"
+    "DESCRIPTION": "造成 !D! 点伤害（fangao:理性时已计入手牌色相加成）。 NL fangao:理性：手牌每种不同fangao:色相使伤害额外 + !M! （最多 3 种）。"
   },
   "fangao:VortexRaid": {
     "NAME": "涡流突袭",
