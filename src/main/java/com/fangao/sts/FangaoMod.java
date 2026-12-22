@@ -284,14 +284,59 @@ public class FangaoMod implements
     }
 
     private static Color keywordColor(String properName) {
-        if ("红".equals(properName) || "Red".equals(properName)) {
+        if ("红".equals(properName) || "Red".equalsIgnoreCase(properName)) {
             return new Color(0.72F, 0.16F, 0.12F, 1.0F);
         }
-        if ("黄".equals(properName) || "Yellow".equals(properName)) {
+        if ("黄".equals(properName) || "Yellow".equalsIgnoreCase(properName)) {
             return new Color(0.60F, 0.41F, 0.07F, 1.0F);
         }
-        if ("蓝".equals(properName) || "Blue".equals(properName)) {
+        if ("蓝".equals(properName) || "Blue".equalsIgnoreCase(properName)) {
             return new Color(0.13F, 0.29F, 0.58F, 1.0F);
+        }
+        if ("理性".equals(properName) || "Reason".equalsIgnoreCase(properName)) {
+            return new Color(0.16F, 0.34F, 0.56F, 1.0F);
+        }
+        if ("狂热".equals(properName) || "Frenzy".equalsIgnoreCase(properName)) {
+            return new Color(0.72F, 0.24F, 0.12F, 1.0F);
+        }
+        if ("号数".equals(properName) || "Number".equalsIgnoreCase(properName)) {
+            return new Color(0.50F, 0.32F, 0.08F, 1.0F);
+        }
+        if ("色相".equals(properName) || "Hue".equalsIgnoreCase(properName)) {
+            return new Color(0.42F, 0.22F, 0.48F, 1.0F);
+        }
+        if ("约数".equals(properName) || "Divisor".equalsIgnoreCase(properName)) {
+            return new Color(0.08F, 0.40F, 0.38F, 1.0F);
+        }
+        if ("倍数".equals(properName) || "Multiple".equalsIgnoreCase(properName)) {
+            return new Color(0.56F, 0.30F, 0.08F, 1.0F);
+        }
+        if ("失控计数".equals(properName) || "Loss of Control".equalsIgnoreCase(properName)) {
+            return new Color(0.55F, 0.10F, 0.10F, 1.0F);
+        }
+        if ("调色盘".equals(properName) || "Palette".equalsIgnoreCase(properName)) {
+            return new Color(0.45F, 0.27F, 0.06F, 1.0F);
+        }
+        if ("著作牌".equals(properName) || "Artwork".equalsIgnoreCase(properName)) {
+            return new Color(0.36F, 0.20F, 0.40F, 1.0F);
+        }
+        if ("消耗堆".equals(properName) || "Exhaust Pile".equalsIgnoreCase(properName)) {
+            return new Color(0.30F, 0.26F, 0.34F, 1.0F);
+        }
+        if ("质数".equals(properName) || "Prime Number".equalsIgnoreCase(properName)) {
+            return new Color(0.18F, 0.38F, 0.22F, 1.0F);
+        }
+        if ("奇数".equals(properName) || "Odd Number".equalsIgnoreCase(properName)) {
+            return new Color(0.34F, 0.28F, 0.42F, 1.0F);
+        }
+        if ("偶数".equals(properName) || "Even Number".equalsIgnoreCase(properName)) {
+            return new Color(0.34F, 0.28F, 0.42F, 1.0F);
+        }
+        if ("返能".equals(properName)) {
+            return new Color(0.12F, 0.38F, 0.42F, 1.0F);
+        }
+        if ("分形残影".equals(properName) || "Fractal Afterimage".equalsIgnoreCase(properName)) {
+            return new Color(0.36F, 0.20F, 0.40F, 1.0F);
         }
         return new Color(0.19F, 0.12F, 0.08F, 1.0F);
     }

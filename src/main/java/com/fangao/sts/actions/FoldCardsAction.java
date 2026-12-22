@@ -2,6 +2,7 @@ package com.fangao.sts.actions;
 
 import com.fangao.sts.state.VincentBuffs;
 import com.fangao.sts.util.FangaoText;
+import com.fangao.sts.util.RetainHint;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -55,7 +56,7 @@ public class FoldCardsAction extends AbstractGameAction {
 
         for (AbstractCard c : picked) {
             p.hand.addToTop(c);
-            c.retain = true;
+            RetainHint.grant(c);
             if (!VincentBuffs.nextTurnDiscountCards.contains(c)) {
                 VincentBuffs.nextTurnDiscountCards.add(c);
             }

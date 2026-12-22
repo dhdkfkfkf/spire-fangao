@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.fangao.sts.state.ArtworkCollection;
 import com.fangao.sts.state.ArtworkPool;
 import com.fangao.sts.state.ArtworkRegistry;
+import com.fangao.sts.state.ArtworkReplacementHandler;
 import com.fangao.sts.state.ArtworkRewards;
 import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -79,10 +80,20 @@ public class CampfireArtworkEffect extends AbstractGameEffect {
                 } else {
                     ArtworkCampfireOption.markUsed();
                     ArtworkRewards.acquireFromReward(card.cardID, card.upgraded);
-                    // 收录成功：播放卡牌放大登场的获得演出，演出结束后再回到营火。
-                    reveal = new ArtworkRevealEffect(card);
-                    AbstractDungeon.topLevelEffects.add(reveal);
-                    revealStarted = true;
+                    // 满池时走原版替换选择界面：先让替换流程接管，不再叠一层获得演出。
+                    if (!ArtworkReplacementHandler.hasPending()) {
+                        try {
+                            // 收录成功：播放卡牌放大登场的获得演出，演出结束后再回到营火。
+                            ArtworkRevealEffect fx = new ArtworkRevealEffect(card);
+                            AbstractDungeon.topLevelEffects.add(fx);
+                            reveal = fx;
+                            revealStarted = true;
+                        } catch (Throwable t) {
+                            if (Gdx.app != null) {
+                                Gdx.app.error("fangao", "artwork reveal creation failed", t);
+                            }
+                        }
+                    }
                 }
             }
             if (!revealStarted) {

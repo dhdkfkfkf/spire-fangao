@@ -10,21 +10,26 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.fangao.sts.FangaoMod;
+import com.fangao.sts.state.ArtworkPool;
+import com.fangao.sts.state.ArtworkRegistry;
 import com.fangao.sts.state.ArtworkRewards;
 import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.helpers.FontHelper;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.helpers.controller.CInputActionSet;
 import com.megacrit.cardcrawl.helpers.input.InputHelper;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * 收录著作牌后的展示演出：
@@ -32,6 +37,8 @@ import java.util.Random;
  * 仅用于收录名画确认后的仪式感反馈，放在 topLevelEffects 上绘制，不遮挡结算逻辑。
  */
 public class ArtworkRevealEffect extends AbstractGameEffect {
+
+    private static final Logger logger = LogManager.getLogger(ArtworkRevealEffect.class);
 
     private static final String FONT_PATH = "font/zhs/SourceHanSerifSC-Bold.otf";
     private static final String GLOW_PATH = FangaoMod.makeImagePath("ui/acquire_glow.png");
@@ -66,6 +73,7 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
     private final List<Spark> sparks = new ArrayList<>();
     private float elapsed;
     private float closeTimer = -1.0F;
+    private boolean cardRenderBroken;
 
     public ArtworkRevealEffect(AbstractCard card) {
         this.card = card;
@@ -75,7 +83,11 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
         this.duration = 0.0F;
         this.startingDuration = 0.0F;
         ensureAssets();
-        prepareCard();
+        try {
+            prepareCard();
+        } catch (Throwable t) {
+            logger.warn("[fangao] artwork reveal prepareCard failed", t);
+        }
         Random rng = new Random(20261222L + (card == null ? 0 : card.cardID.hashCode()));
         for (int i = 0; i < 28; i++) {
             Spark s = new Spark();
@@ -99,24 +111,60 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
             return;
         }
         assetsAttempted = true;
-        glowTex = ImageMaster.loadImage(GLOW_PATH);
-        sparkleTex = ImageMaster.loadImage(SPARKLE_PATH);
         try {
-            FreeTypeFontGenerator generator = new FreeTypeFontGenerator(
-                    Gdx.files.internal(FONT_PATH));
-            titleFont = makeFont(generator, 72, 3.2F, new Color(0.98F, 0.86F, 0.54F, 1.0F));
-            bodyFont = makeFont(generator, 34, 1.6F, new Color(0.93F, 0.90F, 0.82F, 1.0F));
-            hintFont = makeFont(generator, 26, 1.2F, new Color(0.82F, 0.78F, 0.68F, 1.0F));
-            generator.dispose();
+            try {
+                glowTex = ImageMaster.loadImage(GLOW_PATH);
+            } catch (Throwable t) {
+                glowTex = null;
+                logger.warn("[fangao] acquire glow texture failed", t);
+            }
+            try {
+                sparkleTex = ImageMaster.loadImage(SPARKLE_PATH);
+            } catch (Throwable t) {
+                sparkleTex = null;
+                logger.warn("[fangao] acquire sparkle texture failed", t);
+            }
+            try {
+                String titleText = FangaoText.get(40, "收录名画");
+                String template = FangaoText.get(48, "《%s》已加入著作收藏");
+                String hintText = FangaoText.get(49, "点击任意处继续");
+
+                StringBuilder bodyGlyphs = new StringBuilder(template.replace("%s", ""));
+                for (ArtworkPool pool : ArtworkPool.values()) {
+                    for (String id : ArtworkRegistry.ids(pool)) {
+                        try {
+                            bodyGlyphs.append(String.format(template, ArtworkRewards.nameOf(id)));
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                }
+                bodyGlyphs.append(hintText);
+
+                // 这里必须用非 incremental 模式并一次性烘焙所需字形：
+                // incremental 字体在绘制时会继续向 FreeTypeFontGenerator 请求字形，
+                // 生成器 dispose() 后再访问已释放的原生 face，在 Android 上会直接闪退。
+                FreeTypeFontGenerator generator = new FreeTypeFontGenerator(
+                        Gdx.files.internal(FONT_PATH));
+                titleFont = makeFont(generator, 72, 3.2F,
+                        new Color(0.98F, 0.86F, 0.54F, 1.0F), titleText);
+                bodyFont = makeFont(generator, 34, 1.6F,
+                        new Color(0.93F, 0.90F, 0.82F, 1.0F), bodyGlyphs.toString());
+                hintFont = makeFont(generator, 26, 1.2F,
+                        new Color(0.82F, 0.78F, 0.68F, 1.0F), hintText);
+                generator.dispose();
+            } catch (Throwable t) {
+                titleFont = null;
+                bodyFont = null;
+                hintFont = null;
+                logger.warn("[fangao] artwork reveal font init failed", t);
+            }
         } catch (Throwable t) {
-            titleFont = null;
-            bodyFont = null;
-            hintFont = null;
+            logger.warn("[fangao] artwork reveal asset init failed", t);
         }
     }
 
     private static BitmapFont makeFont(FreeTypeFontGenerator generator, int size,
-                                       float border, Color color) {
+                                       float border, Color color, String chars) {
         FreeTypeFontGenerator.FreeTypeFontParameter p =
                 new FreeTypeFontGenerator.FreeTypeFontParameter();
         p.size = size;
@@ -127,11 +175,26 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
         p.borderGamma = 0.9F;
         p.hinting = FreeTypeFontGenerator.Hinting.Slight;
         p.kerning = true;
-        p.incremental = true;
-        p.characters = "";
+        p.incremental = false;
+        p.characters = glyphsOf(chars);
         p.minFilter = Texture.TextureFilter.Linear;
         p.magFilter = Texture.TextureFilter.Linear;
         return generator.generateFont(p);
+    }
+
+    private static String glyphsOf(String text) {
+        Set<Character> unique = new LinkedHashSet<Character>();
+        if (text != null) {
+            for (int i = 0; i < text.length(); i++) {
+                unique.add(Character.valueOf(text.charAt(i)));
+            }
+        }
+        unique.add(Character.valueOf(' '));
+        StringBuilder sb = new StringBuilder(unique.size());
+        for (Character c : unique) {
+            sb.append(c.charValue());
+        }
+        return sb.toString();
     }
 
     private void prepareCard() {
@@ -157,26 +220,46 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
 
     @Override
     public void update() {
-        float dt = Math.min(Gdx.graphics.getDeltaTime(), 0.1F);
-        elapsed += dt;
-        if (closeTimer < 0.0F) {
-            boolean input = elapsed >= INPUT_GUARD_SECONDS
-                    && (InputHelper.justClickedLeft
-                    || CInputActionSet.select.isJustPressed()
-                    || CInputActionSet.proceed.isJustPressed());
-            if (input || elapsed >= AUTO_CLOSE_SECONDS) {
-                closeTimer = 0.0F;
+        try {
+            float dt = Math.min(Gdx.graphics.getDeltaTime(), 0.1F);
+            elapsed += dt;
+            if (closeTimer < 0.0F) {
+                boolean input = elapsed >= INPUT_GUARD_SECONDS
+                        && (InputHelper.justClickedLeft
+                        || CInputActionSet.select.isJustPressed()
+                        || CInputActionSet.proceed.isJustPressed()
+                        || (Gdx.input != null && Gdx.input.justTouched()));
+                if (input || elapsed >= AUTO_CLOSE_SECONDS) {
+                    closeTimer = 0.0F;
+                }
+            } else {
+                closeTimer += dt;
+                if (closeTimer >= EXIT_SECONDS) {
+                    isDone = true;
+                }
             }
-        } else {
-            closeTimer += dt;
-            if (closeTimer >= EXIT_SECONDS) {
-                isDone = true;
-            }
+        } catch (Throwable t) {
+            logger.warn("[fangao] artwork reveal update failed, closing", t);
+            isDone = true;
         }
     }
 
     @Override
     public void render(SpriteBatch sb) {
+        try {
+            renderInternal(sb);
+        } catch (Throwable t) {
+            logger.warn("[fangao] artwork reveal render failed, closing", t);
+            isDone = true;
+            try {
+                sb.setColor(Color.WHITE);
+                sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private void renderInternal(SpriteBatch sb) {
         float exit = closeTimer < 0.0F
                 ? 0.0F : MathUtils.clamp(closeTimer / EXIT_SECONDS, 0.0F, 1.0F);
         float fadeIn = MathUtils.clamp(elapsed / 0.22F, 0.0F, 1.0F);
@@ -196,7 +279,7 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
         // 暖金径向光晕
         float pulse = 0.86F + 0.14F * MathUtils.sin(elapsed * 2.6F);
         if (glowTex != null) {
-            sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
+            sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
             float gs = 940.0F * Settings.scale * (0.82F + 0.18F * ease) * pulse;
             sb.setColor(1.0F, 0.90F, 0.62F, 0.70F * alpha * pulse);
             sb.draw(glowTex, cx - gs / 2.0F, cy - gs / 2.0F, gs, gs);
@@ -218,7 +301,6 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
                             false, false);
                 }
             }
-            sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
         }
 
         // 开场金白闪光
@@ -227,22 +309,27 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
             sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
             sb.setColor(1.0F, 0.95F, 0.78F, 0.48F * fl * alpha);
             sb.draw(ImageMaster.WHITE_SQUARE_IMG, 0.0F, 0.0F, Settings.WIDTH, Settings.HEIGHT);
-            sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
         }
+        sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 
         // 卡牌登场：放大 + 轻微浮动
-        if (card != null) {
-            float scale = MathUtils.lerp(0.35F, CARD_SCALE, ease);
-            float bob = MathUtils.sin(elapsed * 2.0F) * 6.0F * Settings.scale;
-            card.current_x = cx;
-            card.current_y = cy + bob;
-            card.drawScale = scale;
-            card.angle = MathUtils.sin(elapsed * 1.5F) * 0.7F * (1.0F - enter * 0.6F);
-            card.transparency = alpha;
-            sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
-            card.render(sb, false);
-            card.transparency = 1.0F;
-            card.angle = 0.0F;
+        if (card != null && !cardRenderBroken) {
+            try {
+                float scale = MathUtils.lerp(0.35F, CARD_SCALE, ease);
+                float bob = MathUtils.sin(elapsed * 2.0F) * 6.0F * Settings.scale;
+                card.current_x = cx;
+                card.current_y = cy + bob;
+                card.drawScale = scale;
+                card.angle = MathUtils.sin(elapsed * 1.5F) * 0.7F * (1.0F - enter * 0.6F);
+                card.transparency = alpha;
+                sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+                card.render(sb, false);
+                card.transparency = 1.0F;
+                card.angle = 0.0F;
+            } catch (Throwable t) {
+                cardRenderBroken = true;
+                logger.warn("[fangao] artwork reveal card render failed, skip card", t);
+            }
         }
 
         // 标题 / 副标题 / 提示
@@ -250,23 +337,42 @@ public class ArtworkRevealEffect extends AbstractGameEffect {
         float bodyAlpha = MathUtils.clamp((elapsed - 0.38F) / 0.35F, 0.0F, 1.0F) * alpha;
         float hintAlpha = MathUtils.clamp((elapsed - 0.95F) / 0.45F, 0.0F, 1.0F)
                 * 0.78F * alpha * (1.0F - exit);
-        if (titleFont != null && titleAlpha > 0.001F) {
-            titleFont.getData().setScale(Settings.scale);
-            drawCenteredShadowed(sb, titleFont, title, cx,
-                    Settings.HEIGHT * 0.865F, new Color(1, 1, 1, titleAlpha));
+        if (titleAlpha > 0.001F) {
+            drawLine(sb, titleFont, FontHelper.charTitleFont, title, cx,
+                    Settings.HEIGHT * 0.865F, titleAlpha, 0.82F);
         }
-        if (bodyFont != null && bodyAlpha > 0.001F) {
-            bodyFont.getData().setScale(Settings.scale);
-            drawCenteredShadowed(sb, bodyFont, subtitle, cx,
-                    Settings.HEIGHT * 0.145F, new Color(1, 1, 1, bodyAlpha));
+        if (bodyAlpha > 0.001F) {
+            drawLine(sb, bodyFont, FontHelper.charDescFont, subtitle, cx,
+                    Settings.HEIGHT * 0.145F, bodyAlpha, 0.85F);
         }
-        if (hintFont != null && hintAlpha > 0.001F) {
-            hintFont.getData().setScale(Settings.scale);
-            drawCenteredShadowed(sb, hintFont, FangaoText.get(49, "点击任意处继续"), cx,
-                    Settings.HEIGHT * 0.075F, new Color(1, 1, 1, hintAlpha));
+        if (hintAlpha > 0.001F) {
+            drawLine(sb, hintFont, FontHelper.charDescFont,
+                    FangaoText.get(49, "点击任意处继续"), cx,
+                    Settings.HEIGHT * 0.075F, hintAlpha, 0.62F);
         }
         sb.setColor(Color.WHITE);
         sb.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+    }
+
+    private static void drawLine(SpriteBatch sb, BitmapFont font, BitmapFont fallback,
+                                 String text, float x, float y, float alpha, float fallbackScale) {
+        if (font != null) {
+            font.getData().setScale(Settings.scale);
+            drawCenteredShadowed(sb, font, text, x, y, new Color(1.0F, 1.0F, 1.0F, alpha));
+            return;
+        }
+        if (fallback == null) {
+            return;
+        }
+        float ox = fallback.getData().scaleX;
+        float oy = fallback.getData().scaleY;
+        try {
+            fallback.getData().setScale(Settings.scale * fallbackScale);
+            drawCenteredShadowed(sb, fallback, text, x, y, new Color(1.0F, 1.0F, 1.0F, alpha));
+        } finally {
+            fallback.getData().scaleX = ox;
+            fallback.getData().scaleY = oy;
+        }
     }
 
     private static void drawCenteredShadowed(SpriteBatch sb, BitmapFont font, String text,

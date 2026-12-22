@@ -37,7 +37,7 @@
   },
   "fangao:SpatulaTuning": {
     "NAME": "刮刀微调",
-    "DESCRIPTION": "抽 !M! 张牌；选择手牌 1 张，使其号数 +1 或 -1。"
+    "DESCRIPTION": "抽 !M! 张牌；选择手牌 1 张，使其fangao:号数 +1 或 -1。"
   },
   "fangao:SketchDraft": {
     "NAME": "素描草稿",
@@ -73,7 +73,7 @@
   },
   "fangao:TheMulberryTree": {
     "NAME": "桑树",
-    "DESCRIPTION": "获得 !B! 点格挡；从消耗堆选择 1 张牌加入手牌，本回合耗能为 0。"
+    "DESCRIPTION": "获得 !B! 点格挡；从fangao:消耗堆选择 1 张牌加入手牌，本回合耗能为 0。"
   },
   "fangao:TheStarryNight": {
     "NAME": "星月夜",
@@ -81,7 +81,7 @@
   },
   "fangao:Irises": {
     "NAME": "鸢尾花",
-    "DESCRIPTION": "抽 !M! 张牌；从消耗堆随机将 2 张牌加入手牌，本回合耗能为 0。"
+    "DESCRIPTION": "抽 !M! 张牌；从fangao:消耗堆随机将 2 张牌加入手牌，本回合耗能为 0。"
   },
   "fangao:AlmondBlossom": {
     "NAME": "盛开的杏花",
@@ -89,7 +89,7 @@
   },
   "fangao:EternalGate": {
     "NAME": "永恒之门",
-    "DESCRIPTION": "获得 !B! 点格挡；本回合每有一张牌进入消耗堆，再获得 !M! 点格挡。"
+    "DESCRIPTION": "获得 !B! 点格挡；本回合每有一张牌进入fangao:消耗堆，再获得 !M! 点格挡。"
   },
   "fangao:NightCafe": {
     "NAME": "夜间咖啡馆",
@@ -102,7 +102,7 @@
   },
   "fangao:ThePotatoEaters": {
     "NAME": "吃土豆的人",
-    "DESCRIPTION": "从消耗堆选择 !M! 张牌洗回抽牌堆；获得 !B! 点格挡。"
+    "DESCRIPTION": "从fangao:消耗堆选择 !M! 张牌洗回抽牌堆；获得 !B! 点格挡。"
   },
   "fangao:PortraitOfDrGachet": {
     "NAME": "加歇医生肖像",
@@ -127,11 +127,11 @@
   },
   "fangao:SelfPortrait": {
     "NAME": "自画像",
-    "DESCRIPTION": "切回理性，将 X 重置为 12，抽 !M! 张牌。"
+    "DESCRIPTION": "切回fangao:理性，将 X 重置为 12，抽 !M! 张牌。"
   },
   "fangao:SelfPortraitBandagedEar": {
     "NAME": "包扎耳朵的自画像",
-    "DESCRIPTION": "回复 !M! 点生命；切回理性；将 X 设为 6。"
+    "DESCRIPTION": "回复 !M! 点生命；切回fangao:理性；将 X 设为 6。"
   },
   "fangao:CafeTerraceAtNight": {
     "NAME": "夜间露天咖啡座",
@@ -139,38 +139,38 @@
   },
   "fangao:WheatfieldUnderThunderclouds": {
     "NAME": "雷雨下的麦田",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害；施加 !M! 层虚弱；切回理性（X 设为 6）。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害；施加 !M! 层虚弱；切回fangao:理性（X 设为 6）。"
   },
   "fangao:TrimEdge": {
     "NAME": "刮刀修边",
-    "DESCRIPTION": "理性：选择手牌 1 张，使其号数 +1 或 -1。 NL 狂热：抽 1 张牌。",
-    "UPGRADE_DESCRIPTION": "理性：选择手牌至多 2 张，使其号数 +1 或 -1。 NL 狂热：抽 1 张牌。"
+    "DESCRIPTION": "fangao:理性：选择手牌 1 张，使其fangao:号数 +1 或 -1。 NL fangao:狂热：抽 1 张牌。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：选择手牌至多 2 张，使其fangao:号数 +1 或 -1。 NL fangao:狂热：抽 1 张牌。"
   },
   "fangao:EmotionalFlood": {
     "NAME": "情绪决堤",
-    "DESCRIPTION": "理性：进入狂热。 NL 狂热：抽 2 张牌。",
-    "UPGRADE_DESCRIPTION": "理性：进入狂热并抽 1 张牌。 NL 狂热：抽 3 张牌。"
+    "DESCRIPTION": "fangao:理性：进入fangao:狂热。 NL fangao:狂热：抽 2 张牌。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：进入fangao:狂热并抽 1 张牌。 NL fangao:狂热：抽 3 张牌。"
   },
   "fangao:FinishingBlow": {
     "NAME": "收笔一击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 狂热：打出后切回理性（X 设为 1）。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:狂热：打出后切回fangao:理性（X 设为 1）。"
   },
   "fangao:DualTrackSwitch": {
     "NAME": "双轨切换",
-    "DESCRIPTION": "切换理性 / 狂热，失控计数归零。 NL 切回理性时 X 设为 1。",
-    "UPGRADE_DESCRIPTION": "切换理性 / 狂热，失控计数归零；切换后获得 3 点格挡。 NL 切回理性时 X 设为 1。"
+    "DESCRIPTION": "切换fangao:理性 / fangao:狂热，fangao:失控计数归零。 NL 切回fangao:理性时 X 设为 1。",
+    "UPGRADE_DESCRIPTION": "切换fangao:理性 / fangao:狂热，fangao:失控计数归零；切换后获得 3 点格挡。 NL 切回fangao:理性时 X 设为 1。"
   },
   "fangao:BlankBreath": {
     "NAME": "留白呼吸",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 狂热：获得格挡后切回理性（X 设为 6）。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:狂热：获得格挡后切回fangao:理性（X 设为 6）。"
   },
   "fangao:BlankStopBleed": {
     "NAME": "留白止血",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 狂热：获得格挡，回复 !M! 点生命并切回理性（X 设为 6）。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:狂热：获得格挡，回复 !M! 点生命并切回fangao:理性（X 设为 6）。"
   },
   "fangao:RulerStrike": {
     "NAME": "标尺直击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若触发倍数，抽 1 张牌。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若触发fangao:倍数，抽 1 张牌。"
   },
   "fangao:ToleranceCleave": {
     "NAME": "公差割裂",
@@ -178,7 +178,7 @@
   },
   "fangao:DivisionPierce": {
     "NAME": "整除穿刺",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若触发约数，额外造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若触发fangao:约数，额外造成 !M! 点伤害。"
   },
   "fangao:TickCombo": {
     "NAME": "刻度连击",
@@ -190,7 +190,7 @@
   },
   "fangao:BlurredStrike": {
     "NAME": "失焦重击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若 X 与 5 存在约数或倍数关系，额外造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若 X 与 5 存在fangao:约数或fangao:倍数关系，额外造成 !M! 点伤害。"
   },
   "fangao:ScorchSweep": {
     "NAME": "灼烧横扫",
@@ -198,31 +198,31 @@
   },
   "fangao:SymmetricSlash": {
     "NAME": "对称斩击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若本回合打出过技能牌，额外造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若本回合打出过技能牌，额外造成 !M! 点伤害。"
   },
   "fangao:RemainderStrike": {
     "NAME": "余数补刀",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若目标生命低于一半，额外造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若目标生命低于一半，额外造成 !M! 点伤害。"
   },
   "fangao:OverloadThrust": {
     "NAME": "过载突刺",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：失控计数 +1。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：fangao:失控计数 +1。"
   },
   "fangao:DraftSwing": {
     "NAME": "底稿挥击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若下一张牌触发约数，抽 1 张牌。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若下一张牌触发fangao:约数，抽 1 张牌。"
   },
   "fangao:GridShield": {
     "NAME": "网格护盾",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 理性：若触发约数，抽 1 张牌。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:理性：若触发fangao:约数，抽 1 张牌。"
   },
   "fangao:BaseCalibration": {
     "NAME": "基准校准",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 理性：将 X 设为 12。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:理性：将 X 设为 12。"
   },
   "fangao:InkSample": {
     "NAME": "调墨取样",
-    "DESCRIPTION": "抽 !M! 张牌。 NL 理性：本回合下一次使用理性调色盘时，返还其中 1 张被弃掉的牌。"
+    "DESCRIPTION": "抽 !M! 张牌。 NL fangao:理性：本回合下一次使用fangao:理性fangao:调色盘时，返还其中 1 张被弃掉的牌。"
   },
   "fangao:BrushWash": {
     "NAME": "洗笔缓冲",
@@ -234,11 +234,11 @@
   },
   "fangao:EchoGuard": {
     "NAME": "残响格挡",
-    "DESCRIPTION": "获得 !B! 点格挡；若本回合有牌进入消耗堆，再获得 !M! 点格挡。"
+    "DESCRIPTION": "获得 !B! 点格挡；若本回合有牌进入fangao:消耗堆，再获得 !M! 点格挡。"
   },
   "fangao:SealStopLoss": {
     "NAME": "落款止损",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 理性：清空失控计数。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:理性：清空fangao:失控计数。"
   },
   "fangao:FinalBreath": {
     "NAME": "定稿屏息",
@@ -250,25 +250,25 @@
   },
   "fangao:ZeroReset": {
     "NAME": "归零微光",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 理性：选择手牌 1 张，将其号数改为 1。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:理性：选择手牌 1 张，将其fangao:号数改为 1。"
   },
   "fangao:GoldenComposition": {
     "NAME": "黄金构图",
-    "DESCRIPTION": "理性：每回合第一次触发倍数时，获得 3 点格挡。 NL 狂热：每回合第一次打出攻击牌时，获得 2 点格挡。",
-    "UPGRADE_DESCRIPTION": "理性：每回合第一次触发倍数时，获得 5 点格挡。 NL 狂热：每回合第一次打出攻击牌时，获得 3 点格挡。"
+    "DESCRIPTION": "fangao:理性：每回合第一次触发fangao:倍数时，获得 3 点格挡。 NL fangao:狂热：每回合第一次打出攻击牌时，获得 2 点格挡。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：每回合第一次触发fangao:倍数时，获得 5 点格挡。 NL fangao:狂热：每回合第一次打出攻击牌时，获得 3 点格挡。"
   },
   "fangao:StudioLamp": {
     "NAME": "画室灯火",
-    "DESCRIPTION": "理性：回合开始时，若 X 为偶数，抽 1 张牌。 NL 狂热：每回合第一次打出攻击牌时，抽 1 张牌。",
-    "UPGRADE_DESCRIPTION": "理性：回合开始时，若 X 为偶数，抽 2 张牌。 NL 狂热：每回合第一次打出攻击牌时，抽 2 张牌。"
+    "DESCRIPTION": "fangao:理性：回合开始时，若 X 为fangao:偶数，抽 1 张牌。 NL fangao:狂热：每回合第一次打出攻击牌时，抽 1 张牌。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：回合开始时，若 X 为fangao:偶数，抽 2 张牌。 NL fangao:狂热：每回合第一次打出攻击牌时，抽 2 张牌。"
   },
   "fangao:FactorStrangle": {
     "NAME": "因数绞杀",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若触发约数，再造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若触发fangao:约数，再造成 !M! 点伤害。"
   },
   "fangao:FrequencyCannon": {
     "NAME": "倍频重炮",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若触发倍数，获得 1 点能量。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若触发fangao:倍数，获得 1 点能量。"
   },
   "fangao:CrossSection": {
     "NAME": "剖面穿心",
@@ -276,11 +276,11 @@
   },
   "fangao:PrimeRift": {
     "NAME": "素数裂隙",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若 X 为质数，额外造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若 X 为fangao:质数，额外造成 !M! 点伤害。"
   },
   "fangao:HueSlash": {
     "NAME": "色阶斩击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：手牌每种不同色相额外造成 !M! 点伤害（最多 3 种）。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：手牌每种不同fangao:色相额外造成 !M! 点伤害（最多 3 种）。"
   },
   "fangao:VortexRaid": {
     "NAME": "涡流突袭",
@@ -288,41 +288,41 @@
   },
   "fangao:DiagonalCleave": {
     "NAME": "对角线劈砍",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若 X 为奇数，改为对所有敌人造成伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若 X 为fangao:奇数，改为对所有敌人造成伤害。"
   },
   "fangao:ScrapFlurry": {
     "NAME": "残稿连刺",
-    "DESCRIPTION": "造成 !D! 点伤害 3 次。 NL 理性：消耗堆每有 3 张牌，额外增加 1 段。"
+    "DESCRIPTION": "造成 !D! 点伤害 3 次。 NL fangao:理性：fangao:消耗堆每有 3 张牌，额外增加 1 段。"
   },
   "fangao:ChainBreakExecution": {
     "NAME": "断链处决",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若失控计数至少为 2，额外造成 !M! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若fangao:失控计数至少为 2，额外造成 !M! 点伤害。"
   },
   "fangao:ModulusRedirect": {
     "NAME": "模数重定向",
-    "DESCRIPTION": "理性：选择手牌 1 张，将其号数改为当前 X。 NL 狂热：抽 !M! 张牌。",
-    "UPGRADE_DESCRIPTION": "理性：选择至多 2 张手牌，将其号数改为当前 X。 NL 狂热：抽 !M! 张牌。"
+    "DESCRIPTION": "fangao:理性：选择手牌 1 张，将其fangao:号数改为当前 X。 NL fangao:狂热：抽 !M! 张牌。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：选择至多 2 张手牌，将其fangao:号数改为当前 X。 NL fangao:狂热：抽 !M! 张牌。"
   },
   "fangao:CommonSupply": {
     "NAME": "公倍补给",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 理性：若触发倍数，获得 1 点能量。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:理性：若触发fangao:倍数，获得 1 点能量。"
   },
   "fangao:FrameRecycle": {
     "NAME": "裱框回收",
-    "DESCRIPTION": "将消耗堆最多 !M! 张牌洗回抽牌堆。 NL 理性：可将其中的 1 张号数改为 6。"
+    "DESCRIPTION": "将fangao:消耗堆最多 !M! 张牌洗回抽牌堆。 NL fangao:理性：可将其中的 1 张fangao:号数改为 6。"
   },
   "fangao:TuningAmplifier": {
     "NAME": "调色增幅",
-    "DESCRIPTION": "抽 !M! 张牌；本回合下一次调色盘只需投入 1 张牌。"
+    "DESCRIPTION": "抽 !M! 张牌；本回合下一次fangao:调色盘只需投入 1 张牌。"
   },
   "fangao:SymmetricGuard": {
     "NAME": "对称护体",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 理性：若 X 为偶数，再获得 !M! 点格挡。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:理性：若 X 为fangao:偶数，再获得 !M! 点格挡。"
   },
   "fangao:PhaseShuffle": {
     "NAME": "相位洗牌",
-    "DESCRIPTION": "弃掉所有手牌，抽取等量牌。 NL 理性：将 X 设为 6。",
-    "UPGRADE_DESCRIPTION": "弃掉所有手牌，额外多抽 1 张牌。 NL 理性：将 X 设为 6。"
+    "DESCRIPTION": "弃掉所有手牌，抽取等量牌。 NL fangao:理性：将 X 设为 6。",
+    "UPGRADE_DESCRIPTION": "弃掉所有手牌，额外多抽 1 张牌。 NL fangao:理性：将 X 设为 6。"
   },
   "fangao:EmberRenewal": {
     "NAME": "余烬续命",
@@ -330,7 +330,7 @@
   },
   "fangao:GridLockdown": {
     "NAME": "网格封锁",
-    "DESCRIPTION": "施加 !M! 层虚弱。 NL 理性：若本牌触发约数或倍数，再施加 1 层。"
+    "DESCRIPTION": "施加 !M! 层虚弱。 NL fangao:理性：若本牌触发fangao:约数或fangao:倍数，再施加 1 层。"
   },
   "fangao:CanvasFold": {
     "NAME": "画布折叠",
@@ -338,45 +338,45 @@
   },
   "fangao:ConcentricRings": {
     "NAME": "同心圆阵",
-    "DESCRIPTION": "理性：每回合第一次触发约数时，获得 4 点格挡。 NL 狂热：每回合第一次打出技能牌时，获得 2 点格挡。",
-    "UPGRADE_DESCRIPTION": "理性：每回合第一次触发约数时，获得 6 点格挡。 NL 狂热：每回合第一次打出技能牌时，获得 3 点格挡。"
+    "DESCRIPTION": "fangao:理性：每回合第一次触发fangao:约数时，获得 4 点格挡。 NL fangao:狂热：每回合第一次打出技能牌时，获得 2 点格挡。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：每回合第一次触发fangao:约数时，获得 6 点格挡。 NL fangao:狂热：每回合第一次打出技能牌时，获得 3 点格挡。"
   },
   "fangao:PigmentPrecipitation": {
     "NAME": "颜料沉淀",
-    "DESCRIPTION": "每次使用调色盘，抽 1 张牌。",
-    "UPGRADE_DESCRIPTION": "每次使用调色盘，抽 1 张牌。狂热：每次抽 2 张牌。"
+    "DESCRIPTION": "每次使用fangao:调色盘，抽 1 张牌。",
+    "UPGRADE_DESCRIPTION": "每次使用fangao:调色盘，抽 1 张牌。fangao:狂热：每次抽 2 张牌。"
   },
   "fangao:IgnitionThreshold": {
     "NAME": "燃点阈值",
-    "DESCRIPTION": "理性：失控计数达到 4 次才进入狂热。 NL 狂热：每回合第一次打出攻击牌时，额外造成 4 点伤害。",
-    "UPGRADE_DESCRIPTION": "理性：失控计数达到 5 次才进入狂热。 NL 狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。"
+    "DESCRIPTION": "fangao:理性：fangao:失控计数达到 4 次才进入fangao:狂热。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 4 点伤害。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：fangao:失控计数达到 5 次才进入fangao:狂热。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。"
   },
   "fangao:MaterialReuse": {
     "NAME": "耗材再利用",
-    "DESCRIPTION": "每场战斗消耗堆首次达到 5 张时，获得 1 点能量与 6 点格挡（狂热：3 点格挡）。",
-    "UPGRADE_DESCRIPTION": "每场战斗消耗堆首次达到 5 张时，获得 2 点能量与 9 点格挡（狂热：4 点格挡）。"
+    "DESCRIPTION": "每场战斗fangao:消耗堆首次达到 5 张时，获得 1 点能量与 6 点格挡（fangao:狂热：3 点格挡）。",
+    "UPGRADE_DESCRIPTION": "每场战斗fangao:消耗堆首次达到 5 张时，获得 2 点能量与 9 点格挡（fangao:狂热：4 点格挡）。"
   },
   "fangao:InverseLight": {
     "NAME": "逆光笔触",
-    "DESCRIPTION": "理性：每回合第一次触发约数时，对所有敌人造成 4 点伤害。 NL 狂热：每回合第一次打出攻击牌时，对所有敌人造成 6 点伤害。",
-    "UPGRADE_DESCRIPTION": "理性：每回合第一次触发约数时，对所有敌人造成 6 点伤害。 NL 狂热：每回合第一次打出攻击牌时，对所有敌人造成 8 点伤害。"
+    "DESCRIPTION": "fangao:理性：每回合第一次触发fangao:约数时，对所有敌人造成 4 点伤害。 NL fangao:狂热：每回合第一次打出攻击牌时，对所有敌人造成 6 点伤害。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：每回合第一次触发fangao:约数时，对所有敌人造成 6 点伤害。 NL fangao:狂热：每回合第一次打出攻击牌时，对所有敌人造成 8 点伤害。"
   },
   "fangao:StarMoonFinale": {
     "NAME": "星月终章斩",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 理性：若本回合同时触发过约数和倍数，改为对所有敌人造成伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL fangao:理性：若本回合同时触发过fangao:约数和fangao:倍数，改为对所有敌人造成伤害。"
   },
   "fangao:OverlimitDeconstruct": {
     "NAME": "超限解构",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害；消耗手牌中所有非 1 号牌，每消耗 1 张额外造成 3 点伤害（狂热：6 点）。",
-    "UPGRADE_DESCRIPTION": "对所有敌人造成 !D! 点伤害；消耗手牌中所有非 1 号牌，每消耗 1 张额外造成 4 点伤害（狂热：8 点）。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害；消耗手牌中所有非 1 号牌，每消耗 1 张额外造成 3 点伤害（fangao:狂热：6 点）。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成 !D! 点伤害；消耗手牌中所有非 1 号牌，每消耗 1 张额外造成 4 点伤害（fangao:狂热：8 点）。"
   },
   "fangao:AbsoluteDivision": {
     "NAME": "绝对整除",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 本次出牌同时视为触发约数和倍数。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 本次出牌同时视为触发fangao:约数和fangao:倍数。"
   },
   "fangao:SacrificialScroll": {
     "NAME": "献祭画卷",
-    "DESCRIPTION": "对随机敌人造成等同于消耗堆牌数 × !M! 的伤害。"
+    "DESCRIPTION": "对随机敌人造成等同于fangao:消耗堆牌数 × !M! 的伤害。"
   },
   "fangao:AbyssVortex": {
     "NAME": "深渊漩涡",
@@ -384,25 +384,25 @@
   },
   "fangao:FinalExecution": {
     "NAME": "定稿处决",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 打出后切回理性并清空失控计数。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 打出后切回fangao:理性并清空fangao:失控计数。"
   },
   "fangao:FullSpectrumRepaint": {
     "NAME": "全谱重绘",
-    "DESCRIPTION": "抽 !M! 张牌。 NL 理性：将抽牌堆顶 3 张牌改为指定颜色。 NL 狂热：将手牌至多 3 张牌改为指定颜色。",
-    "UPGRADE_DESCRIPTION": "抽 !M! 张牌。 NL 理性：将抽牌堆顶 5 张牌改为指定颜色。 NL 狂热：将手牌至多 5 张牌改为指定颜色。"
+    "DESCRIPTION": "抽 !M! 张牌。 NL fangao:理性：将抽牌堆顶 3 张牌改为指定颜色。 NL fangao:狂热：将手牌至多 3 张牌改为指定颜色。",
+    "UPGRADE_DESCRIPTION": "抽 !M! 张牌。 NL fangao:理性：将抽牌堆顶 5 张牌改为指定颜色。 NL fangao:狂热：将手牌至多 5 张牌改为指定颜色。"
   },
   "fangao:TimeWhitespace": {
     "NAME": "时间留白",
-    "DESCRIPTION": "获得 !B! 点格挡。 NL 狂热：获得格挡后切回理性并结束回合。"
+    "DESCRIPTION": "获得 !B! 点格挡。 NL fangao:狂热：获得格挡后切回fangao:理性并结束回合。"
   },
   "fangao:MyriadReset": {
     "NAME": "万象归零",
-    "DESCRIPTION": "将消耗堆所有牌洗回抽牌堆；本场战斗移除此牌。",
-    "UPGRADE_DESCRIPTION": "将消耗堆所有牌洗回抽牌堆，获得 5 点格挡（狂热：2 点）；本场战斗移除此牌。"
+    "DESCRIPTION": "将fangao:消耗堆所有牌洗回抽牌堆；本场战斗移除此牌。",
+    "UPGRADE_DESCRIPTION": "将fangao:消耗堆所有牌洗回抽牌堆，获得 5 点格挡（fangao:狂热：2 点）；本场战斗移除此牌。"
   },
   "fangao:CrazyResonance": {
     "NAME": "疯狂共振",
-    "DESCRIPTION": "进入狂热，抽 !M! 张牌；本回合下一次狂热出牌不扣生命。"
+    "DESCRIPTION": "进入fangao:狂热，抽 !M! 张牌；本回合下一次fangao:狂热出牌不扣生命。"
   },
   "fangao:GeometrySanctuary": {
     "NAME": "几何圣殿",
@@ -410,28 +410,28 @@
   },
   "fangao:InfiniteFractal": {
     "NAME": "无限分形",
-    "DESCRIPTION": "理性：每次触发倍数返能时，生成 1 张《分形残影》（造成 5 点伤害）。 NL 狂热：每回合第一次打出攻击牌时，生成 1 张《分形残影》。",
-    "UPGRADE_DESCRIPTION": "理性：每次触发倍数返能时，生成 1 张《分形残影》（造成 8 点伤害）。 NL 狂热：每回合前 2 次打出攻击牌时各生成 1 张《分形残影》。"
+    "DESCRIPTION": "fangao:理性：每次触发fangao:倍数fangao:返能时，生成 1 张fangao:分形残影（造成 5 点伤害）。 NL fangao:狂热：每回合第一次打出攻击牌时，生成 1 张fangao:分形残影。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：每次触发fangao:倍数fangao:返能时，生成 1 张fangao:分形残影（造成 8 点伤害）。 NL fangao:狂热：每回合前 2 次打出攻击牌时各生成 1 张fangao:分形残影。"
   },
   "fangao:SelfPortraitEngraving": {
     "NAME": "自画像铭刻",
-    "DESCRIPTION": "每次从狂热切回理性时，回复 5 点生命；每场战斗最多触发 2 次。",
-    "UPGRADE_DESCRIPTION": "每次从狂热切回理性时，回复 7 点生命；每场战斗最多触发 2 次。"
+    "DESCRIPTION": "每次从fangao:狂热切回fangao:理性时，回复 5 点生命；每场战斗最多触发 2 次。",
+    "UPGRADE_DESCRIPTION": "每次从fangao:狂热切回fangao:理性时，回复 7 点生命；每场战斗最多触发 2 次。"
   },
   "fangao:LossOfControlResonance": {
     "NAME": "失控共鸣",
-    "DESCRIPTION": "每次因狂热出牌失去生命时，对随机敌人造成 4 点伤害（狂热中为 8 点）。",
-    "UPGRADE_DESCRIPTION": "每次因狂热出牌失去生命时，对随机敌人造成 6 点伤害（狂热中为 12 点）。"
+    "DESCRIPTION": "每次因fangao:狂热出牌失去生命时，对随机敌人造成 4 点伤害（fangao:狂热中为 8 点）。",
+    "UPGRADE_DESCRIPTION": "每次因fangao:狂热出牌失去生命时，对随机敌人造成 6 点伤害（fangao:狂热中为 12 点）。"
   },
   "fangao:AxiomEye": {
     "NAME": "公理之眼",
-    "DESCRIPTION": "固有。 NL 理性：每回合第一张打出的牌，在约数 / 倍数判定时视为同时满足两者。 NL 狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。",
-    "UPGRADE_DESCRIPTION": "固有。 NL 理性：打出的牌在约数 / 倍数判定时均视为同时满足两者。 NL 狂热：每回合第一次打出攻击牌时，额外造成 9 点伤害。"
+    "DESCRIPTION": "固有。 NL fangao:理性：每回合第一张打出的牌，在fangao:约数 / fangao:倍数判定时视为同时满足两者。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 6 点伤害。",
+    "UPGRADE_DESCRIPTION": "固有。 NL fangao:理性：打出的牌在fangao:约数 / fangao:倍数判定时均视为同时满足两者。 NL fangao:狂热：每回合第一次打出攻击牌时，额外造成 9 点伤害。"
   },
   "fangao:EverBurningStudio": {
     "NAME": "永燃画室",
-    "DESCRIPTION": "理性：每回合第一次有牌进入消耗堆时，获得 1 点能量。 NL 狂热：每回合第一次打出攻击牌时，获得 1 点能量。",
-    "UPGRADE_DESCRIPTION": "理性：每回合前 2 次有牌进入消耗堆时，各获得 1 点能量。 NL 狂热：每回合前 2 次打出攻击牌时，各获得 1 点能量。"
+    "DESCRIPTION": "fangao:理性：每回合第一次有牌进入fangao:消耗堆时，获得 1 点能量。 NL fangao:狂热：每回合第一次打出攻击牌时，获得 1 点能量。",
+    "UPGRADE_DESCRIPTION": "fangao:理性：每回合前 2 次有牌进入fangao:消耗堆时，各获得 1 点能量。 NL fangao:狂热：每回合前 2 次打出攻击牌时，各获得 1 点能量。"
   },
   "fangao:FractalAfterimage": {
     "NAME": "分形残影",

@@ -12,6 +12,7 @@ import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.fangao.sts.util.RetainHint;
 
 /** 黄蓝池：运营与攻防转换。 */
 public final class YellowBluePool {
@@ -74,7 +75,7 @@ public final class YellowBluePool {
         protected void applyArtworkEffect(AbstractPlayer p, AbstractMonster m) {
             addToBot(new GainBlockAction(p, p, this.block));
             for (AbstractCard c : p.hand.group) {
-                c.retain = true;
+                RetainHint.grant(c);
             }
             addToBot(new EndTurnAction());
         }

@@ -1,5 +1,6 @@
 package com.fangao.sts.state;
 
+import com.fangao.sts.util.RetainHint;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 
 import java.util.ArrayList;
@@ -63,6 +64,10 @@ public final class VincentBuffs {
     /** 画布折叠：下回合开始时仍在手牌则耗能 -1。不随每回合重置清空，只在次回合开始消费。 */
     public static final List<AbstractCard> nextTurnDiscountCards = new ArrayList<>();
 
+    /** 动态补了「保留」词条的非梵高牌，用于回合开始恢复原描述。 */
+    public static final List<AbstractCard> retainHintCards = new ArrayList<>();
+    public static final List<String> retainHintDescriptions = new ArrayList<>();
+
     private VincentBuffs() {
     }
 
@@ -83,6 +88,7 @@ public final class VincentBuffs {
         materialReuseUsed = false;
         brokenCompassArmed = false;
         nextTurnDiscountCards.clear();
+        RetainHint.clearTracking();
         resetTurn();
     }
 

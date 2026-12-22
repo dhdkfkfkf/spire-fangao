@@ -13,6 +13,7 @@ import com.fangao.sts.characters.VincentEnums;
 import com.fangao.sts.state.VincentState;
 import com.fangao.sts.ui.VincentFonts;
 import com.fangao.sts.ui.VincentNumbers;
+import com.fangao.sts.util.FangaoKeywordSpacing;
 import com.fangao.sts.util.FangaoText;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -57,8 +58,10 @@ public abstract class AbstractVincentCard extends CustomCard {
     protected int rationalMagic = -1;
     protected int frenzyMagic = -1;
 
-    /** 构造时从本地化读到的原始效果文本（不含号数/色相后缀）。 */
+    /** 构造时从本地化读到的原始效果文本（不含号数/色相/保留后缀）。 */
     private String baseDescription;
+    /** 当前卡面是否已包含动态追加的「保留」词条行。 */
+    private boolean retainHintShown;
 
     protected AbstractVincentCard(String id, String imgName, int number, int hue,
                                   int cost, CardType type, CardRarity rarity, CardTarget target) {
@@ -335,17 +338,42 @@ public abstract class AbstractVincentCard extends CustomCard {
         }
     }
 
-    /** 追加「号数 X · 色相 Y」到卡面描述末尾。 */
+    /** 追加「色相词条」与「保留」词条到卡面描述末尾。 */
     protected void refreshMetaSuffix() {
         if (this.baseDescription == null) {
             return;
         }
+        StringBuilder sb = new StringBuilder(this.baseDescription);
         String meta = FangaoText.cardMeta(this.currentNumber, this.hue);
-        if (meta.isEmpty()) {
-            this.rawDescription = this.baseDescription;
-        } else {
-            this.rawDescription = this.baseDescription + " NL " + meta;
+        if (!meta.isEmpty()) {
+            sb.append(" NL ").append(meta);
         }
+        boolean showRetain = this.selfRetain || this.retain;
+        this.retainHintShown = showRetain;
+        if (showRetain) {
+            sb.append(FangaoText.retainKeywordSuffix());
+        }
+        this.rawDescription = sb.toString();
+    }
+
+    /** 动态赋予/失去保留时刷新卡面「保留」词条（类似风云的 RetainHint）。 */
+    public void refreshRetainHint() {
+        boolean want = this.selfRetain || this.retain;
+        if (want != this.retainHintShown) {
+            this.retainHintShown = want;
+            this.initializeDescription();
+        }
+    }
+
+    @Override
+    public void initializeDescription() {
+        if (this.baseDescription != null) {
+            refreshMetaSuffix();
+        }
+        if (Settings.language == Settings.GameLanguage.ZHS && this.rawDescription != null) {
+            this.rawDescription = FangaoKeywordSpacing.normalize(this.rawDescription);
+        }
+        super.initializeDescription();
     }
 
     /** 用本地化的 UPGRADE_DESCRIPTION 替换效果正文，同时保留末尾号数/色相元信息。 */

@@ -2,6 +2,7 @@ package com.fangao.sts.state;
 
 import basemod.interfaces.OnPlayerTurnStartSubscriber;
 import com.fangao.sts.characters.Vincent;
+import com.fangao.sts.util.RetainHint;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -20,6 +21,7 @@ public class VincentTurnStartSubscriber implements OnPlayerTurnStartSubscriber {
         if (!(p instanceof Vincent) || p.hand == null) {
             return;
         }
+        RetainHint.clearAll();
 
         // 画布折叠：上回合指定的手牌若仍留在手中，本回合耗能 -1。
         if (!VincentBuffs.nextTurnDiscountCards.isEmpty()) {
