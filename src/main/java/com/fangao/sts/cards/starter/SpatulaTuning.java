@@ -32,7 +32,8 @@ public class SpatulaTuning extends AbstractVincentCard {
     @Override
     public void useRational(AbstractPlayer p, AbstractMonster m) {
         addToBot(new DrawCardAction(p, this.magicNumber));
-        addToBot(new TuneCardNumberAction());
+        // 刮刀微调：先选要改号的手牌，再选择 +1 / -1。
+        addToBot(new TuneCardNumberAction(1, false, true));
     }
 
     @Override

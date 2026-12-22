@@ -22,6 +22,7 @@ import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.megacrit.cardcrawl.rooms.AbstractRoom;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndAddToHandEffect;
 
 import java.util.ArrayDeque;
@@ -122,6 +123,31 @@ public final class VincentState {
 
     public static boolean isFrenzy() {
         return frenzy;
+    }
+
+    /** 是否处于真正进行中的战斗（战斗胜利/死亡结算后返回 false，用于卡面显示切回理性数值）。 */
+    public static boolean isInCombat() {
+        try {
+            AbstractRoom room = AbstractDungeon.getCurrRoom();
+            return room != null
+                    && room.phase == AbstractRoom.RoomPhase.COMBAT
+                    && !room.isBattleOver;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** 战斗结束时清理战斗内双态：狂热不会带到战斗外卡牌/图鉴显示。 */
+    public static void onCombatEnd() {
+        frenzy = false;
+        broken = 0;
+        nextCardDouble = false;
+        nextCardFree = false;
+        cypressPercent = 0;
+        eternalGateBlock = 0;
+        PLAY_STACK.clear();
+        FRENZY_PLAYED.clear();
+        syncNumberDisplay();
     }
 
     public static int getX() {

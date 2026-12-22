@@ -386,16 +386,17 @@ public abstract class AbstractVincentCard extends CustomCard {
         }
     }
 
-    /** 根据当前状态把 baseDamage / baseBlock / magicNumber 切到对应数值。 */
+    /** 根据当前状态把 baseDamage / baseBlock / magicNumber 切到对应数值（战斗外一律显示理性数值）。 */
     protected void syncStateStats() {
+        boolean useFrenzy = isFrenzy() && VincentState.isInCombat();
         if (rationalDamage >= 0) {
-            baseDamage = isFrenzy() ? frenzyDamage : rationalDamage;
+            baseDamage = useFrenzy ? frenzyDamage : rationalDamage;
         }
         if (rationalBlock >= 0) {
-            baseBlock = isFrenzy() ? frenzyBlock : rationalBlock;
+            baseBlock = useFrenzy ? frenzyBlock : rationalBlock;
         }
         if (rationalMagic >= 0) {
-            magicNumber = isFrenzy() ? frenzyMagic : rationalMagic;
+            magicNumber = useFrenzy ? frenzyMagic : rationalMagic;
         }
     }
 

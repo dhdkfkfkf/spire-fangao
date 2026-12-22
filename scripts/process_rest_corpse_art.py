@@ -3,7 +3,7 @@
 """把 MOSS 生成的死亡图 / 篝火立绘抠透明背景、去边并裁成游戏规格。
 
 输出：
-  src/main/resources/fangaoResources/images/char/mainChar/corpse.png     699x300 RGBA
+  src/main/resources/fangaoResources/images/char/mainChar/corpse.png     512x512 RGBA（内容约 380px 宽，对齐原版死亡图）
   src/main/resources/fangaoResources/images/char/mainChar/shoulder.png   1920x1136 RGBA
   src/main/resources/fangaoResources/images/char/mainChar/shoulder2.png  1920x1136 RGBA
   src/main/resources/fangaoResources/images/char/mainChar/rest.png       1920x1136 RGBA
@@ -99,17 +99,30 @@ def fit_canvas(im, tw, th, margin, bottom_align=True):
 
 def main():
     os.makedirs(OUT_CHAR, exist_ok=True)
-    # 死亡图片
+    # 死亡图片：对齐原版 512x512 画布与约 360~380px 的内容宽度，避免比战斗立绘大很多。
     rgb, alpha = grabcut_rgba(os.path.join(RAW, "corpse.png"), margin_ratio=0.015, min_area_frac=0.0015)
-    corpse = fit_canvas(make_rgba(rgb, alpha), 699, 300, margin=6, bottom_align=True)
+    corpse_src = make_rgba(rgb, alpha)
+    cbbox = corpse_src.getbbox()
+    if cbbox is None:
+        raise RuntimeError("empty corpse foreground")
+    obj = corpse_src.crop(cbbox)
+    CORPSE_MAX_W = 380
+    CORPSE_MAX_H = 118
+    cs = min(CORPSE_MAX_W / float(obj.width), CORPSE_MAX_H / float(obj.height))
+    cnw, cnh = max(1, int(round(obj.width * cs))), max(1, int(round(obj.height * cs)))
+    obj = obj.resize((cnw, cnh), Image.LANCZOS)
+    corpse = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    cx = (512 - cnw) // 2
+    cy = 512 - 6 - cnh
+    corpse.alpha_composite(obj, (cx, cy))
     # 角色面向右，倒下时头朝左更自然（对齐风云/战斗站位逻辑）
     corpse = corpse.transpose(Image.FLIP_LEFT_RIGHT)
     corpse.save(os.path.join(OUT_CHAR, "corpse.png"))
 
     # 篝火立绘（透明底 1920x1136，角色坐在左下）
     # 缩放到与游戏原版 shoulder（约 848x694 内容）接近的占比，避免遮挡营火界面中间按钮。
-    REST_SCALE = 0.72
-    REST_BOTTOM_MARGIN = 40
+    REST_SCALE = 0.60
+    REST_BOTTOM_MARGIN = 50
     rgb, alpha = grabcut_rgba(os.path.join(RAW, "rest.png"), margin_ratio=0.015, min_area_frac=0.0015)
     src = make_rgba(rgb, alpha)
     # 铺到 1920x1136 透明画布：保持左下锚点，只缩小人物本身。
@@ -127,9 +140,10 @@ def main():
 
     # 预览：死亡图 + 篝火图（深色/暖色底）
     prev = Image.new("RGB", (1200, 720), (30, 28, 34))
-    c_bg = Image.new("RGBA", (699, 300), (36, 33, 38, 255))
+    c_bg = Image.new("RGBA", (512, 512), (36, 33, 38, 255))
     c_bg.alpha_composite(corpse)
-    prev.paste(c_bg.convert("RGB"), (10, 400))
+    c_small = c_bg.resize((300, 300), Image.LANCZOS)
+    prev.paste(c_small.convert("RGB"), (10, 400))
     r_small = canvas.resize((960, 568), Image.LANCZOS)
     r_bg = Image.new("RGBA", (960, 568), (52, 34, 28, 255))
     r_bg.alpha_composite(r_small)
@@ -139,7 +153,7 @@ def main():
         f = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 16)
     except Exception:
         f = ImageFont.load_default()
-    d.text((10, 380), "corpse.png 699x300", font=f, fill=(235, 226, 205))
+    d.text((10, 380), "corpse.png 512x512 (content ~380px wide)", font=f, fill=(235, 226, 205))
     d.text((240, 584), "shoulder/rest.png 1920x1136 (scaled preview)", font=f, fill=(235, 226, 205))
     prev.save(PREVIEW, quality=92)
     print("corpse ->", os.path.join(OUT_CHAR, "corpse.png"))
