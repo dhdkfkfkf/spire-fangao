@@ -32,6 +32,7 @@ import java.util.List;
 public class PaletteAction extends AbstractGameAction {
 
     private int required;
+    private int maxSelect;
     private final List<AbstractCard> excluded = new ArrayList<>();
     private final List<AbstractCard> chosen = new ArrayList<>();
     private boolean frenzyMode = false;
@@ -100,6 +101,7 @@ public class PaletteAction extends AbstractGameAction {
         if (phase == 0) {
             frenzyMode = VincentState.isFrenzy();
             required = VincentState.getPaletteRequired();
+            maxSelect = VincentState.getPaletteMaxSelect();
             if (countMaterials(p, frenzyMode) < required) {
                 FangaoToast.show(FangaoText.get(9, "手牌不足，无法使用调色盘"));
                 this.isDone = true;
@@ -114,15 +116,21 @@ public class PaletteAction extends AbstractGameAction {
             if (!excluded.isEmpty()) {
                 p.hand.group.removeAll(excluded);
             }
-            String prompt = frenzyMode
-                    ? String.format(FangaoText.get(8, "选择 %d 张手牌消耗，进行混色"), required)
-                    : String.format(FangaoText.get(7, "选择 %d 张手牌弃掉，计算调色点数"), required);
-            // 借鉴字修：anyNumber = true 时确定键始终可用（最多选 required 张），
-            // 一张不选直接点确定即取消；canPickZero = true 强制保留取消入口。
-            if (frenzyMode) {
-                PalettePreview.begin(required);
+            String prompt;
+            if (!frenzyMode) {
+                prompt = String.format(FangaoText.get(7, "选择 %d 张手牌弃掉，计算调色点数"), required);
+            } else if (maxSelect > required) {
+                prompt = String.format(FangaoText.get(70,
+                        "选择 %d~%d 张手牌消耗，进行混色"), required, maxSelect);
+            } else {
+                prompt = String.format(FangaoText.get(8, "选择 %d 张手牌消耗，进行混色"), required);
             }
-            AbstractDungeon.handCardSelectScreen.open(prompt, required, true, true);
+            // 借鉴字修：anyNumber = true 时确定键始终可用（最多选 maxSelect 张），
+            // 不足 required 视为取消；canPickZero = true 强制保留取消入口。
+            if (frenzyMode) {
+                PalettePreview.begin(required, maxSelect);
+            }
+            AbstractDungeon.handCardSelectScreen.open(prompt, maxSelect, true, true);
             phase = 1;
             return;
         }

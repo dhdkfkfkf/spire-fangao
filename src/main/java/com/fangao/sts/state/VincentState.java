@@ -321,10 +321,20 @@ public final class VincentState {
         }
         if (frenzy && AbstractDungeon.player != null
                 && AbstractDungeon.player.hasRelic(StarryPaletteBoxRelic.ID)) {
-            // 星空调色盒：狂热下调色盘只需投入 1 张牌（按该牌色相进入同色池）。
+            // 星空调色盒：狂热下调色盘可只投入 1 张牌（进入同色池），也允许继续投入 2 张进入双色池。
             return 1;
         }
         return 2;
+    }
+
+    /** 调色盘本次最多可选材料数：星空调色盒允许在 1 张与 2 张之间自由选择。 */
+    public static int getPaletteMaxSelect() {
+        int required = getPaletteRequired();
+        if (frenzy && AbstractDungeon.player != null
+                && AbstractDungeon.player.hasRelic(StarryPaletteBoxRelic.ID)) {
+            return Math.max(required, 2);
+        }
+        return required;
     }
 
     /** 切换状态后让手牌的攻击/格挡面板立刻切换到对应列数值。 */

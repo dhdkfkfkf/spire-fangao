@@ -10,8 +10,8 @@ import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
 
 /**
- * 星空调色盒：每回合额外获得 1 点能量；狂热下调色盘只需投入 1 张牌（按该牌色相进入同色池）。
- * 调色盘本身无使用次数限制，能量逻辑在此，投入数量逻辑在 VincentState.getPaletteRequired()。
+ * 星空调色盒：每回合额外获得 1 点能量；狂热下调色盘可只投入 1 张牌（进入同色池），
+ * 也允许继续投入 2 张牌进入双色池。调色盘本身无使用次数限制。
  */
 public class StarryPaletteBoxRelic extends CustomRelic {
 

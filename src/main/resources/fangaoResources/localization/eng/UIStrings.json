@@ -70,7 +70,9 @@
       "Materials: %s -> %s",
       "Attack",
       "Skill",
-      "Power"
+      "Power",
+      "Choose %d-%d cards in hand to exhaust and mix colors",
+      "Choose %d-%d hue cards to mix"
     ]
   }
 }

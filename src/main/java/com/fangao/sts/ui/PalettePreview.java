@@ -38,13 +38,19 @@ public final class PalettePreview implements PostRenderSubscriber {
 
     private static boolean active = false;
     private static int required = 2;
+    private static int maxSelect = 2;
 
     public PalettePreview() {
     }
 
     public static void begin(int requiredCount) {
+        begin(requiredCount, requiredCount);
+    }
+
+    public static void begin(int requiredCount, int maxSelectCount) {
         active = true;
         required = Math.max(1, requiredCount);
+        maxSelect = Math.max(required, maxSelectCount);
     }
 
     public static void end() {
@@ -95,8 +101,13 @@ public final class PalettePreview implements PostRenderSubscriber {
         String title = FangaoText.get(53, "狂热混色");
         List<String> lines = new ArrayList<String>();
         if (selected.isEmpty()) {
-            lines.add(String.format(FangaoText.get(54,
-                    "选择 %d 张色相牌进行混色"), required));
+            if (maxSelect > required) {
+                lines.add(String.format(FangaoText.get(71,
+                        "选择 %d~%d 张色相牌进行混色"), required, maxSelect));
+            } else {
+                lines.add(String.format(FangaoText.get(54,
+                        "选择 %d 张色相牌进行混色"), required));
+            }
         } else {
             StringBuilder hues = new StringBuilder();
             for (int i = 0; i < selected.size(); i++) {
@@ -137,7 +148,7 @@ public final class PalettePreview implements PostRenderSubscriber {
         List<String> lines = new ArrayList<String>();
 
         StringBuilder hues = new StringBuilder();
-        for (int i = 0; i < Math.min(selected.size(), required); i++) {
+        for (int i = 0; i < Math.min(selected.size(), maxSelect); i++) {
             if (i > 0) {
                 hues.append(" + ");
             }

@@ -241,7 +241,12 @@ public final class PilotBridge {
     }
 
     private static boolean validMaterials(AbstractPlayer p, List<AbstractCard> materials) {
-        if (materials == null || materials.size() != VincentState.getPaletteRequired()) {
+        if (materials == null) {
+            return false;
+        }
+        int min = VincentState.getPaletteRequired();
+        int max = VincentState.getPaletteMaxSelect();
+        if (materials.size() < min || materials.size() > max) {
             return false;
         }
         boolean frenzyMode = VincentState.isFrenzy();

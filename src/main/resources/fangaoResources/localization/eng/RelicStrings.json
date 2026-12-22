@@ -38,7 +38,7 @@
     "NAME": "Starry Palette Box",
     "FLAVOR": "The paint has long dried, yet it glows on its own in the dark.",
     "DESCRIPTIONS": [
-      "Gain 1 additional Energy each turn. NL Frenzy: your Palette requires only 1 card (enters the same-color pool of that card)."
+      "Gain 1 additional Energy each turn. NL Frenzy: your Palette may use only 1 card (enters the same-color pool), or still use 2 cards for a mixed-color pool."
     ]
   }
 }
