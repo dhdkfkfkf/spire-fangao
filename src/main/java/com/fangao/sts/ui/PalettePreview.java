@@ -143,6 +143,7 @@ public final class PalettePreview implements PostRenderSubscriber {
 
     private static void drawPoolDetail(SpriteBatch sb, ArtworkPool pool, List<AbstractCard> selected) {
         List<ArtworkCollection.Entry> entries = ArtworkCollection.get(pool);
+        boolean upgradeResult = PaletteAction.shouldUpgradeResult(selected);
         String title = String.format(FangaoText.get(59, "混色预览：%s（%d/%d）"),
                 pool.displayName(), entries.size(), ArtworkCollection.MAX_PER_POOL);
         List<String> lines = new ArrayList<String>();
@@ -166,7 +167,7 @@ public final class PalettePreview implements PostRenderSubscriber {
 
         for (ArtworkCollection.Entry entry : entries) {
             String name = ArtworkRewards.nameOf(entry.cardId);
-            AbstractCard preview = ArtworkRegistry.createCopy(entry.cardId, entry.upgraded);
+            AbstractCard preview = ArtworkRegistry.createCopy(entry.cardId, entry.upgraded || upgradeResult);
             String desc = preview == null ? "" : describe(preview);
             lines.add(String.format(FangaoText.get(64, "《%s》：%s"), name, desc));
         }

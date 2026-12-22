@@ -158,7 +158,9 @@ public final class PilotBridge {
             }
             p.hand.refreshHandLayout();
             if (pool != null && chosenEntry != null) {
-                AbstractCard copy = ArtworkRegistry.createCopy(chosenEntry.cardId, chosenEntry.upgraded);
+                boolean upgradeResult = PaletteAction.shouldUpgradeResult(chosen);
+                AbstractCard copy = ArtworkRegistry.createCopy(chosenEntry.cardId,
+                        chosenEntry.upgraded || upgradeResult);
                 if (copy != null) {
                     p.hand.addToHand(copy);
                     copy.setCostForTurn(0);

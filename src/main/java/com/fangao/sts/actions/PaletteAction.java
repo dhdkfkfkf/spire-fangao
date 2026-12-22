@@ -89,6 +89,20 @@ public class PaletteAction extends AbstractGameAction {
         return count;
     }
 
+    /** 升级传递（参照字修合字）：升级材料数 >= 未升级材料数时，混出的著作牌为升级版。 */
+    public static boolean shouldUpgradeResult(List<AbstractCard> materials) {
+        if (materials == null || materials.isEmpty()) {
+            return false;
+        }
+        int upgraded = 0;
+        for (AbstractCard c : materials) {
+            if (c != null && c.upgraded) {
+                upgraded++;
+            }
+        }
+        return upgraded * 2 >= materials.size();
+    }
+
     @Override
     public void update() {
         AbstractPlayer p = AbstractDungeon.player;
@@ -285,6 +299,7 @@ public class PaletteAction extends AbstractGameAction {
     }
 
     private void resolveFrenzy(AbstractPlayer p) {
+        boolean upgradeResult = shouldUpgradeResult(chosen);
         int hueA = chosen.size() > 0 ? hueOf(chosen.get(0)) : AbstractVincentCard.HUE_NONE;
         int hueB;
         if (chosen.size() > 1) {
@@ -316,7 +331,7 @@ public class PaletteAction extends AbstractGameAction {
 
         if (collected.size() == 1) {
             ArtworkCollection.Entry e = collected.get(0);
-            AbstractCard copy = ArtworkRegistry.createCopy(e.cardId, e.upgraded);
+            AbstractCard copy = ArtworkRegistry.createCopy(e.cardId, e.upgraded || upgradeResult);
             if (copy != null) {
                 AbstractDungeon.effectList.add(new ShowCardAndAddToHandEffect(copy));
             }
@@ -329,7 +344,7 @@ public class PaletteAction extends AbstractGameAction {
         // 卡牌会按数量居中排成 2 张或 3 张，与从无色牌中选一张的界面一致。
         ArrayList<AbstractCard> choices = new ArrayList<>();
         for (ArtworkCollection.Entry e : collected) {
-            AbstractCard copy = ArtworkRegistry.createCopy(e.cardId, e.upgraded);
+            AbstractCard copy = ArtworkRegistry.createCopy(e.cardId, e.upgraded || upgradeResult);
             if (copy != null) {
                 choices.add(copy);
             }
