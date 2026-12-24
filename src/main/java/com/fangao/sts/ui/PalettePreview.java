@@ -264,8 +264,8 @@ public final class PalettePreview implements PostRenderSubscriber {
         BitmapFont titleFont = FontHelper.tipHeaderFont;
         float titleH = title == null || title.isEmpty()
                 ? 0.0F
-                : FontHelper.getSmartHeight(titleFont, title, wrap, lineH);
-        float bodyH = FontHelper.getSmartHeight(bodyFont, bodyText, wrap, lineH);
+                : countWrappedLines(titleFont, title, wrap) * lineH;
+        float bodyH = countWrappedLines(bodyFont, bodyText, wrap) * lineH;
         float height = pad * 2.0F + titleH
                 + (titleH > 0.0F ? TITLE_GAP * Settings.scale : 0.0F) + bodyH;
 
@@ -281,5 +281,35 @@ public final class PalettePreview implements PostRenderSubscriber {
         }
         FontHelper.renderSmartText(sb, bodyFont, bodyText,
                 x + pad, y, wrap, lineH, BODY_COLOR);
+    }
+
+    /** 自行按字符宽度估算换行行数，避免 FontHelper.getSmartHeight 返回负高度导致背景向上盖住提示。 */
+    private static int countWrappedLines(BitmapFont font, String text, float wrapWidth) {
+        if (text == null || text.isEmpty()) {
+            return 0;
+        }
+        String normalized = text.replace(" NL ", "\n");
+        int lines = 0;
+        for (String paragraph : normalized.split("\n", -1)) {
+            if (paragraph.isEmpty()) {
+                lines++;
+                continue;
+            }
+            StringBuilder line = new StringBuilder();
+            for (int i = 0; i < paragraph.length(); i++) {
+                char ch = paragraph.charAt(i);
+                line.append(ch);
+                if (line.length() > 1
+                        && FontHelper.getWidth(font, line.toString(), 1.0F) > wrapWidth) {
+                    lines++;
+                    line.setLength(0);
+                    line.append(ch);
+                }
+            }
+            if (line.length() > 0) {
+                lines++;
+            }
+        }
+        return Math.max(1, lines);
     }
 }
