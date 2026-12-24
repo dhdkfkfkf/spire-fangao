@@ -103,10 +103,10 @@ public final class PalettePreview implements PostRenderSubscriber {
         if (selected.isEmpty()) {
             if (maxSelect > required) {
                 lines.add(String.format(FangaoText.get(71,
-                        "选择 %d~%d 张色相牌进行混色"), required, maxSelect));
+                        "从手牌中选择 %d~%d 张色相牌进行混色"), required, maxSelect));
             } else {
                 lines.add(String.format(FangaoText.get(54,
-                        "选择 %d 张色相牌进行混色"), required));
+                        "从手牌中选择 %d 张色相牌进行混色"), required));
             }
         } else {
             StringBuilder hues = new StringBuilder();
@@ -114,24 +114,22 @@ public final class PalettePreview implements PostRenderSubscriber {
                 if (i > 0) {
                     hues.append(" + ");
                 }
-                hues.append(FangaoText.hueName(PaletteAction.hueOf(selected.get(i))));
+                hues.append(fullHueName(PaletteAction.hueOf(selected.get(i))));
             }
             lines.add(String.format(FangaoText.get(55,
-                    "已选：%s；再选 %d 张确定著作池"),
+                    "已选：%s；再从手牌中选择 %d 张，确定著作池"),
                     hues.toString(), required - selected.size()));
         }
         lines.add(FangaoText.get(56, "著作池一览"));
         for (ArtworkPool pool : ArtworkPool.values()) {
             List<ArtworkCollection.Entry> entries = ArtworkCollection.get(pool);
             if (entries.isEmpty()) {
-                lines.add(String.format(FangaoText.get(58, "%s：空"), pool.displayName()));
+                lines.add(String.format(FangaoText.get(58, "%s（%d/%d）：暂无收录"),
+                        pool.displayName(), entries.size(), ArtworkCollection.MAX_PER_POOL));
                 continue;
             }
             StringBuilder names = new StringBuilder();
             for (int i = 0; i < entries.size(); i++) {
-                if (i > 0) {
-                    names.append("、");
-                }
                 names.append("《").append(ArtworkRewards.nameOf(entries.get(i).cardId)).append("》");
             }
             lines.add(String.format(FangaoText.get(57, "%s（%d/%d）：%s"),
@@ -153,14 +151,14 @@ public final class PalettePreview implements PostRenderSubscriber {
             if (i > 0) {
                 hues.append(" + ");
             }
-            hues.append(FangaoText.hueName(PaletteAction.hueOf(selected.get(i))));
+            hues.append(fullHueName(PaletteAction.hueOf(selected.get(i))));
         }
-        lines.add(String.format(FangaoText.get(66, "材料：%s → %s"),
+        lines.add(String.format(FangaoText.get(66, "%s → %s"),
                 hues.toString(), pool.displayName()));
 
         if (entries.isEmpty()) {
-            lines.add(FangaoText.get(60, "这个著作池为空，无法混出著作牌"));
-            lines.add(FangaoText.get(61, "确认混色仍会消耗所选手牌"));
+            lines.add(FangaoText.get(60,
+                    "这个著作池暂无收录的著作牌。确认后仍会消耗所选手牌，但不会获得著作牌。"));
             drawPanel(sb, title, lines);
             return;
         }
@@ -178,6 +176,14 @@ public final class PalettePreview implements PostRenderSubscriber {
             lines.add(FangaoText.get(63, "混色后从以上著作牌中选择 1 张加入手牌"));
         }
         drawPanel(sb, title, lines);
+    }
+
+    private static String fullHueName(int hue) {
+        String name = FangaoText.hueName(hue);
+        if (Settings.language == Settings.GameLanguage.ZHS && hue > 0) {
+            return name + "色";
+        }
+        return name;
     }
 
     /** 将卡面描述中的数值占位符与扩展关键词前缀替换为可读文本。 */

@@ -174,7 +174,8 @@ public class PaletteButton implements PostUpdateSubscriber {
             if (!canUseRightNow()) {
                 FangaoToast.show(FangaoText.get(10, "现在不是你的回合"));
             } else if (!enoughMaterial()) {
-                FangaoToast.show(FangaoText.get(9, "手牌不足，无法使用"));
+                FangaoToast.show(String.format(
+                        FangaoText.get(9, "手牌不足，至少需要 %d 张牌"), VincentState.getPaletteRequired()));
             } else {
                 AbstractDungeon.actionManager.addToBottom(new PaletteAction(VincentState.getPaletteRequired()));
             }

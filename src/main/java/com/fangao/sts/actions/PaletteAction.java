@@ -117,7 +117,8 @@ public class PaletteAction extends AbstractGameAction {
             required = VincentState.getPaletteRequired();
             maxSelect = VincentState.getPaletteMaxSelect();
             if (countMaterials(p, frenzyMode) < required) {
-                FangaoToast.show(FangaoText.get(9, "手牌不足，无法使用调色盘"));
+                FangaoToast.show(String.format(
+                        FangaoText.get(9, "手牌不足，至少需要 %d 张牌"), required));
                 this.isDone = true;
                 return;
             }
@@ -132,12 +133,14 @@ public class PaletteAction extends AbstractGameAction {
             }
             String prompt;
             if (!frenzyMode) {
-                prompt = String.format(FangaoText.get(7, "选择 %d 张手牌弃掉，计算调色点数"), required);
+                prompt = String.format(FangaoText.get(7,
+                        "选择 %d 张牌弃置，然后从牌堆随机获得一张点数为 Y 的牌（Y 为弃置牌点数之和对 12 取余；余数为 0 则 Y=12），若没有，则生成一个草稿。"), required);
             } else if (maxSelect > required) {
                 prompt = String.format(FangaoText.get(70,
-                        "选择 %d~%d 张手牌消耗，进行混色"), required, maxSelect);
+                        "从手牌中选择 %d~%d 张色相牌消耗，根据颜色组合确定著作池"), required, maxSelect);
             } else {
-                prompt = String.format(FangaoText.get(8, "选择 %d 张手牌消耗，进行混色"), required);
+                prompt = String.format(FangaoText.get(8,
+                        "从手牌中选择 %d 张色相牌消耗，根据颜色组合确定著作池"), required);
             }
             // 借鉴字修：anyNumber = true 时确定键始终可用（最多选 maxSelect 张），
             // 不足 required 视为取消；canPickZero = true 强制保留取消入口。
@@ -323,7 +326,7 @@ public class PaletteAction extends AbstractGameAction {
         List<ArtworkCollection.Entry> collected = ArtworkCollection.get(pool);
         if (collected.isEmpty()) {
             FangaoToast.show(String.format(
-                    FangaoText.get(11, "「%s」暂无收录的著作牌"), pool.displayName()));
+                    FangaoText.get(11, "「%s」暂无收录的著作牌，本次未获得著作。"), pool.displayName()));
             chosen.clear();
             this.isDone = true;
             return;
