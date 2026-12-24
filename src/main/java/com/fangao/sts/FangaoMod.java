@@ -1,6 +1,8 @@
 package com.fangao.sts;
 
 import basemod.BaseMod;
+import basemod.ModLabeledToggleButton;
+import basemod.ModPanel;
 import basemod.helpers.KeywordColorInfo;
 import basemod.interfaces.AddAudioSubscriber;
 import basemod.interfaces.EditCardsSubscriber;
@@ -47,6 +49,7 @@ import com.fangao.sts.relics.WashJarRelic;
 import com.fangao.sts.state.ArtworkCollection;
 import com.fangao.sts.state.ArtworkRegistry;
 import com.fangao.sts.state.ArtworkReplacementHandler;
+import com.fangao.sts.state.FangaoConfig;
 import com.fangao.sts.state.FangaoSave;
 import com.fangao.sts.state.VincentTurnStartSubscriber;
 import com.fangao.sts.ui.FangaoToast;
@@ -56,6 +59,9 @@ import com.fangao.sts.ui.PalettePreview;
 import com.google.gson.Gson;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.Settings;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.helpers.FontHelper;
+import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.localization.CharacterStrings;
 import com.megacrit.cardcrawl.localization.EventStrings;
@@ -93,6 +99,7 @@ public class FangaoMod implements
     private static final String CHARSELECT_PORTRAIT = makeImagePath("charSelect/charBG.png");
 
     public FangaoMod() {
+        FangaoConfig.load();
         BaseMod.subscribe(this);
         BaseMod.subscribe(new PaletteButton());
         BaseMod.subscribe(new PalettePreview());
@@ -376,6 +383,33 @@ public class FangaoMod implements
         com.fangao.sts.ui.VincentNumbers.preload();
         com.fangao.sts.ui.VincentFonts.preload();
         com.fangao.sts.patches.VincentCardTypePatch.preload();
+        // Mods 菜单中的梵高模组设置页。
+        ModPanel panel = new ModPanel();
+        String handLiftLabel = Settings.language == Settings.GameLanguage.ZHS
+                ? "启用手牌上移（战斗内抬高梵高手牌，使卡面底部与号数完整露出）"
+                : "Enable Hand Lift (raise Vincent's hand in combat so card bottoms and numbers are fully visible)";
+        ModLabeledToggleButton handLiftToggle = new ModLabeledToggleButton(
+                handLiftLabel, 400.0F, 700.0F, Color.WHITE, FontHelper.charDescFont,
+                FangaoConfig.isHandLiftEnabled(), panel,
+                text -> { },
+                button -> {
+                    FangaoConfig.setHandLiftEnabled(button.enabled);
+                    try {
+                        if (AbstractDungeon.player != null && AbstractDungeon.player.hand != null) {
+                            AbstractDungeon.player.hand.refreshHandLayout();
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                });
+        panel.addUIElement(handLiftToggle);
+        BaseMod.registerModBadge(
+                ImageMaster.loadImage(FangaoMod.makeImagePath("ui/mod_badge.png")),
+                Settings.language == Settings.GameLanguage.ZHS ? "数学家梵高" : "Mathematician Van Gogh",
+                "dhdkfkfkf",
+                Settings.language == Settings.GameLanguage.ZHS
+                        ? "角色 Mod：理性与狂热、号数推演与色相调色。"
+                        : "Character mod: Rational and Frenzy, number deduction, and hue mixing.",
+                panel);
         // 梵高专属事件「黄房子里的算稿」：第 1~2 层问号房，具体楼层由 spawnCondition 判定。
         BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
                 YellowHouseManuscriptEvent.ID, YellowHouseManuscriptEvent.class)
