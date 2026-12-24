@@ -23,9 +23,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 狂热调色盘混色预览（参考字修「合字预知」）：
- * 选牌界面右侧实时显示当前选中色相牌会进入的著作池、池内已收录著作及效果；
- * 尚未选满时显示六个著作池的收录概览，空池提示为空。
+ * 调色盘选牌预览（参考字修「合字预知」）：
+ * 狂热时在选牌界面右侧显示色相牌会进入的著作池、池内已收录著作及效果；
+ * 理性时在相同位置显示规则说明、已选牌的号数之和与目标号数 Y。
  */
 public final class PalettePreview implements PostRenderSubscriber {
 
@@ -37,6 +37,7 @@ public final class PalettePreview implements PostRenderSubscriber {
     private static final float LINE_HEIGHT = 34.0F;
 
     private static boolean active = false;
+    private static boolean frenzyMode = false;
     private static int required = 2;
     private static int maxSelect = 2;
 
@@ -48,7 +49,12 @@ public final class PalettePreview implements PostRenderSubscriber {
     }
 
     public static void begin(int requiredCount, int maxSelectCount) {
+        begin(requiredCount, maxSelectCount, VincentState.isFrenzy());
+    }
+
+    public static void begin(int requiredCount, int maxSelectCount, boolean frenzy) {
         active = true;
+        frenzyMode = frenzy;
         required = Math.max(1, requiredCount);
         maxSelect = Math.max(required, maxSelectCount);
     }
@@ -63,11 +69,14 @@ public final class PalettePreview implements PostRenderSubscriber {
             return;
         }
         if (AbstractDungeon.screen != AbstractDungeon.CurrentScreen.HAND_SELECT
-                || AbstractDungeon.handCardSelectScreen == null
-                || !VincentState.isFrenzy()) {
+                || AbstractDungeon.handCardSelectScreen == null) {
             return;
         }
         List<AbstractCard> selected = AbstractDungeon.handCardSelectScreen.selectedCards.group;
+        if (!frenzyMode) {
+            drawRationalRules(sb);
+            return;
+        }
         if (selected.size() >= required) {
             ArtworkPool pool = poolFor(selected);
             if (pool == null) {
@@ -80,6 +89,19 @@ public final class PalettePreview implements PostRenderSubscriber {
             return;
         }
         drawPoolOverview(sb, selected);
+    }
+
+    private static void drawRationalRules(SpriteBatch sb) {
+        List<String> lines = new ArrayList<String>();
+        lines.add(String.format(FangaoText.get(73,
+                "从手牌中选择 %d 张牌弃置，计算所选牌的号数之和。"), required));
+        lines.add(FangaoText.get(74,
+                "点数之和对 12 取余得到目标号数 Y；余数为 0 时 Y=12。"));
+        lines.add(FangaoText.get(75,
+                "从抽牌堆随机获得一张号数为 Y 的牌；若没有，再从弃牌堆随机获得。"));
+        lines.add(FangaoText.get(76,
+                "两处都没有时，生成一张号数为 Y 的草稿加入手牌。"));
+        drawPanel(sb, FangaoText.get(72, "调色盘 · 理性"), lines);
     }
 
     private static ArtworkPool poolFor(List<AbstractCard> selected) {

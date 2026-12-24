@@ -8,7 +8,7 @@
       "Yellow",
       "Blue",
       "None",
-      "Choose %d card(s) to discard, then randomly obtain a card with number Y from your piles (Y is the sum of the discarded cards' numbers modulo 12; if the remainder is 0, Y=12); if none, generate a draft.",
+      "Choose %d card(s) to discard and compute the target number",
       "Choose %d hue card(s) in hand to exhaust and determine the artwork pool from their colors",
       "Not enough cards in hand; at least %d card(s) required",
       "It is not your turn",
@@ -72,7 +72,12 @@
       "Skill",
       "Power",
       "Choose %d-%d hue cards in hand to exhaust and determine the artwork pool from their colors",
-      "Choose %d-%d hue card(s) in hand to mix"
+      "Choose %d-%d hue card(s) in hand to mix",
+      "Palette · Rational",
+      "Choose %d card(s) in hand to discard and total their numbers.",
+      "The total modulo 12 gives target number Y; if the remainder is 0, Y=12.",
+      "Randomly obtain a card with number Y from your draw pile; if none, do so from your discard pile.",
+      "If neither pile has one, generate a draft with number Y and add it to your hand."
     ]
   }
 }

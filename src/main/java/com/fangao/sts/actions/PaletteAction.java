@@ -137,7 +137,7 @@ public class PaletteAction extends AbstractGameAction {
             String prompt;
             if (!frenzyMode) {
                 prompt = String.format(FangaoText.get(7,
-                        "选择 %d 张牌弃置，然后从牌堆随机获得一张点数为 Y 的牌（Y 为弃置牌点数之和对 12 取余；余数为 0 则 Y=12），若没有，则生成一个草稿。"), required);
+                        "选择 %d 张牌弃置，计算目标号数"), required);
             } else if (maxSelect > required) {
                 prompt = String.format(FangaoText.get(70,
                         "从手牌中选择 %d~%d 张色相牌消耗，根据颜色组合确定著作池"), required, maxSelect);
@@ -148,9 +148,7 @@ public class PaletteAction extends AbstractGameAction {
             prompt = wrapPromptForScreen(prompt);
             // 借鉴字修：anyNumber = true 时确定键始终可用（最多选 maxSelect 张），
             // 不足 required 视为取消；canPickZero = true 强制保留取消入口。
-            if (frenzyMode) {
-                PalettePreview.begin(required, maxSelect);
-            }
+            PalettePreview.begin(required, maxSelect, frenzyMode);
             AbstractDungeon.handCardSelectScreen.open(prompt, maxSelect, true, true);
             phase = 1;
             return;
@@ -260,8 +258,12 @@ public class PaletteAction extends AbstractGameAction {
                     }
                 }
             }
+            // 预留右上角求解器面板（360 宽 + 右边距 16 + 安全间隔 24），左侧对称留白
+            float sideReserve = 400.0F * Settings.scale;
+            float maxFullWidth = Math.max(120.0F * Settings.scale,
+                    Settings.WIDTH - sideReserve * 2.0F);
             float maxWidth = Math.max(120.0F * Settings.scale,
-                    Settings.WIDTH * 0.90F - prefixWidth);
+                    maxFullWidth - prefixWidth);
             if (FontHelper.getWidth(font, prompt, 1.0F) <= maxWidth) {
                 return prompt;
             }
@@ -280,9 +282,10 @@ public class PaletteAction extends AbstractGameAction {
                 if (ch == ' ' || isBreakChar(ch)) {
                     lastBreak = line.length();
                 }
-                if (line.length() > 1
+                if (!isBreakChar(ch) && line.length() > 1
                         && FontHelper.getWidth(font, line.toString(), 1.0F) > maxWidth) {
                     int cut = lastBreak > 0 && lastBreak < line.length()
+                            && lastBreak >= line.length() * 0.55F
                             ? lastBreak : line.length() - 1;
                     String head = line.substring(0, cut).trim();
                     String tail = line.substring(cut).trim();
