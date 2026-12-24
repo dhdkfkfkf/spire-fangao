@@ -12,7 +12,7 @@ public final class FangaoConfig {
     private static final String HAND_LIFT_ENABLED = "handLiftEnabled";
 
     private static SpireConfig config;
-    private static boolean handLiftEnabled = true;
+    private static boolean handLiftEnabled = false;
 
     private FangaoConfig() {
     }
@@ -20,12 +20,12 @@ public final class FangaoConfig {
     public static void load() {
         try {
             Properties defaults = new Properties();
-            defaults.setProperty(HAND_LIFT_ENABLED, "true");
+            defaults.setProperty(HAND_LIFT_ENABLED, "false");
             config = new SpireConfig(FangaoMod.MOD_ID, FILE, defaults);
             handLiftEnabled = config.getBool(HAND_LIFT_ENABLED);
         } catch (Exception e) {
             config = null;
-            handLiftEnabled = true;
+            handLiftEnabled = false;
         }
     }
 
