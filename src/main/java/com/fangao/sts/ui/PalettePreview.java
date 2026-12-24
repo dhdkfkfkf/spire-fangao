@@ -63,6 +63,10 @@ public final class PalettePreview implements PostRenderSubscriber {
         active = false;
     }
 
+    public static boolean isActive() {
+        return active;
+    }
+
     @Override
     public void receivePostRender(SpriteBatch sb) {
         if (!active) {
