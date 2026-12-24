@@ -1,5 +1,6 @@
 package com.fangao.sts.actions;
 
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.fangao.sts.cards.AbstractVincentCard;
 import com.fangao.sts.cards.derived.SketchDraft;
 import com.fangao.sts.state.ArtworkCollection;
@@ -18,6 +19,8 @@ import com.megacrit.cardcrawl.cards.CardGroup;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.helpers.FontHelper;
+import com.megacrit.cardcrawl.screens.select.HandCardSelectScreen;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndAddToHandEffect;
 
 import java.util.ArrayList;
@@ -142,6 +145,7 @@ public class PaletteAction extends AbstractGameAction {
                 prompt = String.format(FangaoText.get(8,
                         "从手牌中选择 %d 张色相牌消耗，根据颜色组合确定著作池"), required);
             }
+            prompt = wrapPromptForScreen(prompt);
             // 借鉴字修：anyNumber = true 时确定键始终可用（最多选 maxSelect 张），
             // 不足 required 视为取消；canPickZero = true 强制保留取消入口。
             if (frenzyMode) {
@@ -235,6 +239,79 @@ public class PaletteAction extends AbstractGameAction {
             chosen.clear();
             this.isDone = true;
         }
+    }
+
+    /** 按当前屏幕宽度给选牌提示换行；原版会在提示前追加选牌数量前缀，需预留其宽度。 */
+    private static String wrapPromptForScreen(String prompt) {
+        if (prompt == null || prompt.isEmpty()) {
+            return prompt;
+        }
+        try {
+            BitmapFont font = FontHelper.buttonLabelFont;
+            if (font == null) {
+                return prompt;
+            }
+            float prefixWidth = 0.0F;
+            if (HandCardSelectScreen.TEXT != null) {
+                for (String prefix : HandCardSelectScreen.TEXT) {
+                    if (prefix != null && !prefix.isEmpty()) {
+                        prefixWidth = Math.max(prefixWidth,
+                                FontHelper.getWidth(font, prefix, 1.0F));
+                    }
+                }
+            }
+            float maxWidth = Math.max(120.0F * Settings.scale,
+                    Settings.WIDTH * 0.90F - prefixWidth);
+            if (FontHelper.getWidth(font, prompt, 1.0F) <= maxWidth) {
+                return prompt;
+            }
+            StringBuilder result = new StringBuilder();
+            StringBuilder line = new StringBuilder();
+            int lastBreak = -1;
+            for (int i = 0; i < prompt.length(); i++) {
+                char ch = prompt.charAt(i);
+                if (ch == '\n') {
+                    result.append(line).append('\n');
+                    line.setLength(0);
+                    lastBreak = -1;
+                    continue;
+                }
+                line.append(ch);
+                if (ch == ' ' || isBreakChar(ch)) {
+                    lastBreak = line.length();
+                }
+                if (line.length() > 1
+                        && FontHelper.getWidth(font, line.toString(), 1.0F) > maxWidth) {
+                    int cut = lastBreak > 0 && lastBreak < line.length()
+                            ? lastBreak : line.length() - 1;
+                    String head = line.substring(0, cut).trim();
+                    String tail = line.substring(cut).trim();
+                    if (!head.isEmpty()) {
+                        result.append(head);
+                    }
+                    if (result.length() > 0 && result.charAt(result.length() - 1) != '\n') {
+                        result.append('\n');
+                    }
+                    line.setLength(0);
+                    line.append(tail);
+                    lastBreak = -1;
+                    for (int j = 0; j < line.length(); j++) {
+                        char c = line.charAt(j);
+                        if (c == ' ' || isBreakChar(c)) {
+                            lastBreak = j + 1;
+                        }
+                    }
+                }
+            }
+            result.append(line);
+            return result.toString();
+        } catch (Throwable ignored) {
+            return prompt;
+        }
+    }
+
+    private static boolean isBreakChar(char c) {
+        return "，。；：、,.;:!?）)]】》」』".indexOf(c) >= 0;
     }
 
     private void restoreExcluded(AbstractPlayer p) {
